@@ -1,0 +1,174 @@
+import {
+  CONSUMER_RIGHTS,
+  CONSUMER_RESPONSIBILITIES,
+  CITIZEN_RIGHTS,
+  CITIZEN_RESPONSIBILITIES,
+  COMPLAINT_CATEGORIES,
+  COMPLAINT_STEPS,
+  REQUIRED_INFORMATION,
+  LEGAL_DEFINITIONS,
+  CONSUMER_LAWS,
+  DECISION_GUIDES,
+  OFFICIAL_HELPLINES,
+  LEGAL_DOCUMENT_TEMPLATES,
+  FAQ_ITEMS,
+} from '../data/legalData.js';
+
+export function buildSearchCorpus() {
+  const entries = [];
+
+  CONSUMER_RIGHTS.forEach((r) =>
+    entries.push({
+      id: r.id,
+      type: 'Consumer Right',
+      view: 'rights',
+      title: r.title,
+      summary: r.summary,
+      searchText: `${r.title} ${r.summary} ${r.details} ${r.example} ${r.actionTip}`.toLowerCase(),
+    })
+  );
+
+  CITIZEN_RIGHTS.forEach((r) =>
+    entries.push({
+      id: r.id,
+      type: 'Citizen Right',
+      view: 'rights',
+      title: r.title,
+      summary: r.summary,
+      searchText: `${r.title} ${r.summary} ${r.details} ${r.example} ${r.actionTip}`.toLowerCase(),
+    })
+  );
+
+  CONSUMER_RESPONSIBILITIES.forEach((r) =>
+    entries.push({
+      id: r.id,
+      type: 'Responsibility',
+      view: 'rights',
+      title: r.title,
+      summary: r.summary,
+      searchText: `${r.title} ${r.summary} ${r.details} ${r.example} ${r.actionTip}`.toLowerCase(),
+    })
+  );
+
+  CITIZEN_RESPONSIBILITIES.forEach((r) =>
+    entries.push({
+      id: r.id,
+      type: 'Responsibility',
+      view: 'rights',
+      title: r.title,
+      summary: r.summary,
+      searchText: `${r.title} ${r.summary} ${r.details} ${r.example} ${r.actionTip}`.toLowerCase(),
+    })
+  );
+
+  COMPLAINT_CATEGORIES.forEach((c) =>
+    entries.push({
+      id: c.id,
+      type: 'Complaint Category',
+      view: 'categories',
+      title: c.name,
+      summary: c.summary,
+      searchText: `${c.name} ${c.summary} ${c.warningSigns.join(' ')} ${c.immediateActions.join(' ')} ${c.evidenceNeeded.join(' ')}`.toLowerCase(),
+    })
+  );
+
+  COMPLAINT_STEPS.forEach((s) =>
+    entries.push({
+      id: s.id,
+      type: 'Complaint Step',
+      view: 'guidance',
+      title: `Step ${s.number}: ${s.title}`,
+      summary: s.summary,
+      searchText: `${s.title} ${s.summary} ${s.actions.join(' ')} ${s.tip}`.toLowerCase(),
+    })
+  );
+
+  REQUIRED_INFORMATION.forEach((req) =>
+    entries.push({
+      id: req.id,
+      type: 'Required Document',
+      view: 'guidance',
+      title: req.category,
+      summary: req.whyItMatters,
+      searchText: `${req.category} ${req.items.join(' ')} ${req.whyItMatters}`.toLowerCase(),
+    })
+  );
+
+  LEGAL_DOCUMENT_TEMPLATES.forEach((doc) =>
+    entries.push({
+      id: doc.id,
+      type: 'Legal Document',
+      view: 'documents',
+      title: doc.title,
+      summary: doc.summary,
+      searchText: `${doc.title} ${doc.category} ${doc.summary} ${doc.fieldsNeeded}`.toLowerCase(),
+    })
+  );
+
+  LEGAL_DEFINITIONS.forEach((d) =>
+    entries.push({
+      id: d.id,
+      type: 'Legal Definition',
+      view: 'definitions',
+      title: d.term,
+      summary: d.plainMeaning,
+      searchText: `${d.term} ${d.category} ${d.plainMeaning} ${d.example} ${d.whyItMatters}`.toLowerCase(),
+    })
+  );
+
+  CONSUMER_LAWS.forEach((l) =>
+    entries.push({
+      id: l.id,
+      type: 'Consumer Law',
+      view: 'laws',
+      title: l.title,
+      summary: l.summary,
+      searchText: `${l.title} ${l.category} ${l.summary} ${l.keyTakeaways.join(' ')}`.toLowerCase(),
+    })
+  );
+
+  DECISION_GUIDES.forEach((g) =>
+    entries.push({
+      id: g.id,
+      type: 'Decision Guide',
+      view: 'decisions',
+      title: g.title,
+      summary: g.recommendation,
+      searchText: `${g.title} ${g.question} ${g.recommendation}`.toLowerCase(),
+    })
+  );
+
+  FAQ_ITEMS.forEach((f) =>
+    entries.push({
+      id: f.id,
+      type: 'FAQ',
+      view: 'faq',
+      title: f.question,
+      summary: f.answer,
+      searchText: `${f.question} ${f.answer}`.toLowerCase(),
+    })
+  );
+
+  OFFICIAL_HELPLINES.forEach((h) =>
+    entries.push({
+      id: h.id,
+      type: 'Official Support',
+      view: 'support',
+      title: `${h.name} (${h.number})`,
+      summary: h.bestFor,
+      searchText: `${h.name} ${h.number} ${h.altNumber} ${h.bestFor} ${h.website}`.toLowerCase(),
+    })
+  );
+
+  return entries;
+}
+
+export function searchLegalContent(corpus, query, typeFilter = 'All') {
+  const q = query.trim().toLowerCase();
+  return corpus.filter((item) => {
+    const typeMatch = typeFilter === 'All' || item.type === typeFilter;
+    if (!typeMatch) return false;
+    if (!q) return true;
+    return item.searchText.includes(q);
+  });
+}

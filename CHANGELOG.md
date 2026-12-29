@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [857bc7a] - 2026-12-29 23:35:59 IST
+
+- **Progression**: `06b4555` --> `9664125` --> `857bc7a`
+- **Old Commit Hash**: `06b4555` (changelog commit: `9664125`)
+- **New Commit Hash**: `857bc7a`
+- **Timestamp (IST)**: `2026-12-29 23:35:59 IST`
+- **Commit Message**: `feat(guidance): add complaint preparation form fields and validation`
+
+### Progression Summary
+Builds out the Complaint Preparation Form in the Guidance prep tab with four required fields — Name, Category (from COMPLAINT_CATEGORIES), Subject, and Description — labeled explicitly with HTML name attributes name, category, subject, and description while keeping existing draft store keys so saved drafts reload cleanly.
+Adds grouped optional details, a required-field completion progress bar, inline role="alert" validation with first-error scroll and toast on submit, and live .txt preview with copy, download, and offline draft saving via saveComplaintDraft.
+Introduces pure complaintFormLogic helpers (length limits matching store clamps, field validation, first-error DOM target, completion calculation, and preview text) with no cross-feature imports, plus 6 new unit tests.
+Syncs AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md and verifies with 38/38 passing unit tests and a non-destructive temp-directory Vite build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.46 days (about 203.0 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this complaint preparation form work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [06b4555] - 2026-12-29 23:26:38 IST
 
 - **Progression**: `d1001fe` --> `3c51fe2` --> `06b4555`

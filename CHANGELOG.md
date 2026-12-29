@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b78845b] - 2026-12-29 22:47:19 IST
+
+- **Progression**: `42f9161` --> `06e4615` --> `b78845b`
+- **Old Commit Hash**: `42f9161` (changelog commit: `06e4615`)
+- **New Commit Hash**: `b78845b`
+- **Timestamp (IST)**: `2026-12-29 22:47:19 IST`
+- **Commit Message**: `feat(definitions): add 24 plain-language legal terms with examples`
+
+### Progression Summary
+Expands LEGAL_DEFINITIONS in src/data/legalData.js from 12 to 36 entries, keeping all 12 existing entries and IDs unchanged in a pure +288-line data addition.
+Adds 24 important everyday legal terms covering consumer law, contracts, court procedure and remedies, criminal and police concepts, and property/family terms across three new categories (Court & Remedies, Criminal & Police, Property & Family).
+Each new entry includes a plain-language definition, a concrete real-life example, a why-it-matters note, and an alsoKnownAs keyword string, with statute-accurate references (BNSS Sections 173 and 174, BNS First Schedule, and the Consumer Protection Act, 2019).
+Committed as a data-only checkpoint verified with 16/16 passing unit tests; alsoKnownAs search indexing, glossary filter polish, definition deep-link wiring, and dedicated definition tests remain for the next iteration.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.42 days (about 202 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for project terms (claimora, definitions, legaldata, citizen) and zero credential or token keyword hits.
+The log therefore does not record this legal definitions work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [42f9161] - 2026-12-29 22:40:48 IST
 
 - **Progression**: `8c63910` --> `aec162c` --> `42f9161`

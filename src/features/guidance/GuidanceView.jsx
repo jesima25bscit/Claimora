@@ -30,6 +30,13 @@ import {
   getGuidePreparationProgress,
   getGuidanceItemHistoryInfo,
 } from './guidanceLogic';
+import {
+  COMPLAINT_FORM_LIMITS,
+  validateComplaintForm,
+  getFirstComplaintFormError,
+  getComplaintFormCompletion,
+  buildComplaintPreviewText,
+} from './complaintFormLogic';
 
 const GUIDE_COLLECTIONS = {
   steps: COMPLAINT_STEPS,
@@ -61,9 +68,14 @@ export function GuidanceView({
   const [issueType, setIssueType] = useState('defective');
   const [contactedSeller, setContactedSeller] = useState('no');
   const [hasProof, setHasProof] = useState('yes');
+  const [formSubmitAttempted, setFormSubmitAttempted] = useState(false);
 
   const draft = store.complaintDraft;
   const setDraft = store.updateComplaintDraft;
+  const formValidation = validateComplaintForm(draft);
+  const formCompletion = getComplaintFormCompletion(draft);
+  const getFieldError = (fieldKey) =>
+    formSubmitAttempted ? formValidation.errors[fieldKey] || null : null;
 
   const scrollToElement = (domId) => {
     setTimeout(() => {
@@ -161,26 +173,7 @@ export function GuidanceView({
 
   const wizardPlan = BEGINNER_PATHS[issueType] || BEGINNER_PATHS.defective;
 
-  const generatedComplaintSummary = `FORMAL COMPLAINT DRAFT (Prepared with Claimora)
-------------------------------------------------------------
-1. Complainant Name: ${draft.complainantName || '[Your Full Name]'}
-2. Complaint Category: ${draft.category}
-3. Subject: ${draft.subject || '[Short Complaint Subject]'}
-4. Opposite Party (Seller/Authority): ${draft.sellerName || '[Company / Department Name]'}
-5. Reference / Order / Docket ID: ${draft.orderRef || '[Order / Invoice / Docket ID]'}
-6. Date of Incident / Purchase: ${draft.purchaseDate || '[DD-MM-YYYY]'}
-7. Amount Involved (if applicable): ${draft.amount || '[Amount]'}
-
-DESCRIPTION / FACTS:
-${draft.issueSummary || '[Describe clearly what happened, dates, and prior support tickets.]'}
-
-RELIEF / REMEDY SOUGHT:
-${draft.remedySought}
-
-SUPPORTING EVIDENCE CHECKLIST:
-- Invoice, receipt, or application acknowledgment
-- Screenshots of listing, ad, MRP, or chat logs
-- Prior written communication / ticket IDs`;
+  const generatedComplaintSummary = buildComplaintPreviewText(draft);
 
   const copySummary = async () => {
     try {
@@ -210,19 +203,15 @@ SUPPORTING EVIDENCE CHECKLIST:
 
   const handleSaveDraft = (e) => {
     e.preventDefault();
-    if (!String(draft.complainantName || '').trim()) {
-      onNotify?.('Please enter your Name before saving the complaint draft');
-      return;
-    }
-    if (!String(draft.subject || '').trim()) {
-      onNotify?.('Please enter a Subject for your complaint draft');
-      return;
-    }
-    if (!String(draft.issueSummary || '').trim()) {
-      onNotify?.('Please enter a Description of the issue');
+    setFormSubmitAttempted(true);
+    const firstError = getFirstComplaintFormError(draft);
+    if (firstError) {
+      onNotify?.(firstError.message);
+      scrollToElement(firstError.domId);
       return;
     }
     const saved = store.saveComplaintDraft(draft);
+    setFormSubmitAttempted(false);
     onNotify?.(`Saved complaint draft: ${saved.subject}`);
   };
 
@@ -850,12 +839,12 @@ SUPPORTING EVIDENCE CHECKLIST:
       {tab === 'prep' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           {/* Complaint Preparation Form */}
-          <form className="card" onSubmit={handleSaveDraft}>
+          <form className="card" onSubmit={handleSaveDraft} noValidate>
             <div className="card-top">
               <div>
                 <h3>Complaint Preparation Form</h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Enter your Name, Category, Subject, and Description to save a complaint draft offline or export it.
+                  Fill in Name, Category, Subject, and Description to save a complaint draft offline or export it. Fields marked * are required.
                 </p>
               </div>
               <button
@@ -863,6 +852,7 @@ SUPPORTING EVIDENCE CHECKLIST:
                 className="btn btn-outline btn-sm"
                 onClick={() => {
                   store.resetComplaintDraft();
+                  setFormSubmitAttempted(false);
                   onNotify?.('Complaint form cleared');
                 }}
               >
@@ -872,77 +862,204 @@ SUPPORTING EVIDENCE CHECKLIST:
 
             <div className="grid-2">
               <div className="form-grid" style={{ gridColumn: 'span 1' }}>
+                <div style={{ gridColumn: '1 / -1' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                      marginBottom: 6,
+                      fontSize: '0.82rem',
+                    }}
+                  >
+                    <span style={{ color: 'var(--text-secondary)' }}>
+                      Required fields completed
+                    </span>
+                    <span
+                      className={`pill ${
+                        formCompletion.percent === 100
+                          ? 'pill-success'
+                          : 'pill-accent'
+                      }`}
+                    >
+                      {formCompletion.completed}/{formCompletion.total} filled ({formCompletion.percent}%)
+                    </span>
+                  </div>
+                  <div
+                    className="progress-track"
+                    role="progressbar"
+                    aria-valuenow={formCompletion.percent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-label="Required complaint form fields completed"
+                  >
+                    <div
+                      className="progress-fill"
+                      style={{ width: `${formCompletion.percent}%` }}
+                    />
+                  </div>
+                </div>
+
                 <div>
                   <label className="field-label" htmlFor="prep-name">
                     Name *
                   </label>
                   <input
                     id="prep-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
                     className="field-input"
+                    maxLength={COMPLAINT_FORM_LIMITS.name}
+                    aria-required="true"
+                    aria-invalid={Boolean(getFieldError('name'))}
                     placeholder="e.g., Aarav Sharma"
-                    value={draft.complainantName}
+                    value={draft.complainantName || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, complainantName: e.target.value })
                     }
+                    style={
+                      getFieldError('name')
+                        ? { borderColor: 'var(--danger)' }
+                        : undefined
+                    }
                   />
+                  {getFieldError('name') && (
+                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
+                      {getFieldError('name')}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <label className="field-label" htmlFor="prep-cat">
                     Category *
                   </label>
                   <select
                     id="prep-cat"
+                    name="category"
                     className="field-select"
-                    value={draft.category}
+                    aria-required="true"
+                    aria-invalid={Boolean(getFieldError('category'))}
+                    value={draft.category || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, category: e.target.value })
                     }
+                    style={
+                      getFieldError('category')
+                        ? { borderColor: 'var(--danger)' }
+                        : undefined
+                    }
                   >
+                    <option value="">Select a category</option>
                     {COMPLAINT_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.name}>
                         {c.name}
                       </option>
                     ))}
                   </select>
+                  {getFieldError('category') && (
+                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
+                      {getFieldError('category')}
+                    </p>
+                  )}
                 </div>
+
                 <div style={{ gridColumn: '1 / -1' }}>
                   <label className="field-label" htmlFor="prep-subject">
                     Subject *
                   </label>
                   <input
                     id="prep-subject"
+                    name="subject"
+                    type="text"
                     className="field-input"
+                    maxLength={COMPLAINT_FORM_LIMITS.subject}
+                    aria-required="true"
+                    aria-invalid={Boolean(getFieldError('subject'))}
                     placeholder="e.g., Refund not received for defective laptop"
                     value={draft.subject || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, subject: e.target.value })
                     }
+                    style={
+                      getFieldError('subject')
+                        ? { borderColor: 'var(--danger)' }
+                        : undefined
+                    }
                   />
+                  {getFieldError('subject') && (
+                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
+                      {getFieldError('subject')}
+                    </p>
+                  )}
                 </div>
+
                 <div style={{ gridColumn: '1 / -1' }}>
-                  <label className="field-label" htmlFor="prep-summary">
-                    Description *
+                  <label
+                    className="field-label"
+                    htmlFor="prep-summary"
+                    style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}
+                  >
+                    <span>Description *</span>
+                    <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>
+                      {String(draft.issueSummary || '').length}/{COMPLAINT_FORM_LIMITS.description}
+                    </span>
                   </label>
                   <textarea
                     id="prep-summary"
-                    rows={4}
+                    name="description"
+                    rows={5}
                     className="field-textarea"
-                    placeholder="Describe what happened, dates, and prior ticket IDs..."
-                    value={draft.issueSummary}
+                    maxLength={COMPLAINT_FORM_LIMITS.description}
+                    aria-required="true"
+                    aria-invalid={Boolean(getFieldError('description'))}
+                    placeholder="Describe clearly what happened, dates, and prior support tickets..."
+                    value={draft.issueSummary || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, issueSummary: e.target.value })
                     }
+                    style={
+                      getFieldError('description')
+                        ? { borderColor: 'var(--danger)' }
+                        : undefined
+                    }
                   />
+                  {getFieldError('description') && (
+                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
+                      {getFieldError('description')}
+                    </p>
+                  )}
                 </div>
+
+                <div
+                  style={{
+                    gridColumn: '1 / -1',
+                    borderTop: '1px dashed var(--border)',
+                    paddingTop: 12,
+                    marginTop: 4,
+                  }}
+                >
+                  <strong style={{ fontSize: '0.9rem' }}>Optional Details</strong>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: '3px 0 0' }}>
+                    Add the opposite party, reference ID, date, amount, and remedy to make your exported draft more specific.
+                  </p>
+                </div>
+
                 <div>
                   <label className="field-label" htmlFor="prep-seller">
                     Opposite Party / Company (Optional)
                   </label>
                   <input
                     id="prep-seller"
+                    name="sellerName"
+                    type="text"
                     className="field-input"
+                    maxLength={120}
                     placeholder="e.g., ElectroMart Pvt. Ltd."
-                    value={draft.sellerName}
+                    value={draft.sellerName || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, sellerName: e.target.value })
                     }
@@ -954,9 +1071,12 @@ SUPPORTING EVIDENCE CHECKLIST:
                   </label>
                   <input
                     id="prep-order"
+                    name="orderRef"
+                    type="text"
                     className="field-input"
+                    maxLength={80}
                     placeholder="e.g., INV-2026-9941"
-                    value={draft.orderRef}
+                    value={draft.orderRef || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, orderRef: e.target.value })
                     }
@@ -964,13 +1084,14 @@ SUPPORTING EVIDENCE CHECKLIST:
                 </div>
                 <div>
                   <label className="field-label" htmlFor="prep-date">
-                    Incident / Purchase Date
+                    Incident / Purchase Date (Optional)
                   </label>
                   <input
                     id="prep-date"
+                    name="purchaseDate"
                     type="date"
                     className="field-input"
-                    value={draft.purchaseDate}
+                    value={draft.purchaseDate || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, purchaseDate: e.target.value })
                     }
@@ -978,13 +1099,16 @@ SUPPORTING EVIDENCE CHECKLIST:
                 </div>
                 <div>
                   <label className="field-label" htmlFor="prep-amount">
-                    Amount Involved
+                    Amount Involved (Optional)
                   </label>
                   <input
                     id="prep-amount"
+                    name="amount"
+                    type="text"
                     className="field-input"
+                    maxLength={40}
                     placeholder="e.g., ₹4,999"
-                    value={draft.amount}
+                    value={draft.amount || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, amount: e.target.value })
                     }
@@ -992,12 +1116,15 @@ SUPPORTING EVIDENCE CHECKLIST:
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
                   <label className="field-label" htmlFor="prep-remedy">
-                    Remedy Requested
+                    Remedy Requested (Optional)
                   </label>
                   <input
                     id="prep-remedy"
-                    className="field-input" maxLength={300}
-                    value={draft.remedySought}
+                    name="remedySought"
+                    type="text"
+                    className="field-input"
+                    maxLength={300}
+                    value={draft.remedySought || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, remedySought: e.target.value })
                     }
@@ -1017,7 +1144,7 @@ SUPPORTING EVIDENCE CHECKLIST:
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, alignSelf: 'start' }}>
                 <div
                   style={{
                     display: 'flex',

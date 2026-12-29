@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [285f8ff] - 2026-12-29 22:59:43 IST
+
+- **Progression**: `b78845b` --> `e2b7c61` --> `285f8ff`
+- **Old Commit Hash**: `b78845b` (changelog commit: `e2b7c61`)
+- **New Commit Hash**: `285f8ff`
+- **Timestamp (IST)**: `2026-12-29 22:59:43 IST`
+- **Commit Message**: `feat(rights): add plain-language Citizen Responsibilities section`
+
+### Progression Summary
+Adds a plain-language Citizen Legal Responsibilities section as a new Citizen Responsibilities tab inside RightsView alongside Basic Citizen Rights (default), Consumer Rights, and Consumer Duties (label updated for the existing responsibilities tab, ID unchanged).
+Expands CITIZEN_RESPONSIBILITIES from 3 to 12 entries with legacy IDs and base fields preserved, grouped into 5 topics covering Article 51A duties, road safety, POCSO reporting, taxes, anti-bribery, child education, environment, and digital integrity, each with inSimpleWords, legalBasis, appliesTo, keyPoints, consequenceIfIgnored, and a voting clarification under Section 62 of the Representation of the People Act, 1951.
+Wires deep-link resolution for citizen/consumer item IDs and rights tab IDs from search, saved items, history, cross-links, and a Home Citizen Responsibilities chip, indexes the new fields in searchIndex (116-entry corpus across 12 types), and syncs AGENTS.md and docs.
+Verified with 21/21 passing unit tests (including 5 new citizenResponsibilities tests) and a non-destructive temp-directory Vite production build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.43 days (about 202.4 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this Citizen Responsibilities work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [b78845b] - 2026-12-29 22:47:19 IST
 
 - **Progression**: `42f9161` --> `06e4615` --> `b78845b`

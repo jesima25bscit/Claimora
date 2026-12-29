@@ -71,7 +71,25 @@ export function buildSearchCorpus() {
       view: 'rights',
       title: r.title,
       summary: r.summary,
-      searchText: `${r.title} ${r.summary} ${r.details} ${r.example} ${r.actionTip}`.toLowerCase(),
+      searchText: [
+        r.title,
+        r.badge,
+        r.summary,
+        r.details,
+        r.example,
+        r.actionTip,
+        r.kind,
+        r.group,
+        r.inSimpleWords,
+        r.legalBasis,
+        r.appliesTo,
+        r.consequenceIfIgnored,
+        Array.isArray(r.keyPoints) ? r.keyPoints.join(' ') : '',
+        'citizen responsibility fundamental duty legal duty',
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
     })
   );
 

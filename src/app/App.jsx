@@ -32,7 +32,7 @@ export default function App() {
   const [activeView, setActiveView] = useState('dashboard');
   const [guidanceInitialTab, setGuidanceInitialTab] = useState('prep');
   const [categoryFocusId, setCategoryFocusId] = useState(null);
-  const [rightsFocusId, setRightsFocusId] = useState(null);
+  const [rightsTarget, setRightsTarget] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toast, setToast] = useState(null);
@@ -80,10 +80,8 @@ export default function App() {
       setCategoryFocusId(targetItemId);
     }
     if (viewId === 'rights') {
-      setRightsFocusId(
-        typeof targetItemId === 'string' && targetItemId.startsWith('cit-')
-          ? targetItemId
-          : null
+      setRightsTarget(
+        typeof targetItemId === 'string' && targetItemId ? targetItemId : null
       );
     }
     if (
@@ -337,7 +335,7 @@ export default function App() {
               store={store}
               onNotify={showToast}
               onNavigate={handleNavigate}
-              focusItemId={rightsFocusId}
+              focusTarget={rightsTarget}
             />
           )}
           {activeView === 'categories' && (

@@ -1515,6 +1515,21 @@ export const CITIZEN_RESPONSIBILITIES = [
       'Using official escalation portals and written notices rather than confrontational disputes protects your legal standing.',
     actionTip:
       'Keep all communications respectful, factual, and properly dated.',
+    group: 'law-safety',
+    kind: 'Legal Duty & Fundamental Value',
+    inSimpleWords:
+      'Obey valid laws even when no police officer is watching, follow rules on queues, noise, and public spaces, and settle disagreements through lawful, peaceful channels instead of violence.',
+    legalBasis:
+      'Article 51A(i) (safeguard public property and abjure violence); Bharatiya Nyaya Sanhita (BNS), 2023; local municipal and public-order laws',
+    appliesTo:
+      'Ordinary public laws bind everyone in India; Article 51A Fundamental Duties apply specifically to citizens of India',
+    keyPoints: [
+      'Follow noise limits, public-queuing rules, local municipal bye-laws, and valid court orders.',
+      'Protests and grievances must be peaceful — Article 51A(i) reminds citizens to abjure violence.',
+      'If you believe an official order is unlawful, challenge it in writing or before a court rather than by physical confrontation.',
+    ],
+    consequenceIfIgnored:
+      'Breaking ordinary laws can bring fines, detention, or prosecution; rioting, vandalism, or obstructing public servants in lawful duty can result in criminal charges and imprisonment.',
   },
   {
     id: 'cresp-cyber',
@@ -1528,6 +1543,22 @@ export const CITIZEN_RESPONSIBILITIES = [
       'Verify official domain names before entering card details or calling customer support numbers.',
     actionTip:
       'Use official banking apps rather than links received via SMS or WhatsApp.',
+    group: 'digital-civic',
+    kind: 'Legal & Personal Security Duty',
+    inSimpleWords:
+      'Keep your passwords, PINs, and one-time passwords (OTPs) secret — genuine bank staff or police will never ask for them. Never click unknown links or install screen-sharing apps for callers.',
+    legalBasis:
+      'Information Technology Act, 2000 (cyber fraud and identity offences); RBI and bank customer-safety advisories on OTPs, PINs, and passwords',
+    appliesTo:
+      'Anyone using a bank account, UPI, card, smartphone, email, or social media account',
+    keyPoints: [
+      'Banks, RBI, and police never ask you to read out an OTP, PIN, or CVV over a phone call.',
+      'Never install screen-sharing or remote-access apps because a caller claiming to be customer care or an officer told you to.',
+      'Use strong unique passwords and app lock or two-factor login, and block your SIM immediately if your phone is lost.',
+      'Report financial cyber fraud at once by calling 1930 and informing your bank through its official helpline.',
+    ],
+    consequenceIfIgnored:
+      'Sharing credentials is how most account takeovers happen, and customer liability in unauthorized-transaction rules depends on prompt reporting and negligence. Hacking or using someone else\'s credentials is itself a criminal offence under the IT Act.',
   },
   {
     id: 'cresp-truth',
@@ -1541,6 +1572,273 @@ export const CITIZEN_RESPONSIBILITIES = [
       'Double-check transaction dates, invoice totals, and prior ticket IDs before submitting a grievance.',
     actionTip:
       'Attach unedited screenshots and original PDFs whenever possible.',
+    group: 'digital-civic',
+    kind: 'Legal Duty & Civic Integrity',
+    inSimpleWords:
+      'Tell the truth in complaints, affidavits, and police statements, submit unedited proof, and check facts before forwarding news online. False complaints and forged documents are crimes.',
+    legalBasis:
+      'Bharatiya Nyaya Sanhita (BNS), 2023 (false information, false evidence, and forgery offences); Bharatiya Sakshya Adhiniyam, 2023 (court evidence)',
+    appliesTo:
+      'Anyone making complaints, police statements, court affidavits, or public or online posts',
+    keyPoints: [
+      'Never create or submit forged bills, fake medical papers, or edited screenshots to claim money or benefits.',
+      'Verify health, disaster, and election news with official sources before forwarding it to family groups.',
+      'Use scientific temper (Article 51A(h)): question rumours, check evidence, and correct false posts you shared earlier.',
+      'Never swear a false affidavit — deliberately false statements on oath can lead to prosecution for false evidence.',
+    ],
+    consequenceIfIgnored:
+      'Giving false information to a public servant, filing a false complaint to cause injury, forgery, or giving false evidence can lead to imprisonment and fines under the BNS — and false benefit claims can also require repayment.',
+  },
+  {
+    id: 'cresp-constitution',
+    title: 'Respect the Constitution, Flag & National Anthem',
+    badge: 'Article 51A(a)',
+    summary:
+      'Abide by the Constitution and respect its ideals and institutions, the National Flag, and the National Anthem.',
+    details:
+      'Article 51A(a) calls on every citizen of India to abide by the Constitution and respect its ideals and institutions, the National Flag, and the National Anthem. Everyday respect includes following constitutional values, handling the Tricolour with dignity under the Flag Code, and never stopping an assembly from singing the Anthem.',
+    example:
+      'At a public ceremony, people stand respectfully as the National Anthem is sung, and an organizer folds the Tricolour cleanly without letting it touch the ground.',
+    actionTip:
+      'Learn basic Flag Code rules before hoisting the Tricolour, store flags cleanly, and stand respectfully when the National Anthem is played.',
+    group: 'constitution',
+    kind: 'Fundamental Duty',
+    inSimpleWords:
+      'Follow the Constitution and respect the National Flag and National Anthem. Simple habits — like not letting the Flag touch the ground and standing respectfully during the Anthem — show that respect.',
+    legalBasis:
+      'Constitution of India, Article 51A(a); Prevention of Insults to National Honour Act, 1971 (Sections 2 and 3); Flag Code of India',
+    appliesTo: 'Every citizen of India',
+    keyPoints: [
+      'Do not burn, trample, mutilate, or deliberately deface the National Flag or the Constitution in public view.',
+      'Do not let the Flag trail on the ground or use it as a handkerchief, napkin, cushion cover, or costume below the waist.',
+      'Never intentionally prevent the singing of the National Anthem or cause a disturbance to an assembly singing it.',
+      'Lawful criticism of the Constitution or Flag with a view to seeking change by constitutional means is expressly not an offence under Section 2, Explanation 1.',
+    ],
+    consequenceIfIgnored:
+      'Publicly insulting the National Flag or Constitution, or intentionally preventing or disturbing the singing of the National Anthem, is punishable under Sections 2 and 3 of the 1971 Act (imprisonment up to three years, fine, or both), and certain convictions carry electoral disqualification.',
+  },
+  {
+    id: 'cresp-harmony',
+    title: 'Promote Harmony & Respect Dignity of Women',
+    badge: 'Article 51A(e)',
+    summary:
+      'Promote harmony and common brotherhood across religious, linguistic, and regional differences, and renounce practices derogatory to the dignity of women.',
+    details:
+      'Article 51A(e) asks every citizen to promote harmony and the spirit of common brotherhood among all people of India, transcending religious, linguistic, regional, or sectional diversities, and to renounce practices derogatory to the dignity of women. Respect for human dignity is also reflected in everyday non-discrimination and anti-harassment laws.',
+    example:
+      'During a neighbourhood dispute or festival planning, residents refuse to forward communal rumours and make sure women have an equal voice and safety in community meetings.',
+    actionTip:
+      'Stop hate or harassment in your circle when safe to do so, refuse to forward divisive forwards, and report organized threats or harassment to police (call 112 in an emergency).',
+    group: 'constitution',
+    kind: 'Fundamental Duty',
+    inSimpleWords:
+      'Get along peacefully with people of every religion, language, region, and background, and never treat women as inferior or accept insults, dowry demands, or harassment against them.',
+    legalBasis:
+      'Constitution of India, Article 51A(e); Bharatiya Nyaya Sanhita (BNS), 2023 provisions against promoting enmity and offences against women',
+    appliesTo: 'Every citizen of India',
+    keyPoints: [
+      'Never forward hate speeches, doctored communal videos, or calls for violence against any group.',
+      'Speak against dowry demands, stalking, eve-teasing, and workplace harassment rather than dismissing them as jokes.',
+      'Use mediation, legal aid (NALSA 15100), or police channels to resolve friction instead of street confrontations.',
+    ],
+    consequenceIfIgnored:
+      'Article 51A(e) is a constitutional duty rather than a standalone crime, but promoting enmity between groups, rioting, stalking, or harassment are criminal offences under penal laws and can bring imprisonment and fines.',
+  },
+  {
+    id: 'cresp-unity-heritage',
+    title: 'Uphold Unity, Integrity & Cultural Heritage',
+    badge: 'Article 51A(b), (c) & (f)',
+    summary:
+      'Uphold and protect the sovereignty, unity, and integrity of India, cherish freedom-struggle ideals, and preserve the rich heritage of our composite culture.',
+    details:
+      'Articles 51A(b), (c), and (f) call on citizens to cherish the ideals that inspired the national freedom struggle, uphold India\'s sovereignty, unity, and integrity, and value and preserve the rich heritage of our composite culture. This includes caring for monuments, diverse languages, arts, and shared historical memory.',
+    example:
+      'Visitors to an old fort refuse to carve names into its walls, and families support local crafts, folk arts, and regional literature alongside learning other languages.',
+    actionTip:
+      'Follow monument visitor rules, report vandalism of protected sites to local authorities, and take part in peaceful civic and cultural activities that bring communities together.',
+    group: 'constitution',
+    kind: 'Fundamental Duty',
+    inSimpleWords:
+      'Stand for India\'s unity and sovereignty, keep alive freedom-struggle ideals, and protect shared monuments, languages, arts, and traditions so they are not damaged or lost.',
+    legalBasis:
+      'Constitution of India, Article 51A(b), (c) and (f); Ancient Monuments and Archaeological Sites and Remains Act, 1958 (for protected monuments)',
+    appliesTo: 'Every citizen of India',
+    keyPoints: [
+      'Never paint graffiti on or scratch protected monuments, museums, or public heritage buildings.',
+      'Respect every Indian language and regional culture — diversity strengthens rather than weakens national unity.',
+      'Reject violence or intimidation aimed at dividing communities or threatening the integrity of the nation.',
+    ],
+    consequenceIfIgnored:
+      'Defacing or damaging protected monuments is a punishable offence under heritage laws and penalties for unauthorized alterations, while violent acts threatening sovereignty and integrity are prosecuted under penal and national security laws.',
+  },
+  {
+    id: 'cresp-road-safety',
+    title: 'Follow Traffic Rules, Helmets & Seat Belts',
+    badge: 'Motor Vehicles Act',
+    summary:
+      'Obey speed limits and traffic signals, wear helmets on two-wheelers and seat belts in cars, and never drive under the influence of alcohol or drugs.',
+    details:
+      'The Motor Vehicles Act, 1988 makes road safety a binding legal duty, not just good advice. Section 128 limits pillion riding on two-wheelers, Section 129 requires protective headgear (subject to statutory exemptions), and Section 194B penalizes driving without seat belts or carrying unrestrained passengers.',
+    example:
+      'Before a scooter ride, both rider and pillion rider strap on ISI-marked helmets; in a car, the driver checks that every passenger is belted and a child under 14 is properly secured.',
+    actionTip:
+      'Buckle up on every seat before moving, wear a securely fastened helmet, never hold a phone while driving, and plan a sober driver or cab instead of driving after drinking.',
+    group: 'law-safety',
+    kind: 'Legal Duty',
+    inSimpleWords:
+      'Road rules keep people alive. Wear a helmet on a two-wheeler, wear a seat belt in a car, follow traffic lights and speed limits, carry only one pillion rider, and never drink and drive.',
+    legalBasis:
+      'Motor Vehicles Act, 1988 — Sections 128, 129, 184, 185, 194B, 194C and 194D; Central Motor Vehicles Rules, 1989',
+    appliesTo: 'Drivers, riders, pillion riders, and vehicle owners',
+    keyPoints: [
+      'Protective headgear is required by Section 129 for motorcycle riders and pillion riders above four years (subject to statutory exemptions) and must be securely fastened.',
+      'Section 194B covers driver and passenger seat belts and requires a safety belt or child restraint system for children under 14.',
+      'Do not carry more than one pillion rider on a motorcycle or overload vehicles (Sections 128 and 194C).',
+      'Give way to ambulances and fire-fighting vehicles whenever it is safe to do so.',
+    ],
+    consequenceIfIgnored:
+      'Statutory fines under Sections 194B and 194D are ₹1,000 (with possible licence disqualification up to three months under Section 194D), while dangerous or drink driving (Sections 184–185) and causing injury or death carry heavier fines, imprisonment, and criminal prosecution.',
+  },
+  {
+    id: 'cresp-report-offences',
+    title: 'Report Crimes & Protect Children from Abuse',
+    badge: 'POCSO Mandatory Reporting',
+    summary:
+      'Report knowledge or apprehension of child sexual offences to police under the POCSO Act, and respect lawful court summonses and judicial processes.',
+    details:
+      'Section 19 of the POCSO Act, 2012 puts a legal duty on any person — adult or child — who has knowledge that a POCSO offence has been committed, or an apprehension that one is likely to be committed, to inform the Special Juvenile Police Unit or local police. Reports made in good faith carry no civil or criminal liability.',
+    example:
+      'A teacher or neighbour learns a child is being sexually abused and promptly calls 112 or informs local police, making sure an entry number is given and the complaint is read back.',
+    actionTip:
+      'Call 112 (police emergency) or Childline 1098 to report child abuse and request the Special Juvenile Police Unit or local police. Note the entry number and keep the child safe without confronting the accused yourself.',
+    group: 'law-safety',
+    kind: 'Statutory Legal Duty',
+    inSimpleWords:
+      'The law makes mandatory reporting of child sexual abuse a duty: if you know or suspect a child is being sexually abused or is about to be, you must tell police. Also respect court summonses.',
+    legalBasis:
+      'Protection of Children from Sexual Offences (POCSO) Act, 2012 — Sections 19, 20 and 21',
+    appliesTo:
+      'Any person (including a child) with knowledge or apprehension of an offence; Section 20 also covers media, hotels, hospitals, studios and similar staff',
+    keyPoints: [
+      'Reports must be given an entry number, recorded in writing, and read over to the informant (Section 19(2)).',
+      'Police must arrange care and protection within 24 hours if the child needs it and report to the Child Welfare Committee and Special Court within 24 hours (Section 19(5)–(6)).',
+      'A child is exempt from punishment for failing to report under Section 21 — never punish a child for not disclosing abuse sooner.',
+      'In civil or criminal court matters, read every summons carefully and appear or reply on the stated date — ignoring it can lead to ex-parte orders.',
+    ],
+    consequenceIfIgnored:
+      'Under POCSO Section 21, failing to report or record an offence can bring imprisonment up to six months, fine, or both (and up to one year plus fine for a company or institution head failing to report about a subordinate). A child is never punished under Section 21.',
+  },
+  {
+    id: 'cresp-taxes',
+    title: 'Pay Taxes & File Returns Honestly',
+    badge: 'Income Tax',
+    summary:
+      'Pay lawful taxes you owe, file income-tax returns on time where required, and declare true income without hiding earnings or claiming fake deductions.',
+    details:
+      'Under the Income-tax Act, 1961, an individual must file a return of income when total income before specified deductions and exemptions exceeds the basic exemption limit, and in certain special situations even below it — such as holding foreign assets or crossing notified high-value transaction thresholds. Taxes fund public roads, courts, defence, health, and schools.',
+    example:
+      'A salaried person with side freelance income matches Form 16 with the AIS statement, reports both incomes, pays self-assessment tax, and files and verifies the ITR before the due date.',
+    actionTip:
+      'Use only the official Income-tax e-Filing portal, verify your filed return within the allowed period (normally 30 days via Aadhaar OTP or EVC), and keep your ITR acknowledgement safely.',
+    group: 'tax-honesty',
+    kind: 'Legal Duty',
+    inSimpleWords:
+      'If your income crosses the taxable limit or you meet special filing rules, paying tax and filing your income-tax return on time is the law — not optional. Declare real income, not fake figures.',
+    legalBasis:
+      'Income-tax Act, 1961 — Section 139(1) (due date and return of income), Section 234A (interest for default), Section 234F (fee for default); GST laws where applicable',
+    appliesTo:
+      'Individuals and entities required to pay tax or file returns under the Income-tax Act (thresholds and dates are set by the Act and Finance Acts)',
+    keyPoints: [
+      'Filing is mandatory in certain special cases even below the basic exemption limit, such as foreign assets or specified high-value transactions.',
+      'Section 139(1) sets 31 July for ordinary non-audit individual taxpayers and other dates for audit cases — confirm the current notified due date before filing.',
+      'An uploaded return that is not verified in time is treated as invalid, so complete verification just like filing itself.',
+    ],
+    consequenceIfIgnored:
+      'Late filing can attract interest under Section 234A (1% per month on unpaid tax), a late fee under Section 234F, and loss of the right to carry forward certain losses, alongside penalties or prosecution for deliberate tax evasion.',
+  },
+  {
+    id: 'cresp-bribery',
+    title: 'Refuse Bribery & Report Demands',
+    badge: 'Anti-Corruption',
+    summary:
+      'Do not offer or promise bribes to get public work done improperly, and report bribe demands instead of paying silently.',
+    details:
+      'The Prevention of Corruption Act, 1988 punishes both sides of bribery: Section 7 covers public servants accepting undue advantage for improper or dishonest performance of duty, and Section 8 covers giving or promising an undue advantage to induce a public servant to perform a public duty improperly.',
+    example:
+      'A citizen applying for a licence refuses a middleman\'s demand for "speed money", pays only the official fee on the government portal, and saves the digital receipt.',
+    actionTip:
+      'Insist on an official receipt for every fee. Report bribe demands to the department\'s Vigilance Officer, the Central Vigilance Commission (for central government bodies), or your state Anti-Corruption Bureau — and keep date, amount, and name notes.',
+    group: 'tax-honesty',
+    kind: 'Legal Duty',
+    inSimpleWords:
+      'Never give money or gifts to make an official bend rules or do illegal work. Giving a bribe is a crime too — and if someone forces you to pay, there is a strict 7-day rule for reporting it.',
+    legalBasis:
+      'Prevention of Corruption Act, 1988 — Section 7 (public servant being bribed), Section 8 (bribing a public servant) and Section 2(d) (undue advantage)',
+    appliesTo:
+      'Any person dealing with public servants — bribe-givers as well as bribe-takers can be punished',
+    keyPoints: [
+      'Even promising to give a bribe is covered by Section 8 — the official does not have to accept or act on it first.',
+      'Undue advantage is not only cash: it includes gifts and gratifications other than legal remuneration.',
+      'Special proviso for someone compelled to pay: Section 8\'s exception applies ONLY if they report the matter to a law enforcement or investigating agency within 7 days of giving the money.',
+      'If the police are part of the trap investigation, giving money after informing law enforcement to assist investigation is protected under Section 8(2).',
+    ],
+    consequenceIfIgnored:
+      'Bribing a public servant under Section 8 is punishable with imprisonment up to seven years, fine, or both (and a commercial organisation can be fined). A compelled bribe-giver loses the statutory exception by failing to report within 7 days.',
+  },
+  {
+    id: 'cresp-child-education',
+    title: 'Educate Children Aged 6 to 14',
+    badge: 'Article 51A(k)',
+    summary:
+      'Parents and guardians must provide opportunities for education to their child or ward between the ages of six and fourteen years.',
+    details:
+      'Article 51A(k), inserted by the Constitution (Eighty-sixth Amendment) Act, 2002, places a Fundamental Duty on every parent or guardian to provide opportunities for education to their child or ward between the ages of six and fourteen. It goes hand in hand with the child\'s Fundamental Right to free and compulsory education under Article 21A and the Right to Education (RTE) Act, 2009.',
+    example:
+      'A family enrols their 7-year-old in school and supports daily attendance instead of keeping the child at home for domestic work or daily-wage labour.',
+    actionTip:
+      'Enrol every child or ward aged 6 to 14 in school on time, follow up on absences with the teacher or school management committee, and call Childline 1098 or approach local education authorities if a child is out of school.',
+    group: 'community',
+    kind: 'Fundamental Duty (Parents & Guardians)',
+    inSimpleWords:
+      'If you are a parent or guardian, giving your child aged 6 to 14 the chance to go to school is your constitutional duty. School comes before child labour or chores that keep a child out of class.',
+    legalBasis:
+      'Constitution of India, Article 51A(k) and Article 21A; Right of Children to Free and Compulsory Education (RTE) Act, 2009',
+    appliesTo:
+      'Parents and guardians of a child or ward aged 6 to 14 — the duty lies on adults, never on the child',
+    keyPoints: [
+      'RTE rules prohibit admission screening tests and prohibit holding back or expelling children before completing elementary education.',
+      'Free textbooks, meals, and RTE entitlements support schooling — ask the school or local education officer what benefits apply.',
+      'Never blame or punish a child for poverty-related schooling barriers; adults and the State carry the responsibility to fix access.',
+    ],
+    consequenceIfIgnored:
+      'Depriving a child of elementary education violates their Fundamental Right under Article 21A and can bring intervention by child-rights commissions and courts to secure admission. Sending children into prohibited or hazardous child labour attracts separate criminal penalties under labour laws.',
+  },
+  {
+    id: 'cresp-environment-property',
+    title: 'Protect Environment & Public Property',
+    badge: 'Article 51A(g) & (i)',
+    summary:
+      'Protect and improve forests, lakes, rivers, wildlife, and the natural environment, have compassion for living creatures, and safeguard public property.',
+    details:
+      'Article 51A(g) asks citizens to protect and improve the natural environment including forests, lakes, rivers, and wildlife and to have compassion for living creatures. Article 51A(i) calls on them to safeguard public property. Buses, railways, roads, parks, and public hospitals belong to everyone.',
+    example:
+      'A resident segregates household waste, never pours chemicals or trash into a neighbourhood pond, and reports a damaged streetlight or leaking public pipe to the municipal complaint line.',
+    actionTip:
+      'Segregate wet and dry waste, avoid single-use plastics in public water bodies, use municipal complaint apps for damaged public utilities, and discourage vandalism during rallies.',
+    group: 'community',
+    kind: 'Fundamental Duty',
+    inSimpleWords:
+      'Care for nature — trees, rivers, lakes, and animals — and do not damage public things like buses, trains, roads, and parks. Shared spaces only work when everyone looks after them.',
+    legalBasis:
+      'Constitution of India, Article 51A(g) and (i); Environment (Protection) Act, 1986; Wildlife (Protection) Act, 1972; Prevention of Damage to Public Property Act, 1984',
+    appliesTo: 'Every citizen of India',
+    keyPoints: [
+      'Do not dump garbage, sewage, or chemicals into lakes, rivers, wells, or stormwater drains, and avoid open garbage burning.',
+      'Never harm or trade in protected wildlife or fell protected trees without lawful permission.',
+      'Do not break bus windows, damage railway property, deface public walls, or steal public cables and fittings.',
+    ],
+    consequenceIfIgnored:
+      'Polluting water, air, or land and harming protected wildlife can bring statutory penalties, prosecution, and closure or restoration orders. Deliberately damaging public property is a criminal offence under penal and public-property damage laws and can lead to fines, imprisonment, and recovery of damage costs.',
   },
 ];
 

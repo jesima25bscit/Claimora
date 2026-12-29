@@ -1781,3 +1781,14 @@ label.check-row input[type='checkbox'] {
     padding: 16px;
   }
 }
+
+.duty-ignore-box {
+  background: var(--warning-soft);
+  border-left-color: var(--warning);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
+.duty-ignore-box strong {
+  color: var(--text-primary);
+}

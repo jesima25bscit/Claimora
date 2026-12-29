@@ -32,6 +32,7 @@ const FALLBACK_SIMPLE_NAV = [
 ];
 
 const MORE_SECTIONS = [
+  { id: 'rights', targetId: 'citizen-responsibilities', label: 'Citizen Responsibilities' },
   { id: 'laws', label: 'Legal Awareness' },
   { id: 'documents', label: 'Legal Documents' },
   { id: 'definitions', label: 'Legal Terms' },
@@ -217,10 +218,10 @@ export function DashboardView({
           <span className="more-links-label">More sections:</span>
           {MORE_SECTIONS.map((section) => (
             <button
-              key={section.id}
+              key={section.targetId ? `${section.id}-${section.targetId}` : section.id}
               type="button"
               className="more-link-chip"
-              onClick={() => onNavigate(section.id)}
+              onClick={() => onNavigate(section.id, section.targetId || null)}
             >
               {section.label}
             </button>

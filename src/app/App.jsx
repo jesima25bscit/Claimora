@@ -1,6 +1,5 @@
 ﻿import React, { useState, useRef, useEffect } from 'react';
 import {
-  Scale,
   Search,
   Sun,
   Moon,
@@ -12,7 +11,8 @@ import {
 } from 'lucide-react';
 import { APP_INFO } from '../data/legalData';
 import { useClaimoraStore } from '../hooks/useClaimoraStore';
-import { NAV_ITEMS, MOBILE_BOTTOM_NAV } from './navigation';
+import { NAV_ITEMS, MOBILE_BOTTOM_NAV, SIMPLE_NAV_ITEMS } from './navigation';
+import { ClaimoraLogo } from '../components/common/ClaimoraLogo';
 import { AuthView } from '../features/auth/AuthView';
 import { DashboardView } from '../features/dashboard/DashboardView';
 import { RightsView } from '../features/rights/RightsView';
@@ -115,8 +115,8 @@ export default function App() {
     return (
       <div className="app-shell auth-shell">
         <div className="card" style={{ maxWidth: 420, margin: '0 auto', textAlign: 'center', padding: 28 }}>
-          <div className="brand-mark brand-mark-lg" style={{ margin: '0 auto 14px' }}>
-            <Scale size={24} />
+          <div className="logo-center" style={{ marginBottom: 14 }}>
+            <ClaimoraLogo size={56} />
           </div>
           <h2 style={{ marginBottom: 6 }}>Loading {APP_INFO.name}</h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
@@ -179,9 +179,7 @@ export default function App() {
               if (e.key === 'Enter') handleNavigate('dashboard');
             }}
           >
-            <div className="brand-mark" aria-hidden="true">
-              <Scale size={22} />
-            </div>
+            <ClaimoraLogo size={42} className="brand-mark-svg" />
             <div>
               <div className="brand-title">{APP_INFO.name}</div>
               <div className="brand-sub">Consumer Legal Awareness</div>
@@ -322,6 +320,8 @@ export default function App() {
               store={store}
               onNavigate={handleNavigate}
               onOpenBeginnerWizard={openBeginnerWizard}
+              simpleNavItems={SIMPLE_NAV_ITEMS}
+              activeView={activeView}
             />
           )}
           {activeView === 'rights' && (

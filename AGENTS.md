@@ -31,10 +31,10 @@ Claimora is **React 19 + Vite 6 + Capacitor 9** in JavaScript/JSX. Do not scaffo
 |---|---|
 | Entry | `index.html` -> `src/main.jsx` -> `src/app/App.jsx` |
 | UI and routing | Custom view state (`activeView`) + `history.pushState`/`popstate` in `src/app/App.jsx`; no React Router |
-| Navigation config | `src/app/navigation.js` (`NAV_ITEMS` 13 sidebar items, `MOBILE_BOTTOM_NAV` 5 items) |
+| Navigation config | `src/app/navigation.js` (`NAV_ITEMS` 13 sidebar items, `SIMPLE_NAV_ITEMS` 5-item simple nav — Home, Legal Rights, Complaints, Guidance, Profile; `MOBILE_BOTTOM_NAV` reuses `SIMPLE_NAV_ITEMS`) |
 | Theme | Navy (`#0B1F3D` / `#133A6B`), white, and light-blue palette in `src/styles/theme.css` (CSS variables + `--primary-text`/`--on-primary` tokens), navy sidebar in both modes, light/dark via `data-theme`; no Material UI or Tailwind |
 | Feature screens | `src/features/<domain>/` — 13 folders (`auth`, `dashboard`, `categories`, `rights`, `guidance`, `documents`, `definitions`, `laws` (exports `LawsView` and `DecisionsView`), `saved`, `notifications`, `faq`, `support`, `search`) |
-| Shared UI | `src/components/common/ActionControls.jsx` (reusable bookmark / mark-learned controls) |
+| Shared UI | `src/components/common/ActionControls.jsx` (bookmark / mark-learned controls) and `ClaimoraLogo.jsx` (inline SVG shield-and-scales logo + wordmark); favicon at `public/favicon.svg` |
 | Architecture doc | `docs/ARCHITECTURE.md` (layer responsibilities, dependency rules, how to add a feature) |
 | State | Single hook `src/hooks/useClaimoraStore.js` (no Redux/Context store) |
 | Persistence | IndexedDB `claimora_db` v1 (`users`, `userState`, `meta`) in `src/services/db.js`, per-user key (email or `guest`), one-time migration from legacy localStorage keys |

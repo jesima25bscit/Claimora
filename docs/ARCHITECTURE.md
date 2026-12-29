@@ -14,10 +14,12 @@ Source-Code/
 │   ├── main.jsx                    # Entry point: mounts <App /> and loads theme.css
 │   ├── app/                        # Application shell and wiring
 │   │   ├── App.jsx                 # Root component: session gate, navigation shell, view switch
-│   │   └── navigation.js           # NAV_ITEMS (sidebar) and MOBILE_BOTTOM_NAV config
+│   │   ├── navigation.js           # NAV_ITEMS, SIMPLE_NAV_ITEMS, MOBILE_BOTTOM_NAV
+│   │   └── navigation.test.mjs     # Unit tests for navigation config
 │   ├── components/
 │   │   └── common/                 # Reusable cross-feature UI components
-│   │       └── ActionControls.jsx  # Save/bookmark and mark-learned controls
+│   │       ├── ActionControls.jsx  # Save/bookmark and mark-learned controls
+│   │       └── ClaimoraLogo.jsx    # Inline SVG shield-and-scales logo + wordmark
 │   ├── features/                   # Domain feature modules (one folder per domain)
 │   │   ├── auth/AuthView.jsx
 │   │   ├── dashboard/DashboardView.jsx
@@ -85,7 +87,8 @@ main.jsx
 - Navigation is custom, not React Router: `activeView` in `src/app/App.jsx` plus `window.history.pushState` and a `popstate` listener.
 - `src/app/navigation.js` exports:
   - `NAV_ITEMS` — 13 sidebar items (`dashboard`, `laws`, `rights`, `guidance`, `categories`, `documents`, `definitions`, `decisions`, `saved`, `notifications`, `faq`, `support`, `account`).
-  - `MOBILE_BOTTOM_NAV` — 5 mobile items (`dashboard`, `rights`, `guidance`, `documents`, `saved`).
+  - `SIMPLE_NAV_ITEMS` — 5-item simple navigation shown on Home (quick bar and menu cards): Home (`dashboard`), Legal Rights (`rights`), Complaints (`categories`), Guidance (`guidance`), Profile (`account`).
+  - `MOBILE_BOTTOM_NAV` — aliases `SIMPLE_NAV_ITEMS` (`dashboard`, `rights`, `categories`, `guidance`, `account`) so mobile bottom navigation matches the simple navigation menu.
 - Global search is a view state (`activeView === 'search'`) fed by `searchQuery` into `SearchResultsView`.
 - To add a new sidebar screen:
   1. Create `src/features/<domain>/<Domain>View.jsx`.
@@ -101,7 +104,7 @@ main.jsx
 
 ## 5. Testing conventions
 
-- Unit tests use Node's built-in test runner (`node:test` + `node:assert/strict`), ESM `.mjs` files colocated next to the module under test in `src/utils/`.
+- Unit tests use Node's built-in test runner (`node:test` + `node:assert/strict`), ESM `.mjs` files colocated next to the module under test in `src/utils/` (plus `src/app/navigation.test.mjs` for pure navigation config, which imports `lucide-react` metadata without rendering DOM).
 - Run all tests from the project root with `npm.cmd test` (alias for `node --test`, which auto-discovers `*.test.mjs` and skips `node_modules/`).
 - Keep `utils/` and `data/` pure so tests run in Node without a browser, IndexedDB, or DOM. For future store tests, inject/mock the `services/db.js` boundary rather than modifying production exports.
 

@@ -1,35 +1,55 @@
 import React from 'react';
 import {
+  Home,
   ShieldCheck,
-  AlertTriangle,
-  BookOpen,
+  MessageSquareWarning,
   Compass,
-  Scale,
-  PhoneCall,
-  Lightbulb,
+  UserCircle2,
   ArrowRight,
   Bookmark,
   History,
   FileCheck2,
   Sparkles,
-  FileText,
-  HelpCircle,
-  Bell,
   ClipboardEdit,
 } from 'lucide-react';
 import {
+  APP_INFO,
   CONSUMER_RIGHTS,
   CITIZEN_RIGHTS,
   CONSUMER_RESPONSIBILITIES,
   CITIZEN_RESPONSIBILITIES,
-  COMPLAINT_CATEGORIES,
   LEGAL_DEFINITIONS,
   CONSUMER_LAWS,
-  LEGAL_DOCUMENT_TEMPLATES,
-  FAQ_ITEMS,
 } from '../../data/legalData';
+import { ClaimoraLogo } from '../../components/common/ClaimoraLogo';
 
-export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
+const FALLBACK_SIMPLE_NAV = [
+  { id: 'dashboard', label: 'Home', icon: Home, description: 'Return to the welcome overview and your progress.' },
+  { id: 'rights', label: 'Legal Rights', icon: ShieldCheck, description: 'Understand your consumer and citizen rights and duties.' },
+  { id: 'categories', label: 'Complaints', icon: MessageSquareWarning, description: 'Find your complaint type, warning signs, and remedies.' },
+  { id: 'guidance', label: 'Guidance', icon: Compass, description: 'Follow step-by-step guidance and prepare your complaint.' },
+  { id: 'account', label: 'Profile', icon: UserCircle2, description: 'View your profile, sign in, or manage your local account.' },
+];
+
+const MORE_SECTIONS = [
+  { id: 'laws', label: 'Legal Awareness' },
+  { id: 'documents', label: 'Legal Documents' },
+  { id: 'definitions', label: 'Legal Terms' },
+  { id: 'decisions', label: 'Informed Decisions' },
+  { id: 'saved', label: 'Saved & History' },
+  { id: 'notifications', label: 'Notifications' },
+  { id: 'faq', label: 'FAQs' },
+  { id: 'support', label: 'Help & Support' },
+];
+
+export function DashboardView({
+  store,
+  onNavigate,
+  onOpenBeginnerWizard,
+  simpleNavItems = [],
+  activeView = 'dashboard',
+}) {
+  const navItems = simpleNavItems.length ? simpleNavItems : FALLBACK_SIMPLE_NAV;
   const totalLearnable =
     CONSUMER_RIGHTS.length +
     CITIZEN_RIGHTS.length +
@@ -42,112 +62,37 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
     100,
     Math.round((learnedCount / Math.max(1, totalLearnable)) * 100)
   );
-  const unreadNotifs = store.notifications.filter((n) => !n.read).length;
-
-  const homeCorePillars = [
-    {
-      id: 'laws',
-      title: 'Legal Awareness',
-      desc: 'Understand consumer & citizen protection laws in plain language.',
-      icon: Scale,
-      tone: 'icon-primary',
-      meta: `${CONSUMER_LAWS.length} law guides`,
-    },
-    {
-      id: 'rights',
-      title: 'My Rights & Duties',
-      desc: 'Explore citizen rights, consumer rights, and legal responsibilities.',
-      icon: ShieldCheck,
-      tone: 'icon-success',
-      meta: `${CONSUMER_RIGHTS.length + CITIZEN_RIGHTS.length} rights`,
-    },
-    {
-      id: 'guidance',
-      targetTab: 'prep',
-      title: 'Complaint Preparation',
-      desc: 'Fill out the Complaint Form, save drafts, and verify required proof.',
-      icon: ClipboardEdit,
-      tone: 'icon-accent',
-      meta: `${store.savedDrafts.length} saved drafts`,
-    },
-    {
-      id: 'guidance',
-      targetTab: 'steps',
-      title: 'Legal Guidance',
-      desc: 'Follow simple 6-step complaint guidance or use the beginner wizard.',
-      icon: Compass,
-      tone: 'icon-warning',
-      meta: '6-step process',
-    },
-  ];
-
-  const dashboardTiles = [
-    {
-      id: 'categories',
-      title: 'Complaint Categories',
-      desc: 'Consumer, cybercrime, workplace, public services, fraud, defects, & more.',
-      icon: AlertTriangle,
-      tone: 'icon-danger',
-      meta: `${COMPLAINT_CATEGORIES.length} categories`,
-    },
-    {
-      id: 'documents',
-      title: 'Legal Documents',
-      desc: 'Sample complaint letters and customizable dispute notice templates.',
-      icon: FileText,
-      tone: 'icon-primary',
-      meta: `${LEGAL_DOCUMENT_TEMPLATES.length} templates`,
-    },
-    {
-      id: 'definitions',
-      title: 'Legal Definitions',
-      desc: 'Plain-English meanings of MRP, Chargeback, Jurisdiction, & more.',
-      icon: BookOpen,
-      tone: 'icon-success',
-      meta: `${LEGAL_DEFINITIONS.length} key terms`,
-    },
-    {
-      id: 'decisions',
-      title: 'Informed Decisions',
-      desc: 'Compare refund vs. repair, check seller risks, and act smart.',
-      icon: Lightbulb,
-      tone: 'icon-warning',
-      meta: 'Decision helper',
-    },
-    {
-      id: 'faq',
-      title: 'FAQs & Answers',
-      desc: 'Simple answers to common questions about legal rights & filings.',
-      icon: HelpCircle,
-      tone: 'icon-primary',
-      meta: `${FAQ_ITEMS.length} FAQs`,
-    },
-    {
-      id: 'support',
-      title: 'Help & Support',
-      desc: 'App usage guide plus verified official helplines & portals.',
-      icon: PhoneCall,
-      tone: 'icon-accent',
-      meta: 'Helplines & guide',
-    },
-  ];
+  const firstName =
+    store.session && !store.session.isGuest
+      ? store.session.name.split(' ')[0]
+      : null;
 
   return (
     <div>
-      {/* Hero Banner */}
-      <section className="hero-banner">
+      {/* Welcome Hero with Claimora Logo */}
+      <section className="hero-banner home-hero">
         <div>
+          <div className="home-logo-wrap">
+            <ClaimoraLogo
+              size={72}
+              withWordmark
+              tone="light"
+              tagline={APP_INFO.tagline}
+            />
+          </div>
           <span className="hero-eyebrow">
             <Sparkles size={13} />
-            Claimora Legal Awareness Platform
+            {firstName ? 'Welcome back to Claimora' : 'Welcome to Claimora'}
           </span>
           <h1>
-            {store.session && !store.session.isGuest
-              ? `Welcome back, ${store.session.name.split(' ')[0]}.`
-              : 'Know Your Rights. Prepare Stronger Complaints.'}
+            {firstName
+              ? `Welcome back, ${firstName}!`
+              : 'Welcome! Know Your Rights with Confidence.'}
           </h1>
           <p>
-            Understand your rights, prepare stronger complaints, and organize evidence with confidence. Clear guidance, practical templates, and secure offline access in one place.
+            Welcome to your legal awareness companion. Explore your legal rights,
+            understand your complaint options, and prepare clear, well-organized
+            complaints step by step.
           </p>
           <div className="hero-cta-row">
             <button
@@ -156,7 +101,7 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
               onClick={() => onNavigate('guidance', 'prep')}
             >
               <ClipboardEdit size={17} />
-              Open Complaint Form
+              Prepare a Complaint
             </button>
             <button
               type="button"
@@ -164,15 +109,15 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
               onClick={onOpenBeginnerWizard}
             >
               <Compass size={17} />
-              Where to Begin
+              Where Do I Begin?
             </button>
             <button
               type="button"
               className="btn btn-ghost-light"
-              onClick={() => onNavigate('notifications')}
+              onClick={() => onNavigate('rights')}
             >
-              <Bell size={17} />
-              Alerts {unreadNotifs > 0 ? `(${unreadNotifs})` : ''}
+              <ShieldCheck size={17} />
+              My Legal Rights
             </button>
           </div>
         </div>
@@ -180,9 +125,14 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
         <div className="hero-stats-panel">
           <div className="hero-stat">
             <div className="hero-stat-num">
-              {learnedCount}<span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.8 }}>/{totalLearnable}</span>
+              {learnedCount}
+              <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.8 }}>
+                /{totalLearnable}
+              </span>
             </div>
-            <div className="hero-stat-label">Topics learned ({progressPct}%)</div>
+            <div className="hero-stat-label">
+              Topics learned ({progressPct}%)
+            </div>
           </div>
           <div className="hero-stat">
             <div className="hero-stat-num">{store.savedDrafts.length}</div>
@@ -193,64 +143,88 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
             <div className="hero-stat-label">Bookmarks</div>
           </div>
           <div className="hero-stat">
-            <div className="hero-stat-num">{store.completedSteps.length}<span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.8 }}>/6</span></div>
+            <div className="hero-stat-num">
+              {store.completedSteps.length}
+              <span style={{ fontSize: '0.9rem', fontWeight: 600, opacity: 0.8 }}>
+                /6
+              </span>
+            </div>
             <div className="hero-stat-label">Guidance steps done</div>
           </div>
         </div>
       </section>
 
-      {/* Home Core 4 Pillars (Prompt 3) */}
-      <section style={{ marginBottom: 24 }}>
+      {/* Simple Five-Item Navigation Menu */}
+      <section className="home-simple-nav" aria-labelledby="home-nav-heading">
         <div className="section-header">
           <div>
-            <h2 className="section-title">Home Quick Access</h2>
+            <h2 id="home-nav-heading" className="section-title">
+              Navigation Menu
+            </h2>
             <p className="section-subtitle">
-              Core sections: Legal Awareness, My Rights, Complaint Preparation, and Legal Guidance
+              Jump straight to Home, Legal Rights, Complaints, Guidance, or Profile.
             </p>
           </div>
         </div>
-        <div className="grid-2">
-          {homeCorePillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
+
+        <nav className="simple-nav-bar" aria-label="Simple section navigation">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeView === item.id;
             return (
-              <div
-                key={`${pillar.id}-${idx}`}
-                className="card card-interactive"
-                onClick={() => onNavigate(pillar.id, pillar.targetTab || null)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    onNavigate(pillar.id, pillar.targetTab || null);
-                  }
-                }}
+              <button
+                key={`bar-${item.id}`}
+                type="button"
+                className={`simple-nav-link ${isActive ? 'active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => onNavigate(item.id)}
               >
-                <div className="card-top">
-                  <div className={`icon-box ${pillar.tone}`}>
-                    <Icon size={20} />
-                  </div>
-                  <span className="pill pill-primary">{pillar.meta}</span>
-                </div>
-                <h3>{pillar.title}</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  {pillar.desc}
-                </p>
-                <div
-                  style={{
-                    marginTop: 'auto',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    color: 'var(--primary-text)',
-                    fontWeight: 600,
-                    fontSize: '0.86rem',
-                  }}
-                >
-                  Open {pillar.title} <ArrowRight size={15} />
-                </div>
-              </div>
+                <Icon size={16} />
+                <span>{item.label}</span>
+              </button>
             );
           })}
+        </nav>
+
+        <div className="simple-nav-grid">
+          {navItems.map((item, index) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={`card-${item.id}`}
+                type="button"
+                className="simple-nav-card"
+                onClick={() => onNavigate(item.id)}
+              >
+                <div className="simple-nav-card-top">
+                  <span
+                    className={`icon-box ${
+                      index % 2 === 0 ? 'icon-primary' : 'icon-accent'
+                    }`}
+                  >
+                    <Icon size={20} />
+                  </span>
+                  <ArrowRight size={16} className="simple-nav-arrow" />
+                </div>
+                <span className="simple-nav-card-title">{item.label}</span>
+                <p className="simple-nav-card-desc">{item.description}</p>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="more-links-row">
+          <span className="more-links-label">More sections:</span>
+          {MORE_SECTIONS.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className="more-link-chip"
+              onClick={() => onNavigate(section.id)}
+            >
+              {section.label}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -291,7 +265,8 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') onNavigate('guidance', 'prep');
+              if (e.key === 'Enter' || e.key === ' ')
+                onNavigate('guidance', 'prep');
             }}
           >
             <div className="card-top">
@@ -323,59 +298,6 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
               ready-made letter template from Legal Documents.
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* Dashboard Features Grid */}
-      <section style={{ marginBottom: 24 }}>
-        <div className="section-header">
-          <div>
-            <h2 className="section-title">All Legal Awareness Dashboard Tools</h2>
-            <p className="section-subtitle">
-              Browse dispute categories, sample letters, terms, FAQs, and support
-            </p>
-          </div>
-        </div>
-        <div className="grid-3">
-          {dashboardTiles.map((tile) => {
-            const Icon = tile.icon;
-            return (
-              <div
-                key={tile.id}
-                className="card card-interactive"
-                onClick={() => onNavigate(tile.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') onNavigate(tile.id);
-                }}
-              >
-                <div className="card-top">
-                  <div className={`icon-box ${tile.tone}`}>
-                    <Icon size={20} />
-                  </div>
-                  <span className="pill pill-primary">{tile.meta}</span>
-                </div>
-                <h3>{tile.title}</h3>
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  {tile.desc}
-                </p>
-                <div
-                  style={{
-                    marginTop: 'auto',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    color: 'var(--primary-text)',
-                    fontWeight: 600,
-                    fontSize: '0.86rem',
-                  }}
-                >
-                  Open section <ArrowRight size={15} />
-                </div>
-              </div>
-            );
-          })}
         </div>
       </section>
 

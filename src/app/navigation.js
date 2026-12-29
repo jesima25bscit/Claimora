@@ -1,9 +1,11 @@
 import {
+  Home,
   LayoutDashboard,
   Scale,
   ShieldCheck,
   Compass,
   AlertTriangle,
+  MessageSquareWarning,
   FileText,
   BookOpen,
   Lightbulb,
@@ -30,10 +32,37 @@ export const NAV_ITEMS = [
   { id: 'account', label: 'Account / Login', icon: UserCircle2 },
 ];
 
-export const MOBILE_BOTTOM_NAV = [
-  { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
-  { id: 'rights', label: 'Rights', icon: ShieldCheck },
-  { id: 'guidance', label: 'Complaint', icon: Compass },
-  { id: 'documents', label: 'Docs', icon: FileText },
-  { id: 'saved', label: 'History', icon: Bookmark },
+export const SIMPLE_NAV_ITEMS = [
+  {
+    id: 'dashboard',
+    label: 'Home',
+    icon: Home,
+    description: 'Return to the welcome overview, quick actions, and your progress.',
+  },
+  {
+    id: 'rights',
+    label: 'Legal Rights',
+    icon: ShieldCheck,
+    description: 'Understand your consumer and citizen rights and duties.',
+  },
+  {
+    id: 'categories',
+    label: 'Complaints',
+    icon: MessageSquareWarning,
+    description: 'Find your complaint type, warning signs, and remedies.',
+  },
+  {
+    id: 'guidance',
+    label: 'Guidance',
+    icon: Compass,
+    description: 'Follow step-by-step guidance and prepare your complaint.',
+  },
+  {
+    id: 'account',
+    label: 'Profile',
+    icon: UserCircle2,
+    description: 'View your profile, sign in, or manage your local account.',
+  },
 ];
+
+export const MOBILE_BOTTOM_NAV = SIMPLE_NAV_ITEMS;

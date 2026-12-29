@@ -41,7 +41,7 @@ The codebase is organized in a feature-first modular structure (full dependency 
 
 - `src/main.jsx` — React 19 `createRoot` + `StrictMode`, loads `styles/theme.css` and `app/App`.
 - `src/app/App.jsx` — root shell: hydration/auth gate, active view switching, History API sync, global search box, toasts, badges.
-- `src/app/navigation.js` — extracted `NAV_ITEMS` (13 sidebar items) and `MOBILE_BOTTOM_NAV` (5 items).
+- `src/app/navigation.js` — extracted `NAV_ITEMS` (13 sidebar items) and `MOBILE_BOTTOM_NAV` (now aliases the 5-item `SIMPLE_NAV_ITEMS`: Home, Legal Rights, Complaints, Guidance, Profile).
 - `src/components/common/ActionControls.jsx` — shared bookmark / mark-learned UI controls.
 - `src/features/` — 13 domain folders:
   - `auth/AuthView.jsx`, `dashboard/DashboardView.jsx`, `categories/CategoriesView.jsx`, `rights/RightsView.jsx`

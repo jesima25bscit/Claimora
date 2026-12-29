@@ -1,0 +1,19 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="claimora-favicon-shield" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2B7DE9"/>
+      <stop offset="0.55" stop-color="#174C8C"/>
+      <stop offset="1" stop-color="#0B1F3D"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3L56 11.5V30.5C56 46 45.5 56.5 32 61.5C18.5 56.5 8 46 8 30.5V11.5L32 3Z" fill="url(#claimora-favicon-shield)" stroke="#BDE0FF" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M32 8.5L50.5 15V30.5C50.5 42.7 42.2 51.3 32 55.6C21.8 51.3 13.5 42.7 13.5 30.5V15L32 8.5Z" stroke="#93CBFF" stroke-opacity="0.3" stroke-width="1.2"/>
+  <circle cx="32" cy="17.5" r="2.5" fill="#E3F2FF"/>
+  <rect x="30.5" y="20" width="3" height="23" rx="1.5" fill="#FFFFFF"/>
+  <path d="M23.5 46.5H40.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16.5 24.5H47.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M17 24.5L12.5 33.5M17 24.5L21.5 33.5" stroke="#E3F2FF" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M10 33.5H24C23.4 37.8 20.6 40 17 40C13.4 40 10.6 37.8 10 33.5Z" fill="#7CC2FF" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M47 24.5L42.5 33.5M47 24.5L51.5 33.5" stroke="#E3F2FF" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M40 33.5H54C53.4 37.8 50.6 40 47 40C43.4 40 40.6 37.8 40 33.5Z" fill="#7CC2FF" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"/>
+</svg>

@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [90585b0] - 2026-12-29 22:11:38 IST
+
+- **Progression**: `0aeabee` --> `d361ecd` --> `90585b0`
+- **Old Commit Hash**: `0aeabee` (changelog commit: `d361ecd`)
+- **New Commit Hash**: `90585b0`
+- **Timestamp (IST)**: `2026-12-29 22:11:38 IST`
+- **Commit Message**: `chore: restructure project and add tooling`
+
+### Progression Summary
+Reorganizes the React app into a feature-first structure across src/app, src/features, src/components/common, and src/services while preserving every existing module.
+Extracts navigation configuration, updates relative imports, and adds architecture and implementation plan docs under docs/.
+Adds auth and search edge-case unit tests plus an npm test script, and expands .gitignore for secrets and build outputs.
+Adds AGENTS.md, OpenCode project config, and a repository-safe /commit command for Claimora.
+
+### Keylogger Report
+Newest log remains 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37), predating today's commit.
+Its window headers cover VS Code and OpenCode and it contains 91 backspace markers.
+Keyword checks found no references to Claimora, structure, features, refactor, git, or commit commands.
+The log therefore does not record this restructuring or commit activity; raw keystrokes and private text are omitted.
+
+---
+
 ## [0aeabee] - 2026-12-29 21:55:58 IST
 
 - **Progression**: `348bfdf` --> `411e4de` --> `0aeabee`

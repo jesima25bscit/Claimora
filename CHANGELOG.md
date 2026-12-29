@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [42f9161] - 2026-12-29 22:40:48 IST
+
+- **Progression**: `8c63910` --> `aec162c` --> `42f9161`
+- **Old Commit Hash**: `8c63910` (changelog commit: `aec162c`)
+- **New Commit Hash**: `42f9161`
+- **Timestamp (IST)**: `2026-12-29 22:40:48 IST`
+- **Commit Message**: `feat(rights): add plain-language citizen rights section`
+
+### Progression Summary
+Expands CITIZEN_RIGHTS from 4 to 12 basic citizen rights in simple language, preserving the original 4 IDs and base fields while adding plain-word explanations, daily-life points, legal basis, who is protected, and verified official help channels.
+Redesigns RightsView to open on Basic Citizen Rights by default with an intro banner, keyword search, topic filter chips with counts, and clean cards, while keeping Consumer Rights, Legal Responsibilities, Save, and Mark Learned intact.
+Adds deep-link focus for citizen rights from global search, saved items, and history (plus Dashboard recent activity passing item IDs) and indexes plain-language rights fields in search.
+Adds rightsLogic.js pure filter helpers and rightsLogic.test.mjs unit tests plus theme.css styles and doc updates; verified with 16/16 passing unit tests and a clean temp-dir production build.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37 IST), roughly 8.4 days before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero references to claimora, rights, citizen, arrest, speech, education, equality, or fundamental.
+The log therefore does not record this legal rights work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [8c63910] - 2026-12-29 22:30:27 IST
 
 - **Progression**: `2fc7bc5` --> `d8f9ea9` --> `8c63910`

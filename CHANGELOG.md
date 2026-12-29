@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d1001fe] - 2026-12-29 23:09:15 IST
+
+- **Progression**: `285f8ff` --> `58e8b8e` --> `d1001fe`
+- **Old Commit Hash**: `285f8ff` (changelog commit: `58e8b8e`)
+- **New Commit Hash**: `d1001fe`
+- **Timestamp (IST)**: `2026-12-29 23:09:15 IST`
+- **Commit Message**: `fix(helplines): correct e-Jagriti URL and official filing instructions`
+
+### Progression Summary
+Corrects the official e-Jagriti consumer e-filing portal URL in OFFICIAL_HELPLINES from `https://ejagriti.gov.in` to `https://e-jagriti.gov.in`.
+Updates e-Jagriti preparation guidance to state that a signed notarized affidavit is mandatory and to reference prescribed memo of parties/synopsis formats and numbered evidence annexures.
+Updates RBI Integrated Ombudsman (CMS) preparation guidance to include the RBI Integrated Ombudsman Scheme, 2026 filing window of 90 days from reply-window expiry or the last bank communication, whichever is later.
+Scoped strictly to `src/data/legalData.js` (`OFFICIAL_HELPLINES` entries `help-rbi` and `help-ejagriti`); uncommitted complaint-guide helper and test files remain outside this commit.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.44 days (about 202.5 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this helpline URL/guidance update or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [285f8ff] - 2026-12-29 22:59:43 IST
 
 - **Progression**: `b78845b` --> `e2b7c61` --> `285f8ff`

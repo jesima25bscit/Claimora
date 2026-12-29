@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [348bfdf] - 2026-12-29 21:53:26 IST
+
+- **Progression**: `15749f9` --> `34b4b35` --> `348bfdf`
+- **Old Commit Hash**: `15749f9` (changelog commit: `34b4b35`)
+- **New Commit Hash**: `348bfdf`
+- **Timestamp (IST)**: `2026-12-29 21:53:26 IST`
+- **Commit Message**: `docs(readme): add problem and solution`
+
+### Progression Summary
+Adds a Problem Description & Solution section to README.md.
+Explains that users may not know where to start with consumer rights and complaint preparation.
+Summarizes Claimora as one structured resource for definitions, rights, responsibilities, and guidance.
+Documentation-only update; no application code was changed.
+
+### Keylogger Report
+Newest log remains 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37), predating today's commit.
+Its window headers show VS Code and OpenCode activity, with 91 backspace markers reconstructed locally.
+Reconstructed text has no matches for README, Claimora, problem, solution, complaint, rights, or Git commands.
+The log therefore does not directly capture this README edit; raw keystrokes and private text are omitted.
+
+---
+
 ## [15749f9] - 2026-12-29 21:50:56 IST
 
 - **Progression**: `4284039` --> `15749f9`

@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [06b4555] - 2026-12-29 23:26:38 IST
+
+- **Progression**: `d1001fe` --> `3c51fe2` --> `06b4555`
+- **Old Commit Hash**: `d1001fe` (changelog commit: `3c51fe2`)
+- **New Commit Hash**: `06b4555`
+- **Timestamp (IST)**: `2026-12-29 23:26:38 IST`
+- **Commit Message**: `feat(complaints): add preparation guide and complaint categories`
+
+### Progression Summary
+Adds a step-by-step How to Prepare a Complaint guide tab (default in GuidanceView) with 4 escalation routes, a 7-step walkthrough, an 8-part complaint letter anatomy, and a copyable letter template, backed by pure guidanceLogic helpers and unit tests.
+Reorders and enriches COMPLAINT_CATEGORIES (still 8 items, legacy IDs and names preserved) with Consumer, Cybercrime, Public Services, and Workplace first, adding group labels, plain-language summaries, examples, time limits, verified official filing channels, and recommended guide routes, rendered in CategoriesView with 4 featured cards, group filters, keyword search, and deep-linked playbooks plus 4 featured category cards on Home.
+Wires deep links for guidance targets (guide/prep/steps/wizard tabs, step-*, req-*, guide-step-*, route-*) and category cat-* IDs, indexes the new guide and category fields in searchIndex (127-entry corpus across 12 types), and adds .guide-* styles plus callout class pairing fixes.
+Updates AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md; verified with 32/32 passing unit tests (including 5 new categoryLogic tests) and a non-destructive temp-directory Vite production build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.45 days (about 202.8 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this complaint-guide and complaint-categories work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [d1001fe] - 2026-12-29 23:09:15 IST
 
 - **Progression**: `285f8ff` --> `58e8b8e` --> `d1001fe`

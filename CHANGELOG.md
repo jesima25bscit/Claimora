@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2fc7bc5] - 2026-12-29 22:21:09 IST
+
+- **Progression**: `90585b0` --> `4dc4c55` --> `2fc7bc5`
+- **Old Commit Hash**: `90585b0` (changelog commit: `4dc4c55`)
+- **New Commit Hash**: `2fc7bc5`
+- **Timestamp (IST)**: `2026-12-29 22:21:09 IST`
+- **Commit Message**: `style: apply navy, white, and light blue legal theme`
+
+### Progression Summary
+Redesigns src/styles/theme.css around a navy, white, and light-blue palette in both light and dark modes, with a navy sidebar in both modes and accessible --primary-text/--on-primary tokens.
+Replaces amber and gold accents with light blue across buttons, badges, bookmarks, progress bar, hero banner, toast icon, and the index.html theme-color meta tag.
+Fixes the 10 malformed className attributes in GuidanceView.jsx, the replacement-character separator in LawsAndDecisionsView.jsx, and inline primary text/icon colors in views and App.jsx.
+Updates AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md to document the theme and resolved items; verified with 9/9 unit tests, a clean temp-dir build, and WCAG AA contrast checks.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37 IST), roughly 8.4 days before this commit.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, and 3 other application headers).
+Aggregate keyword checks found zero references to claimora, theme, navy, light blue, styles, GuidanceView, CSS, or legal theme.
+The log therefore predates and does not record this theme work or commit activity; raw keystrokes and private window text are omitted.
+
+---
+
 ## [90585b0] - 2026-12-29 22:11:38 IST
 
 - **Progression**: `0aeabee` --> `d361ecd` --> `90585b0`

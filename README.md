@@ -8,6 +8,10 @@
 
 **Solution:** Claimora provides a structured consumer legal awareness resource that brings together important definitions, consumer rights and responsibilities, and step-by-step complaint preparation guidance in one accessible platform.
 
+## Application Outcome/Use
+
+Users can find everything needed for complaint preparation in one place, make informed decisions, and keep a record of their choices and learning progress.
+
 ## Run Locally
 
 ```powershell

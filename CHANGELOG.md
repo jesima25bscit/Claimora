@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8c63910] - 2026-12-29 22:30:27 IST
+
+- **Progression**: `2fc7bc5` --> `d8f9ea9` --> `8c63910`
+- **Old Commit Hash**: `2fc7bc5` (changelog commit: `d8f9ea9`)
+- **New Commit Hash**: `8c63910`
+- **Timestamp (IST)**: `2026-12-29 22:30:27 IST`
+- **Commit Message**: `feat(ui): add home logo welcome hero and simple navigation`
+
+### Progression Summary
+Adds a custom SVG shield-and-scales ClaimoraLogo component and public/favicon.svg favicon, displayed on the Home hero, sidebar, loading screen, and auth card.
+Redesigns the default Home view with a welcome message, personalized greeting, and hero action buttons while keeping priority reminders and progress/history cards.
+Introduces a five-item simple navigation (Home, Legal Rights, Complaints, Guidance, Profile) with a quick-jump bar and menu cards on Home plus matching mobile bottom tabs, plus extra Home chips for remaining sections.
+Adds navigation configuration tests and updates AGENTS.md and docs; verified with 12/12 passing unit tests and a clean temp-dir production build.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37 IST), roughly 8.4 days before this commit.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, and 3 other application headers).
+Aggregate keyword checks found zero references to claimora, home, logo, navigation, welcome, profile, or dashboard.
+The log therefore predates and does not record this home and navigation work or commit activity; raw keystrokes and private window text are omitted.
+
+---
+
 ## [2fc7bc5] - 2026-12-29 22:21:09 IST
 
 - **Progression**: `90585b0` --> `4dc4c55` --> `2fc7bc5`

@@ -14,8 +14,8 @@ import {
   Gavel,
   ArrowRight,
 } from 'lucide-react';
-import { COMPLAINT_CATEGORIES } from '../data/legalData';
-import { ActionControls } from './ActionControls';
+import { COMPLAINT_CATEGORIES } from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 const CATEGORY_ICONS = {
   'cat-fraud': ShieldAlert,

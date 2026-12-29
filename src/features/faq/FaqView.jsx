@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp, Search } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/legalData';
-import { ActionControls } from './ActionControls';
+import { FAQ_ITEMS } from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function FaqView({ store, onNotify }) {
   const [openId, setOpenId] = useState(FAQ_ITEMS[0].id);

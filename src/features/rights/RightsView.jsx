@@ -5,8 +5,8 @@ import {
   CITIZEN_RIGHTS,
   CONSUMER_RESPONSIBILITIES,
   CITIZEN_RESPONSIBILITIES,
-} from '../data/legalData';
-import { ActionControls } from './ActionControls';
+} from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function RightsView({ store, onNotify }) {
   const [tab, setTab] = useState('consumer-rights');

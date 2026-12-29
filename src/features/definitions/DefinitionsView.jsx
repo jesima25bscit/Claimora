@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { BookOpen, Search } from 'lucide-react';
-import { LEGAL_DEFINITIONS } from '../data/legalData';
-import { ActionControls } from './ActionControls';
+import { LEGAL_DEFINITIONS } from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function DefinitionsView({ store, onNotify }) {
   const [filterCategory, setFilterCategory] = useState('All');

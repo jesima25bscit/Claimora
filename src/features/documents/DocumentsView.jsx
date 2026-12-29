@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { FileText, Copy, Download } from 'lucide-react';
-import { LEGAL_DOCUMENT_TEMPLATES } from '../data/legalData';
-import { ActionControls } from './ActionControls';
+import { LEGAL_DOCUMENT_TEMPLATES } from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function DocumentsView({ store, onNotify }) {
   const [selectedCategory, setSelectedCategory] = useState('All');

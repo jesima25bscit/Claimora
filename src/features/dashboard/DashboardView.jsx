@@ -27,7 +27,7 @@ import {
   CONSUMER_LAWS,
   LEGAL_DOCUMENT_TEMPLATES,
   FAQ_ITEMS,
-} from '../data/legalData';
+} from '../../data/legalData';
 
 export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
   const totalLearnable =

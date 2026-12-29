@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { PhoneCall, ExternalLink, Copy, Clock, Compass } from 'lucide-react';
-import { OFFICIAL_HELPLINES, APP_HELP_GUIDE } from '../data/legalData';
-import { ActionControls } from './ActionControls';
+import { OFFICIAL_HELPLINES, APP_HELP_GUIDE } from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function SupportView({ store, onNotify }) {
   useEffect(() => {

@@ -1,0 +1,125 @@
+# Claimora Implementation & Continuation Plan
+
+Prepared after a read-only audit of the complete existing project. Existing files were preserved; preparation adds new documentation, OpenCode commit wiring, and utility tests.
+
+## 1. Goal and product definition
+
+- **Domain:** Claimora — Consumer Legal Awareness & Complaint Readiness.
+- **Problem:** People often do not know where to begin when learning about consumer rights or preparing a complaint. Legal terminology and procedures can be confusing and difficult to navigate.
+- **Solution:** Claimora provides a structured consumer legal awareness resource bringing together important definitions, consumer rights and responsibilities, and step-by-step complaint preparation guidance in one accessible platform.
+- **Outcome / use:** Users can find everything needed for complaint preparation in one place, make informed decisions, and keep a record of their choices and learning progress.
+- **Current scope boundary:** Educational and preparation support only (not a law firm and not a filing portal). Complaint export is `.txt` or clipboard; submission to official portals happens externally.
+
+## 2. Repository and environment audit
+
+### Two nested Git repositories (do not mix them)
+
+| Repository | Folder | Remote | Role for Claimora |
+|---|---|---|---|
+| Inner app repo | `Source-Code/` (this folder) | `https://github.com/jesima25bscit/Claimora.git` | **Canonical Claimora repository.** Branch `main`, clean at audit baseline `d361ecd`. Use for all app code, tests, and commits. |
+| Outer template repo | `..` (`Common-Template-main`) | `https://github.com/jesima25bscit/Common-Template-main.git` | Template wrapper. One local commit `a65284b`, no upstream branch, 8,080 tracked files including **7,974 `node_modules` files**, Flutter-oriented `PROMPT.md`, template `CHANGELOG.md`. Do not stage or commit Claimora changes here. |
+
+`Source-Code` is an embedded independent Git repository, not a submodule and not a gitlink in the outer index. The outer index tracks many `Source-Code/*` paths directly, which is why inner commits leave outer `git status` showing modified/untracked mirror paths. Per the non-deletion rule, this setup leaves outer files and Git history untouched and isolates all Claimora work to the inner repo.
+
+### Toolchain status on this machine
+
+| Tool | Status | Details |
+|---|---|---|
+| Node.js | PASS | `v26.15.0` |
+| npm | PASS (use `npm.cmd`) | `11.21.3` |
+| Git | PASS | `2.56.1.windows.2` |
+| OpenCode CLI | PASS via `opencode.cmd` | `1.19.6` (`opencode` PowerShell shim blocked by script execution policy; use `opencode.cmd`) |
+| JDK on `PATH` | MISSING on `PATH` | Android Studio JBR OpenJDK `21.0.8` IS installed at `C:\Program Files\Android\Android Studio\jbr` |
+| Android SDK / `adb` on `PATH` | MISSING on `PATH` | SDK IS installed at `C:\Users\jesim\AppData\Local\Android\Sdk` (`android-36`, `android-37.0`, build-tools 35.0.0/36.0.0/36.1.0, `platform-tools\adb.exe`) |
+| `android/local.properties` | PRESENT (git-ignored) | Never commit |
+| Flutter | MISSING (not required) | App is React/Vite/Capacitor, not Flutter |
+| Python / `py` | MISSING | Not required for app development; edit `CHANGELOG.md` directly |
+
+## 3. Current application structure
+
+The codebase is organized in a feature-first modular structure (full dependency rules and extension guide in `docs/ARCHITECTURE.md`). All pre-existing modules were preserved and moved with `git mv`; no existing file was deleted.
+
+- `src/main.jsx` — React 19 `createRoot` + `StrictMode`, loads `styles/theme.css` and `app/App`.
+- `src/app/App.jsx` — root shell: hydration/auth gate, active view switching, History API sync, global search box, toasts, badges.
+- `src/app/navigation.js` — extracted `NAV_ITEMS` (13 sidebar items) and `MOBILE_BOTTOM_NAV` (5 items).
+- `src/components/common/ActionControls.jsx` — shared bookmark / mark-learned UI controls.
+- `src/features/` — 13 domain folders:
+  - `auth/AuthView.jsx`, `dashboard/DashboardView.jsx`, `categories/CategoriesView.jsx`, `rights/RightsView.jsx`
+  - `guidance/GuidanceView.jsx` (beginner wizard, 6-step checklist, complaint form + `.txt` preview/download/save)
+  - `documents/DocumentsView.jsx` (5 templates + quick-fill), `definitions/DefinitionsView.jsx`
+  - `laws/LawsAndDecisionsView.jsx` (exports `LawsView` and `DecisionsView`), `saved/SavedHistoryView.jsx`
+  - `notifications/NotificationsView.jsx`, `faq/FaqView.jsx`, `support/SupportView.jsx` (helplines + official portals), `search/SearchResultsView.jsx`
+- `src/hooks/useClaimoraStore.js` — single store hook for theme, session, saved items/notes, complaint drafts, learned IDs, step/checklist completion, history (cap 80, 4s dedupe), notifications (cap 40), complaint draft form.
+- `src/services/db.js` — IndexedDB wrapper (`claimora_db`, stores `users`, `userState`, `meta`) plus one-time legacy localStorage migration.
+- `src/data/legalData.js` — 18 content/config exports.
+- `src/utils/` — pure helpers (`authUtils.js`, `searchIndex.js`) and colocated unit tests (`authUtils.test.mjs`, `searchIndex.test.mjs`, `searchIndex.edge.test.mjs`).
+- `src/styles/theme.css` — custom CSS variables and component classes, light/dark themes via `data-theme`.
+
+### Data model and offline persistence
+
+- Offline-first: all legal content ships in the JS bundle; user data persists locally in IndexedDB keyed by normalized user email or `guest`.
+- Persisted state fields: `theme`, `savedItems` (with notes), `savedDrafts` (max 100), `learnedIds`, `completedSteps`, `prepChecks`, `history`, `notifications`, `complaintDraft`, plus `session` in `meta`.
+- Authentication is entirely local (no server, token, rate limiting, or recovery). Password records use PBKDF2-SHA256 when WebCrypto is available; IndexedDB content itself is not encrypted at rest.
+
+### Theme and design
+
+Custom CSS design system in `src/styles/theme.css` with light and dark palettes (`data-theme`), responsive sidebar/mobile bottom navigation, and `lucide-react` icons. No Flutter Material theme applies.
+
+## 4. Gaps and defects found by audit
+
+1. **Malformed JSX styling (open):** 10 occurrences in `src/features/guidance/GuidanceView.jsx` use `className="btn" btn-primary btn-sm` or similar bare extra attributes, so buttons/pills lose combined classes.
+2. **Encoding defect (open):** `src/features/laws/LawsAndDecisionsView.jsx` (line ~38) renders a literal replacement character between `law.category` and `law.region`.
+3. **Search interpolation risk (open):** `src/utils/searchIndex.js` interpolates `h.altNumber` without a fallback; current 6 helplines define it, but future entries missing it would include `"undefined"` in search text.
+4. **Version mismatch (open):** `package.json` is `1.0.0`, Android is `versionName "1.1.0"` / `versionCode 2`, and tracked APKs are named `Claimora-1.1.0.apk`. Bundled web assets inside `android/app/src/main/assets/public/` are stale relative to source.
+5. **Script/docs mismatch (resolved in structure checkpoint):** `package.json` now has a `test` script (`node --test`) and `README.md` instructions work from the standalone repo root.
+6. **Persistence/navigation gaps (open):** beginner wizard answers and document quick-fill inputs reset on view switch; search deep-links pass item IDs for non-category items, but receiving views only honor IDs for categories.
+7. **Security/release posture (open):** plaintext IndexedDB, weak non-WebCrypto fallback hashes (`Math.random` salt / FNV-1a), `android:allowBackup="true"`, release `signingConfig` uses debug key, `INTERNET` permission plus external Google Fonts despite offline core.
+8. **Git hygiene (partially addressed):** env, keystore, coverage, and Gradle build patterns are now in tracked `.gitignore`. Root `Claimora-1.1.0.apk` remains tracked and untouched (no file deletion).
+9. **Feature boundaries and test coverage:** still no complaint submission API, PDF export, file/photo evidence attachments, push notifications, or password recovery. Unit tests now cover search and auth utilities (9 tests); IndexedDB migration, store action, UI component tests, and CI remain open.
+
+## 5. Milestones for continued development
+
+Every milestone is incremental and must preserve existing user data and files unless the user explicitly approves otherwise.
+
+| Milestone | Deliverable | Verification | Screenshot (real capture) |
+|---|---|---|---|
+| M1 | Fix GuidanceView className attributes, LawsAndDecisions replacement char, safe `altNumber` fallback, align `package.json` version to `1.1.0` | `npm.cmd test`, temp-dir Vite build, review diff | `screenshots/01-dashboard.png` |
+| M2 | Expand test suite: IndexedDB migration mock tests, store action tests, and optional GitHub Actions test workflow | `npm.cmd test` green, clean temp build | `screenshots/02-guidance-form.png` |
+| M3 | Deep-link non-category search results (definitions, rights, laws, FAQ) and persist wizard + document quick-fill state per user in store | `npm.cmd test`, manual navigation test on port 8080 | `screenshots/03-search-deep-link.png` |
+| M4 | Local privacy hardening: remove weak FNV/random fallbacks for new credentials, set `allowBackup="false"`, add optional local data export/import (never auto-clear data), evaluate passphrase encryption | `npm.cmd test`, manual backup/restore check | `screenshots/04-saved-privacy.png` |
+| M5 | Complaint readiness usability: print/PDF-friendly summary (browser print or approved library), persist quick-fill templates, clarify official external filing links | `npm.cmd test`, temp build, manual print preview | `screenshots/05-complaint-preview.png` |
+| M6 | Android/release prep: session JDK/SDK env, `npx cap sync android`, debug APK build, real release keystore outside Git (never commit), release signing config, versioned APK/AAB report | Gradle assemble/bundle with real output, report file sizes, verify no secrets staged | `screenshots/06-android-app.png` |
+
+### Milestone rules
+
+- Commit through `/commit` (primary commit + separate `docs(changelog)` commit + push) only after the user approves the message.
+- Capture real Chrome screenshots on `http://localhost:8080` only when new working UI states exist. Keep Claimora screenshots in `screenshots/` inside this repo; copying (never moving) selected images to the outer `assets/screenshots/` folder is optional. Never fabricate screenshots.
+- Keep existing APK copies intact unless the user explicitly asks to remove one. New builds use versioned filenames (for example `Claimora-<versionName>.apk`).
+
+## 6. Preparation and professional structure in this checkpoint
+
+New files added:
+- `AGENTS.md` — React/Vite/Capacitor developer rules, repository boundaries, commands, toolchain paths.
+- `docs/ARCHITECTURE.md` — layer responsibilities, dependency rules, data flow, and extension guide.
+- `docs/IMPLEMENTATION_PLAN.md` — this audit, updated structure summary, remaining gaps, and milestone plan.
+- `opencode.json` + `.opencode/command/commit.md` — valid OpenCode project config and local `/commit` command targeting `Claimora.git` and inner `CHANGELOG.md`.
+- `src/app/navigation.js` — extracted sidebar and mobile navigation configuration.
+- `src/utils/authUtils.test.mjs` and `src/utils/searchIndex.edge.test.mjs` — PBKDF2, legacy upgrade, sanitizer/validation, and search edge-case tests.
+
+Existing files reorganized without deletion (16 `git mv` moves):
+- `src/App.jsx` -> `src/app/App.jsx` (navigation constants extracted; feature imports updated)
+- `src/components/ActionControls.jsx` -> `src/components/common/ActionControls.jsx`
+- 13 `src/components/*View*.jsx` screen modules -> `src/features/<domain>/` (relative imports updated; component code unchanged)
+- `src/utils/db.js` -> `src/services/db.js` (`useClaimoraStore.js` import updated)
+
+Incremental updates to existing tracked files (nothing deleted):
+- `README.md` — added Project Structure and Documentation sections; fixed standalone root run instructions; documented `npm.cmd test`.
+- `package.json` — added `"test": "node --test"` script only.
+- `.gitignore` — kept original 4 lines and appended coverage, env, keystore, `google-services.json`, Android Gradle build, and OS ignores.
+- Local-only `.git/info/exclude` also carries local secret excludes.
+
+## 7. Open questions for the user
+
+1. Should local-only auth remain a prototype offline profile, or should a future backend be planned for cross-device accounts?
+2. Should `Claimora-1.1.0.apk` remain tracked in Git for easy download, or stay only as a GitHub Release artifact going forward (existing file left untouched either way)?
+3. Do you want the outer `Common-Template-main` repository left untouched permanently (recommended), or only used to store screenshots and versioned release copies?

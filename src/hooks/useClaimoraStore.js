@@ -14,7 +14,7 @@ import {
   dbPut,
   dbGetAll,
   migrateFromLocalStorage,
-} from "../utils/db";
+} from "../services/db";
 
 const SESSION_META_KEY = "session";
 

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Scale, Clock, Lightbulb, CheckCircle2 } from 'lucide-react';
-import { CONSUMER_LAWS, DECISION_GUIDES } from '../data/legalData';
-import { ActionControls } from './ActionControls';
+import { CONSUMER_LAWS, DECISION_GUIDES } from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function LawsView({ store, onNotify }) {
   useEffect(() => {

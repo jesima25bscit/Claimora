@@ -1,64 +1,31 @@
 ﻿import React, { useState, useRef, useEffect } from 'react';
 import {
-  LayoutDashboard,
-  ShieldCheck,
-  AlertTriangle,
-  Compass,
-  BookOpen,
   Scale,
-  Lightbulb,
-  Bookmark,
-  PhoneCall,
   Search,
   Sun,
   Moon,
   Menu,
   X,
   CheckCircle2,
-  FileText,
-  HelpCircle,
   Bell,
   UserCircle2,
 } from 'lucide-react';
-import { APP_INFO } from './data/legalData';
-import { useClaimoraStore } from './hooks/useClaimoraStore';
-import { AuthView } from './components/AuthView';
-import { DashboardView } from './components/DashboardView';
-import { RightsView } from './components/RightsView';
-import { CategoriesView } from './components/CategoriesView';
-import { GuidanceView } from './components/GuidanceView';
-import { DocumentsView } from './components/DocumentsView';
-import { DefinitionsView } from './components/DefinitionsView';
-import { LawsView, DecisionsView } from './components/LawsAndDecisionsView';
-import { SavedHistoryView } from './components/SavedHistoryView';
-import { NotificationsView } from './components/NotificationsView';
-import { FaqView } from './components/FaqView';
-import { SupportView } from './components/SupportView';
-import { SearchResultsView } from './components/SearchResultsView';
-
-const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Home & Dashboard', icon: LayoutDashboard },
-  { id: 'laws', label: 'Legal Awareness', icon: Scale },
-  { id: 'rights', label: 'Rights & Duties', icon: ShieldCheck },
-  { id: 'guidance', label: 'Complaint Form & Guide', icon: Compass },
-  { id: 'categories', label: 'Complaint Categories', icon: AlertTriangle },
-  { id: 'documents', label: 'Legal Documents', icon: FileText },
-  { id: 'definitions', label: 'Legal Terms', icon: BookOpen },
-  { id: 'decisions', label: 'Informed Decisions', icon: Lightbulb },
-  { id: 'saved', label: 'History & Saved', icon: Bookmark },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
-  { id: 'faq', label: 'FAQs', icon: HelpCircle },
-  { id: 'support', label: 'Help & Support', icon: PhoneCall },
-  { id: 'account', label: 'Account / Login', icon: UserCircle2 },
-];
-
-const MOBILE_BOTTOM_NAV = [
-  { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
-  { id: 'rights', label: 'Rights', icon: ShieldCheck },
-  { id: 'guidance', label: 'Complaint', icon: Compass },
-  { id: 'documents', label: 'Docs', icon: FileText },
-  { id: 'saved', label: 'History', icon: Bookmark },
-];
+import { APP_INFO } from '../data/legalData';
+import { useClaimoraStore } from '../hooks/useClaimoraStore';
+import { NAV_ITEMS, MOBILE_BOTTOM_NAV } from './navigation';
+import { AuthView } from '../features/auth/AuthView';
+import { DashboardView } from '../features/dashboard/DashboardView';
+import { RightsView } from '../features/rights/RightsView';
+import { CategoriesView } from '../features/categories/CategoriesView';
+import { GuidanceView } from '../features/guidance/GuidanceView';
+import { DocumentsView } from '../features/documents/DocumentsView';
+import { DefinitionsView } from '../features/definitions/DefinitionsView';
+import { LawsView, DecisionsView } from '../features/laws/LawsAndDecisionsView';
+import { SavedHistoryView } from '../features/saved/SavedHistoryView';
+import { NotificationsView } from '../features/notifications/NotificationsView';
+import { FaqView } from '../features/faq/FaqView';
+import { SupportView } from '../features/support/SupportView';
+import { SearchResultsView } from '../features/search/SearchResultsView';
 
 export default function App() {
   const store = useClaimoraStore();

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Search, ArrowRight } from 'lucide-react';
-import { buildSearchCorpus, searchLegalContent } from '../utils/searchIndex';
-import { ActionControls } from './ActionControls';
+import { buildSearchCorpus, searchLegalContent } from '../../utils/searchIndex';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function SearchResultsView({ query, store, onNavigate, onNotify }) {
   const [typeFilter, setTypeFilter] = useState('All');

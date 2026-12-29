@@ -16,8 +16,8 @@ import {
   REQUIRED_INFORMATION,
   BEGINNER_PATHS,
   COMPLAINT_CATEGORIES,
-} from '../data/legalData';
-import { ActionControls } from './ActionControls';
+} from '../../data/legalData';
+import { ActionControls } from '../../components/common/ActionControls';
 
 export function GuidanceView({
   store,

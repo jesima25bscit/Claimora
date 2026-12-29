@@ -1,0 +1,117 @@
+# Claimora Architecture
+
+Claimora is a React 19 + Vite 6 web application packaged for Android with Capacitor 9. It uses a **feature-first modular structure** so domain screens, shared UI, state, persistence, data, and utilities each have a clear home.
+
+## 1. High-level layout
+
+```text
+Source-Code/
+├── docs/
+│   ├── ARCHITECTURE.md             # This file: structure, boundaries, conventions
+│   └── IMPLEMENTATION_PLAN.md      # Audit, gaps, and milestone roadmap
+├── android/                        # Capacitor Android native wrapper (Java/Kotlin + Gradle)
+├── src/
+│   ├── main.jsx                    # Entry point: mounts <App /> and loads theme.css
+│   ├── app/                        # Application shell and wiring
+│   │   ├── App.jsx                 # Root component: session gate, navigation shell, view switch
+│   │   └── navigation.js           # NAV_ITEMS (sidebar) and MOBILE_BOTTOM_NAV config
+│   ├── components/
+│   │   └── common/                 # Reusable cross-feature UI components
+│   │       └── ActionControls.jsx  # Save/bookmark and mark-learned controls
+│   ├── features/                   # Domain feature modules (one folder per domain)
+│   │   ├── auth/AuthView.jsx
+│   │   ├── dashboard/DashboardView.jsx
+│   │   ├── categories/CategoriesView.jsx
+│   │   ├── rights/RightsView.jsx
+│   │   ├── guidance/GuidanceView.jsx
+│   │   ├── documents/DocumentsView.jsx
+│   │   ├── definitions/DefinitionsView.jsx
+│   │   ├── laws/LawsAndDecisionsView.jsx   # Exports LawsView and DecisionsView
+│   │   ├── saved/SavedHistoryView.jsx
+│   │   ├── notifications/NotificationsView.jsx
+│   │   ├── faq/FaqView.jsx
+│   │   ├── support/SupportView.jsx
+│   │   └── search/SearchResultsView.jsx
+│   ├── hooks/
+│   │   └── useClaimoraStore.js      # Central application state and user actions hook
+│   ├── services/
+│   │   └── db.js                   # IndexedDB persistence + legacy localStorage migration
+│   ├── data/
+│   │   └── legalData.js            # Static legal education content and metadata (18 exports)
+│   ├── utils/                      # Pure helpers and colocated unit tests
+│   │   ├── authUtils.js            # Email/text sanitization, validation, PBKDF2/legacy hashing
+│   │   ├── authUtils.test.mjs
+│   │   ├── searchIndex.js          # 75-entry search corpus builder and query function
+│   │   ├── searchIndex.test.mjs
+│   │   └── searchIndex.edge.test.mjs
+│   └── styles/
+│       └── theme.css               # CSS design tokens, light/dark theme, component classes
+├── capacitor.config.json           # Capacitor config: appId com.claimora.app, webDir dist
+├── vite.config.js                  # Vite config (base './', React plugin)
+├── index.html                      # HTML entry loading /src/main.jsx
+├── package.json                    # Scripts: dev, build, preview, test
+└── AGENTS.md                       # Developer/agent rules and toolchain notes
+```
+
+## 2. Layer responsibilities and dependency rules
+
+| Layer | Responsibility | May import from | Must not import from |
+|---|---|---|---|
+| `app/` | Session/hydration gate, navigation state, browser history sync, global search bar, badges, toasts, wiring props to feature views | `features/`, `components/`, `hooks/`, `data/`, `app/navigation.js` | `services/db.js` directly (go through store) |
+| `features/<domain>/` | One user-facing screen/domain experience; local UI state; calls store actions passed via props | `data/`, `utils/`, `components/common/`, `hooks/` (read-only helpers if needed) | Other `features/*` modules; `app/App.jsx`; `services/db.js` directly |
+| `components/common/` | Presentational, reusable UI controls with no domain routing knowledge | React libraries, props | `app/`, `features/` |
+| `hooks/` | Shared stateful logic (`useClaimoraStore`), coordinating auth, session, saved items, drafts, history, notifications | `services/`, `utils/`, `data/` | UI components or `app/` |
+| `services/` | Side-effecting I/O boundaries (IndexedDB now; external APIs or Capacitor plugins later) | Browser/Capacitor APIs | React components or view code |
+| `data/` | Pure static domain content and metadata | Nothing internal (pure data) | Components, hooks, services |
+| `utils/` | Pure, testable helper functions (auth crypto/validation, search) | `data/` where needed for corpus building | React state, DOM side effects, `services/` |
+
+### Key dependency flow
+
+```text
+main.jsx
+  -> app/App.jsx (+ app/navigation.js)
+       -> features/<domain>/*  (receive store slice + callbacks via props)
+            -> components/common/ActionControls.jsx
+            -> data/legalData.js
+            -> utils/searchIndex.js (search feature only)
+       -> hooks/useClaimoraStore.js
+            -> services/db.js     (IndexedDB read/write)
+            -> utils/authUtils.js (validation, PBKDF2 hashing/verification)
+            -> data/legalData.js  (initial notifications)
+```
+
+## 3. Navigation model
+
+- Navigation is custom, not React Router: `activeView` in `src/app/App.jsx` plus `window.history.pushState` and a `popstate` listener.
+- `src/app/navigation.js` exports:
+  - `NAV_ITEMS` — 13 sidebar items (`dashboard`, `laws`, `rights`, `guidance`, `categories`, `documents`, `definitions`, `decisions`, `saved`, `notifications`, `faq`, `support`, `account`).
+  - `MOBILE_BOTTOM_NAV` — 5 mobile items (`dashboard`, `rights`, `guidance`, `documents`, `saved`).
+- Global search is a view state (`activeView === 'search'`) fed by `searchQuery` into `SearchResultsView`.
+- To add a new sidebar screen:
+  1. Create `src/features/<domain>/<Domain>View.jsx`.
+  2. Add its entry to `src/app/navigation.js` (with its `lucide-react` icon).
+  3. Import it and render its branch inside `<main className="page-content">` in `src/app/App.jsx`.
+
+## 4. State, data, and offline model
+
+- **Content:** 100% offline static data from `src/data/legalData.js`; search builds a 75-entry in-memory corpus via `src/utils/searchIndex.js`.
+- **User state:** Managed in `src/hooks/useClaimoraStore.js` and persisted per user (`email` or `guest`) in IndexedDB database `claimora_db` (`users`, `userState`, `meta` stores) through `src/services/db.js`.
+- **Authentication:** Local-only credential store in `users` using PBKDF2-SHA256 (120,000 iterations, 32-hex salt) from `src/utils/authUtils.js`. Legacy SHA-256 hashes upgrade transparently on successful login. This is prototype-grade local auth, not a server account system.
+- **Styling:** Plain CSS variables and component classes in `src/styles/theme.css`, toggled by `data-theme` (`light`/`dark`). Do not introduce Tailwind or Material UI without an explicit decision.
+
+## 5. Testing conventions
+
+- Unit tests use Node's built-in test runner (`node:test` + `node:assert/strict`), ESM `.mjs` files colocated next to the module under test in `src/utils/`.
+- Run all tests from the project root with `npm.cmd test` (alias for `node --test`, which auto-discovers `*.test.mjs` and skips `node_modules/`).
+- Keep `utils/` and `data/` pure so tests run in Node without a browser, IndexedDB, or DOM. For future store tests, inject/mock the `services/db.js` boundary rather than modifying production exports.
+
+## 6. Non-destructive build and packaging conventions
+
+- Normal production web build: `npm.cmd run build` writes `dist/`.
+- Verification build that preserves existing `dist/`:
+  `npm.cmd run build -- --outDir <fresh-temp-dir> --emptyOutDir=false`
+- `android/` is generated and maintained through Capacitor (`npx cap sync android` copies `dist/` into the native wrapper and updates plugins). Do not commit `android/local.properties` or Gradle build outputs. Use `JAVA_HOME` and `ANDROID_HOME` session variables documented in `AGENTS.md` before Gradle builds.
+
+## 7. Repository boundaries
+
+The canonical repository is this inner `Source-Code` repository (`origin` = `Claimora.git`). The parent `Common-Template-main` wrapper is a separate Git repository with its own index and template scripts. Never run Claimora `git add` or `/commit` from the parent wrapper.

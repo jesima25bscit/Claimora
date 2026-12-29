@@ -8,7 +8,7 @@ import {
   UserCheck,
   AlertCircle,
 } from 'lucide-react';
-import { APP_INFO } from '../data/legalData';
+import { APP_INFO } from '../../data/legalData';
 
 export function AuthView({ store, onNotify, onDone }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'

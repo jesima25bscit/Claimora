@@ -1,0 +1,98 @@
+# Claimora Development Guide
+
+## Repository boundaries (read first)
+
+- This directory (`Source-Code`) is the standalone **Claimora** Git repository. Its `origin` must be `https://github.com/jesima25bscit/Claimora.git`, branch `main`.
+- The parent directory (`..`) is a **different** Git repository (`Common-Template-main`) with an embedded `.git` here and thousands of tracked `node_modules` files in its index. Its `PROMPT.md` and `setup/` scripts assume Flutter and target the wrong remote.
+- Run OpenCode, npm, tests, and Git commits for Claimora from **this directory**, never from the parent outer repository.
+- Before staging or committing, verify `git rev-parse --show-toplevel` is this `Source-Code` folder and `git remote get-url origin` points to `Claimora.git`.
+- Never run `git add -A` or `git add .` in the parent outer repository. Stage explicit paths inside this repository.
+
+## Standing rules
+
+- Do not delete existing project files unless the user explicitly asks. Prefer incremental edits and new files; ask before overwriting an existing file when preservation matters.
+- Never commit secrets or local configuration: `android/local.properties`, `.env*`, `*.jks`, `*.keystore`, `google-services.json`, raw keylogger logs, or credentials.
+- Never commit `node_modules/`, `dist/`, build folders, or `*.log` files. Never force-push.
+- Never fabricate test results, screenshots, APK sizes, or keylogger reports. Omit raw keystrokes, passwords, tokens, and personal text from changelog entries.
+- Never start or build the bundled keylogger as part of app development or committing.
+
+## Product summary
+
+- **Domain:** Claimora — consumer legal awareness and complaint readiness.
+- **Problem:** People often do not know where to begin when learning about consumer rights or preparing a complaint; legal terminology and procedures are hard to navigate.
+- **Solution:** A structured awareness resource combining definitions, consumer rights and responsibilities, laws, and step-by-step complaint preparation guidance in one place.
+- **Outcome:** Users can find complaint-preparation resources in one place, make informed decisions, and retain a record of their choices and learning.
+
+## Actual stack (not Flutter)
+
+Claimora is **React 19 + Vite 6 + Capacitor 9** in JavaScript/JSX. Do not scaffold `lib/`, `pubspec.yaml`, or Dart code.
+
+| Area | Location / behavior |
+|---|---|
+| Entry | `index.html` -> `src/main.jsx` -> `src/app/App.jsx` |
+| UI and routing | Custom view state (`activeView`) + `history.pushState`/`popstate` in `src/app/App.jsx`; no React Router |
+| Navigation config | `src/app/navigation.js` (`NAV_ITEMS` 13 sidebar items, `MOBILE_BOTTOM_NAV` 5 items) |
+| Theme | Custom CSS variables in `src/styles/theme.css`, light/dark via `data-theme`; no Material UI or Tailwind |
+| Feature screens | `src/features/<domain>/` — 13 folders (`auth`, `dashboard`, `categories`, `rights`, `guidance`, `documents`, `definitions`, `laws` (exports `LawsView` and `DecisionsView`), `saved`, `notifications`, `faq`, `support`, `search`) |
+| Shared UI | `src/components/common/ActionControls.jsx` (reusable bookmark / mark-learned controls) |
+| Architecture doc | `docs/ARCHITECTURE.md` (layer responsibilities, dependency rules, how to add a feature) |
+| State | Single hook `src/hooks/useClaimoraStore.js` (no Redux/Context store) |
+| Persistence | IndexedDB `claimora_db` v1 (`users`, `userState`, `meta`) in `src/services/db.js`, per-user key (email or `guest`), one-time migration from legacy localStorage keys |
+| Auth | Local-only `src/utils/authUtils.js`: PBKDF2-SHA256 (120,000 iterations, random salt), legacy SHA-256/FNV verification with upgrade on login |
+| Data | `src/data/legalData.js` (18 exports; India-oriented with global help; 8 categories, 6 steps, 12 definitions, 4 laws, 3 decision guides, 5 document templates, 8 FAQs, 6 helplines) |
+| Search | `src/utils/searchIndex.js` builds a 75-entry corpus across 13 types; trimmed, case-insensitive substring match |
+| Android | Capacitor `appId`/`applicationId` `com.claimora.app`, `appName` Claimora, `webDir` `dist`, minSdk 26, compile/target 37, `versionName` `1.1.0`, `versionCode` 2 |
+
+## Commands (PowerShell, from this directory)
+
+Use `npm.cmd` in PowerShell so execution policy does not block npm shims.
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+node --test
+```
+
+- Dev server: `http://localhost:8080` (`vite --port 8080`). Preview: `npm.cmd run preview`.
+- `node --test` discovers `*.test.mjs` files under `src/` and excludes `node_modules/`.
+- Do **not** run `npm.cmd ci` or `npm.cmd run build` when existing `node_modules/` or `dist/` contents must be preserved (`npm ci` replaces `node_modules`; Vite cleans `dist` by default).
+- Non-destructive verification build to a brand-new temp directory (leaves existing `dist/` untouched):
+
+```powershell
+$verifyDir = Join-Path $env:TEMP ("claimora-verify-" + [guid]::NewGuid().ToString("N"))
+npm.cmd run build -- --outDir $verifyDir --emptyOutDir=false
+```
+
+## Android toolchain on this machine
+
+- `java`, `adb`, and `ANDROID_HOME` are not on the system `PATH`, and `local.properties` already exists in `android/` (git-ignored).
+- Installed locally: Android Studio JBR JDK 21.0.8 at `C:\Program Files\Android\Android Studio\jbr` and SDK at `C:\Users\jesim\AppData\Local\Android\Sdk` (`android-36`, `android-37.0`, build-tools 35/36, `platform-tools\adb.exe`).
+- Set environment variables for the current PowerShell session only when doing Android builds:
+
+```powershell
+$env:JAVA_HOME = 'C:\Program Files\Android\Android Studio\jbr'
+$env:ANDROID_HOME = 'C:\Users\jesim\AppData\Local\Android\Sdk'
+$env:ANDROID_SDK_ROOT = $env:ANDROID_HOME
+$env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
+```
+
+- `npx.cmd cap sync android` and `gradlew.bat` write generated files under `dist/` and `android/`; ask before running them when existing build outputs must be preserved.
+- Release builds currently use debug signing and `android:allowBackup="true"`; do not distribute release builds until signing and backup policy are reviewed.
+
+## Known scope and defects
+
+See `docs/IMPLEMENTATION_PLAN.md` for full details. Remaining items:
+- No backend complaint submission, PDF generation, evidence file upload, or OS push notifications (export is `.txt`/clipboard; notifications are in-app).
+- Local auth/data is prototype-grade (plaintext IndexedDB, no encryption at rest, weak non-WebCrypto fallbacks, `allowBackup="true"`).
+- Ten malformed JSX `className` attributes in `src/features/guidance/GuidanceView.jsx`, one replacement character in `src/features/laws/LawsAndDecisionsView.jsx`, unchecked `h.altNumber` interpolation in `src/utils/searchIndex.js`.
+- `package.json` version `1.0.0` vs Android `1.1.0` (version alignment intentionally left for M1).
+
+## Commit workflow (`/commit`)
+
+- `.opencode/command/commit.md` defines `/commit` for **this** repository. OpenCode loads project config once, so quit and restart OpenCode from this directory after config changes.
+- Two commits per checkpoint, then push to `origin`:
+  1. Ask the user for the commit message and wait for their reply.
+  2. Commit only the staged files (never stage on your own unless the user explicitly instructed it).
+  3. Prepend an entry to this repo's `CHANGELOG.md` with a 3-4 line Progression Summary and a truthful, non-sensitive 3-4 line Keylogger Report.
+  4. Commit `CHANGELOG.md` separately as `docs(changelog): record progression for <new_commit_hash>`.
+  5. Push with `git push -u origin HEAD` and verify `origin/main`.

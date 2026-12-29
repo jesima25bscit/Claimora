@@ -8,6 +8,7 @@ import {
   COMPLAINT_PREPARATION_GUIDE,
   COMPLAINT_ROUTES,
   REQUIRED_INFORMATION,
+  COMPLAINT_DOCUMENT_CHECKLIST,
   LEGAL_DEFINITIONS,
   CONSUMER_LAWS,
   DECISION_GUIDES,
@@ -197,6 +198,28 @@ export function buildSearchCorpus() {
       title: req.category,
       summary: req.whyItMatters,
       searchText: `${req.category} ${req.items.join(' ')} ${req.whyItMatters}`.toLowerCase(),
+    })
+  );
+
+  COMPLAINT_DOCUMENT_CHECKLIST.forEach((group) =>
+    entries.push({
+      id: group.id,
+      type: 'Required Document',
+      view: 'guidance',
+      title: group.category,
+      summary: group.whyItMatters,
+      searchText: [
+        group.category,
+        group.shortLabel,
+        group.whyItMatters,
+        ...(Array.isArray(group.items)
+          ? group.items.flatMap((item) => [item.title, item.detail, item.format])
+          : []),
+        'commonly required documents checklist documents for complaint preparation',
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
     })
   );
 

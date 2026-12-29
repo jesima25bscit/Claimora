@@ -165,9 +165,9 @@ test('filterComplaintCategories filters by group, plain query, and combined inpu
   assert.deepEqual(filterComplaintCategories(null), []);
 });
 
-test('enriched category fields are indexed in search without changing corpus size or types', () => {
+test('enriched category fields are indexed in search with stable type count and category size', () => {
   const corpus = buildSearchCorpus();
-  assert.equal(corpus.length, 127);
+  assert.equal(corpus.length, 135);
   assert.equal(new Set(corpus.map((c) => c.type)).size, 12);
   assert.equal(corpus.filter((c) => c.type === 'Complaint Category').length, 8);
 

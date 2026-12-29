@@ -1,3 +1,5 @@
+import { findDocumentChecklistMatch } from './documentChecklistLogic.js';
+
 export const GUIDANCE_TABS = ['guide', 'prep', 'steps', 'wizard'];
 export const DEFAULT_GUIDANCE_TAB = 'guide';
 
@@ -20,7 +22,13 @@ export function findComplaintRoute(routes, id) {
 
 export function resolveGuidanceTarget(
   target,
-  { steps = [], requiredInfo = [], walkthrough = [], routes = [] } = {}
+  {
+    steps = [],
+    requiredInfo = [],
+    walkthrough = [],
+    routes = [],
+    documentChecklist = [],
+  } = {}
 ) {
   if (typeof target !== 'string' || !target.trim()) return null;
   const key = target.trim();
@@ -40,6 +48,14 @@ export function resolveGuidanceTarget(
 
   const route = findIn(routes, key);
   if (route) return { tab: 'guide', focusId: route.id };
+
+  const docMatch = findDocumentChecklistMatch(documentChecklist, key);
+  if (docMatch) {
+    return {
+      tab: 'prep',
+      focusId: docMatch.item ? docMatch.item.id : docMatch.group.id,
+    };
+  }
 
   return null;
 }
@@ -62,7 +78,13 @@ export function getGuidePreparationProgress(walkthrough, reviewedIds) {
 
 export function getGuidanceItemHistoryInfo(
   id,
-  { steps = [], requiredInfo = [], walkthrough = [], routes = [] } = {}
+  {
+    steps = [],
+    requiredInfo = [],
+    walkthrough = [],
+    routes = [],
+    documentChecklist = [],
+  } = {}
 ) {
   const guideStep = findIn(walkthrough, id);
   if (guideStep) {
@@ -89,6 +111,13 @@ export function getGuidanceItemHistoryInfo(
   if (required) {
     return {
       title: required.category,
+      type: 'Required Document',
+    };
+  }
+  const docMatch = findDocumentChecklistMatch(documentChecklist, id);
+  if (docMatch) {
+    return {
+      title: docMatch.item ? docMatch.item.title : docMatch.group.category,
       type: 'Required Document',
     };
   }

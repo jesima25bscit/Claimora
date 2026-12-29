@@ -790,6 +790,241 @@ export const REQUIRED_INFORMATION = [
   },
 ];
 
+export const COMPLAINT_DOCUMENT_CHECKLIST = [
+  {
+    id: 'docgroup-identity',
+    category: 'Identity & Jurisdiction Proof',
+    shortLabel: 'Identity & Address',
+    whyItMatters: 'Official portals and forums verify who is filing and which office or commission has territorial jurisdiction. Filing for a family member? Also attach a signed authorization letter and their ID copy.',
+    items: [
+      {
+        id: 'doc-id-card',
+        title: 'Government Photo ID (Aadhaar, Voter ID, PAN, or Passport)',
+        essential: true,
+        detail: 'Use a clear copy of the front and back where both sides carry details.',
+        format: 'Photocopy or PDF/JPG scan; carry original for verification',
+      },
+      {
+        id: 'doc-address-proof',
+        title: 'Current Residential Address Proof',
+        essential: true,
+        detail: 'Recent electricity, water, or gas bill, Aadhaar, or rent agreement matching your present address.',
+        format: 'Bill dated within the last 3 months is preferred',
+      },
+      {
+        id: 'doc-passport-photos',
+        title: 'Passport-Size Photographs',
+        essential: false,
+        detail: 'Needed for physical court filings, affidavits, and several offline statutory forms.',
+        format: 'Keep 4 to 6 recent passport-size photographs ready',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-bills',
+    category: 'Bills, Orders & Payment Proof',
+    shortLabel: 'Bills & Payments',
+    whyItMatters: 'Invoices and payment records prove what you bought, how much you paid, and which seller or provider is legally responsible.',
+    items: [
+      {
+        id: 'doc-tax-invoice',
+        title: 'Tax Invoice, Bill, or Cash Memo',
+        essential: true,
+        detail: 'Check that seller legal name, GSTIN (if any), date, and item price are clearly legible.',
+        format: 'Original PDF invoice or sharp photo of paper bill',
+      },
+      {
+        id: 'doc-payment-proof',
+        title: 'Payment Proof (UPI, Card, or Net Banking)',
+        essential: true,
+        detail: 'Must show Transaction ID (UTR/RRN), payment date, amount paid, and beneficiary/payee name.',
+        format: 'Full-screen UPI/card screenshot or bank statement page',
+      },
+      {
+        id: 'doc-order-confirmation',
+        title: 'Order Confirmation or Booking Reference',
+        essential: true,
+        detail: 'Order confirmation email, SMS, or ticket containing order ID, item description, and booking date.',
+        format: 'Save confirmation email as PDF or screenshot full SMS',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-evidence',
+    category: 'Product, Listing & Damage Evidence',
+    shortLabel: 'Listing & Damage',
+    whyItMatters: 'Visual and listing evidence proves what was advertised or delivered versus what you actually received, including defects, wrong items, and price discrepancies.',
+    items: [
+      {
+        id: 'doc-listing-screenshots',
+        title: 'Product Listing, Advertisement, or MRP Screenshots',
+        essential: false,
+        detail: 'Capture the full screen with website/app URL, seller name, listed price, and promised features or offers.',
+        format: 'Timestamped screenshots saved as PDF or PNG',
+      },
+      {
+        id: 'doc-delivery-record',
+        title: 'Delivery Challan, Courier AWB, or Tracking Page',
+        essential: false,
+        detail: 'Establishes delivery date, package weight, and whether damage or non-receipt was reported at delivery.',
+        format: 'Courier tracking PDF or delivery note photo',
+      },
+      {
+        id: 'doc-defect-photos',
+        title: 'Photos or Videos of Defect, Damage, or Wrong Item',
+        essential: false,
+        detail: 'Take clear close-ups plus wide shots showing model/serial stickers; keep originals without filters or editing.',
+        format: 'Original JPG/PNG photos or short MP4 videos',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-warranty-repair',
+    category: 'Warranty & Service Records',
+    shortLabel: 'Warranty & Repair',
+    whyItMatters: 'Warranty terms and authorized service-centre reports establish that the fault is covered and that you approached the brand for repair first.',
+    items: [
+      {
+        id: 'doc-warranty-card',
+        title: 'Warranty Card or Guarantee Certificate',
+        essential: false,
+        detail: 'Check warranty start date, covered parts, and exclusions; attach extended warranty or AMC contract if purchased.',
+        format: 'Scan warranty booklet pages and warranty card',
+      },
+      {
+        id: 'doc-service-report',
+        title: 'Service Centre Job Sheet or Repair Estimate',
+        essential: false,
+        detail: 'Written inspection diagnosis or estimate from an authorized service centre confirming the manufacturing defect.',
+        format: 'Stamped job sheet or signed estimate PDF',
+      },
+      {
+        id: 'doc-repair-refusal',
+        title: 'Repair, Warranty, or Replacement Refusal Reply',
+        essential: false,
+        detail: 'Written response from the brand or seller declining free repair, warranty coverage, or replacement.',
+        format: 'Email PDF or signed letter scan',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-communication',
+    category: 'Communication & Legal Notice Trail',
+    shortLabel: 'Correspondence',
+    whyItMatters: 'Shows you gave the seller, bank, or authority a fair chance to resolve the dispute and documents their replies, delays, or broken promises.',
+    items: [
+      {
+        id: 'doc-support-tickets',
+        title: 'Customer Support Ticket Numbers & Written Replies',
+        essential: true,
+        detail: 'List complaint reference IDs, dates, agent names, promised resolution dates, and refund promises in order.',
+        format: 'Ticket emails saved as PDF or a dated reference list',
+      },
+      {
+        id: 'doc-email-chat-records',
+        title: 'Email Threads or WhatsApp/SMS Chat Records',
+        essential: true,
+        detail: 'Include cancellation/refund promises and full conversations with sender details and timestamps visible.',
+        format: 'Exported chat PDF/text or sequential full screenshots',
+      },
+      {
+        id: 'doc-legal-notice-proof',
+        title: 'Legal Notice Copy & Postal Delivery Receipt',
+        essential: false,
+        detail: 'Copy of formal notice sent to the opposite party plus speed-post/courier tracking showing delivery or refusal.',
+        format: 'Signed notice scan + tracking printout',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-authority',
+    category: 'Helpline, Police & Forum Filings',
+    shortLabel: 'Official Filings',
+    whyItMatters: 'Acknowledgments and fee receipts from helplines, police, and online portals track escalation between authorities and prove timely filing.',
+    items: [
+      {
+        id: 'doc-consumer-docket',
+        title: 'National Consumer Helpline Docket (1915 / Online)',
+        essential: false,
+        detail: 'Docket number SMS, email, or acknowledgment downloaded from consumerhelpline.gov.in with merchant responses.',
+        format: 'Docket SMS screenshot or PDF acknowledgment',
+      },
+      {
+        id: 'doc-fir-cyber-ack',
+        title: 'FIR/DDR Copy or Cybercrime Acknowledgment',
+        essential: false,
+        detail: 'FIR or Daily Diary copy from police; for online fraud also attach your cybercrime.gov.in NCRP PDF and 1930 reference number.',
+        format: 'FIR PDF or cybercrime.gov.in NCRP PDF',
+      },
+      {
+        id: 'doc-forum-portal-receipt',
+        title: 'Forum, CPGRAMS, or RTI Filing Receipt & Fee Challan',
+        essential: false,
+        detail: 'e-Jagriti filing receipt with court-fee challan, PG Portal registration ID, or RTI application with fee payment proof.',
+        format: 'Official portal PDF receipt and fee payment proof',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-banking',
+    category: 'Banking, Financial & Loss Proof',
+    shortLabel: 'Financial Loss',
+    whyItMatters: 'Bank entries prove unauthorized or failed debits, loan terms prove repayment disputes, and expense bills prove out-of-pocket financial loss.',
+    items: [
+      {
+        id: 'doc-bank-statement',
+        title: 'Bank Statement Showing Disputed or Failed Debit',
+        essential: false,
+        detail: 'Highlight unauthorized, duplicate, or unreversed debit rows; attach cheque bounce return memo for cheque disputes.',
+        format: 'Bank-issued PDF statement (never share PIN/OTP/CVV)',
+      },
+      {
+        id: 'doc-loan-schedule',
+        title: 'Loan Sanction Letter or EMI Repayment Schedule',
+        essential: false,
+        detail: 'Shows sanctioned amount, interest rate, EMI amount, foreclosure quote, or No Objection Certificate terms.',
+        format: 'Sanction letter PDF or lender app statement PDF',
+      },
+      {
+        id: 'doc-loss-bills',
+        title: 'Out-of-Pocket Loss Expense Bills',
+        essential: false,
+        detail: 'Original bills for courier return fees, alternate repair, travel, or medical expenses caused by the deficiency.',
+        format: 'Original receipts / bills scanned clearly',
+      },
+    ],
+  },
+  {
+    id: 'docgroup-employment',
+    category: 'Workplace & Employment Records',
+    shortLabel: 'Workplace',
+    whyItMatters: 'Employment contracts and salary records establish your agreed pay, service period, and unpaid dues in labour or salary disputes.',
+    items: [
+      {
+        id: 'doc-appointment-letter',
+        title: 'Appointment / Offer Letter or Employment Contract',
+        essential: false,
+        detail: 'Proves designation, date of joining, agreed CTC/salary breakup, and notice period clauses.',
+        format: 'Signed offer/appointment letter PDF',
+      },
+      {
+        id: 'doc-salary-slips',
+        title: 'Salary Slips & Bank Salary Credit Entries',
+        essential: false,
+        detail: 'Attach last 3 to 6 months salary slips alongside matching bank credit rows (and Form 16 if available).',
+        format: 'Salary slip PDFs and bank statement pages',
+      },
+      {
+        id: 'doc-relieving-letter',
+        title: 'Relieving, Resignation, or Termination Letter',
+        essential: false,
+        detail: 'Establishes resignation date, notice period served, last working day, and full-and-final settlement status.',
+        format: 'Company email PDF or signed letter scan',
+      },
+    ],
+  },
+];
+
 export const LEGAL_DEFINITIONS = [
   {
     id: 'def-consumer',

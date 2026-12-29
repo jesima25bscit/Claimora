@@ -15,6 +15,7 @@ import {
 import {
   COMPLAINT_STEPS,
   REQUIRED_INFORMATION,
+  COMPLAINT_DOCUMENT_CHECKLIST,
   BEGINNER_PATHS,
   COMPLAINT_CATEGORIES,
   COMPLAINT_PREPARATION_GUIDE,
@@ -37,12 +38,23 @@ import {
   getComplaintFormCompletion,
   buildComplaintPreviewText,
 } from './complaintFormLogic';
+import {
+  DOCUMENT_CHECKLIST_FILTERS,
+  DOCUMENT_CHECKLIST_FILTER_LABELS,
+  findDocumentChecklistMatch,
+  getDocumentChecklistProgress,
+  getDocumentChecklistGroupProgress,
+  getDocumentChecklistFilterCounts,
+  filterDocumentChecklistGroups,
+  buildDocumentChecklistText,
+} from './documentChecklistLogic';
 
 const GUIDE_COLLECTIONS = {
   steps: COMPLAINT_STEPS,
   requiredInfo: REQUIRED_INFORMATION,
   walkthrough: COMPLAINT_PREPARATION_GUIDE,
   routes: COMPLAINT_ROUTES,
+  documentChecklist: COMPLAINT_DOCUMENT_CHECKLIST,
 };
 
 function guideDomId(id) {
@@ -69,6 +81,8 @@ export function GuidanceView({
   const [contactedSeller, setContactedSeller] = useState('no');
   const [hasProof, setHasProof] = useState('yes');
   const [formSubmitAttempted, setFormSubmitAttempted] = useState(false);
+  const [docFilter, setDocFilter] = useState('all');
+  const [docQuery, setDocQuery] = useState('');
 
   const draft = store.complaintDraft;
   const setDraft = store.updateComplaintDraft;
@@ -101,6 +115,15 @@ export function GuidanceView({
     if (resolved.focusId) {
       const route = findComplaintRoute(COMPLAINT_ROUTES, resolved.focusId);
       if (route) setSelectedRouteId(route.id);
+      if (
+        findDocumentChecklistMatch(
+          COMPLAINT_DOCUMENT_CHECKLIST,
+          resolved.focusId
+        )
+      ) {
+        setDocFilter('all');
+        setDocQuery('');
+      }
       const info = getGuidanceItemHistoryInfo(resolved.focusId, GUIDE_COLLECTIONS);
       if (info) {
         store.recordHistory({
@@ -166,10 +189,64 @@ export function GuidanceView({
     (sum, sec) => sum + sec.items.length,
     0
   );
-  const checkedCount = store.prepChecks.length;
+  const reqCheckKeys = new Set(
+    REQUIRED_INFORMATION.flatMap((sec) =>
+      sec.items.map((_, idx) => `${sec.id}-${idx}`)
+    )
+  );
+  const checkedCount = store.prepChecks.filter((key) =>
+    reqCheckKeys.has(key)
+  ).length;
   const prepPercent = Math.round(
     (checkedCount / Math.max(1, totalChecklistItems)) * 100
   );
+
+  const docProgress = getDocumentChecklistProgress(
+    COMPLAINT_DOCUMENT_CHECKLIST,
+    store.prepChecks
+  );
+  const docFilterCounts = getDocumentChecklistFilterCounts(
+    COMPLAINT_DOCUMENT_CHECKLIST,
+    store.prepChecks
+  );
+  const visibleDocGroups = filterDocumentChecklistGroups(
+    COMPLAINT_DOCUMENT_CHECKLIST,
+    {
+      filter: docFilter,
+      checkedKeys: store.prepChecks,
+      query: docQuery,
+    }
+  );
+  const documentChecklistText = buildDocumentChecklistText(
+    COMPLAINT_DOCUMENT_CHECKLIST,
+    store.prepChecks
+  );
+
+  const copyDocumentChecklist = async () => {
+    try {
+      await navigator.clipboard.writeText(documentChecklistText);
+      onNotify?.('Document checklist copied to clipboard');
+    } catch {
+      onNotify?.('Use Save .txt to export your document checklist');
+    }
+  };
+
+  const downloadDocumentChecklist = () => {
+    try {
+      const blob = new Blob([documentChecklistText], {
+        type: 'text/plain;charset=utf-8',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'claimora-required-documents-checklist.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      onNotify?.('Downloaded claimora-required-documents-checklist.txt');
+    } catch {
+      onNotify?.('Use Copy to save your document checklist');
+    }
+  };
 
   const wizardPlan = BEGINNER_PATHS[issueType] || BEGINNER_PATHS.defective;
 
@@ -1176,6 +1253,250 @@ export function GuidanceView({
               </div>
             </div>
           </form>
+
+          <div className="card" id="common-documents-checklist" style={{ scrollMarginTop: 90 }}>
+            <div className="card-top">
+              <div>
+                <h3>Commonly Required Documents Checklist</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                  Gather and tick off these 24 commonly required documents across 8 categories. Your checks are saved offline on this device.
+                </p>
+              </div>
+              <span
+                className={`pill ${
+                  docProgress.percent === 100 ? 'pill-success' : 'pill-primary'
+                }`}
+              >
+                {docProgress.completed}/{docProgress.total} Ready ({docProgress.percent}%)
+              </span>
+            </div>
+            <div
+              className="progress-track"
+              role="progressbar"
+              aria-valuenow={docProgress.percent}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Document checklist completion"
+            >
+              <div
+                className="progress-fill"
+                style={{ width: `${docProgress.percent}%` }}
+              />
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 10,
+                margin: '14px 0',
+              }}
+            >
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {DOCUMENT_CHECKLIST_FILTERS.map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    className={`tab-pill ${docFilter === f ? 'active' : ''}`}
+                    onClick={() => setDocFilter(f)}
+                  >
+                    {DOCUMENT_CHECKLIST_FILTER_LABELS[f]} ({docFilterCounts[f]})
+                  </button>
+                ))}
+              </div>
+              <div
+                style={{
+                  display: 'flex',
+                  gap: 10,
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                }}
+              >
+                <input
+                  type="search"
+                  className="field-input"
+                  aria-label="Search commonly required documents"
+                  placeholder="Search documents (e.g., invoice, FIR, salary slip)"
+                  maxLength={80}
+                  value={docQuery}
+                  onChange={(e) => setDocQuery(e.target.value)}
+                  style={{ flex: '1 1 240px' }}
+                />
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={copyDocumentChecklist}
+                >
+                  <Copy size={14} /> Copy Checklist
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={downloadDocumentChecklist}
+                >
+                  <Download size={14} /> Save .txt
+                </button>
+              </div>
+            </div>
+
+            <div className="callout-box" style={{ marginBottom: 14, fontSize: '0.83rem' }}>
+              <strong>Core</strong> documents are needed for almost every complaint; <strong>Case-specific</strong> documents apply when relevant to your issue. Attach clear copies with your filing and carry originals for verification — never share your PIN, CVV, or OTP.
+            </div>
+
+            {visibleDocGroups.length === 0 ? (
+              <div
+                style={{
+                  border: '1px dashed var(--border)',
+                  borderRadius: 12,
+                  padding: 20,
+                  textAlign: 'center',
+                }}
+              >
+                <p style={{ color: 'var(--text-secondary)', marginBottom: 10 }}>
+                  No documents match your current filter or search.
+                </p>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    setDocFilter('all');
+                    setDocQuery('');
+                  }}
+                >
+                  Show All Documents
+                </button>
+              </div>
+            ) : (
+              <div className="grid-2">
+                {visibleDocGroups.map((group) => {
+                  const gProg = getDocumentChecklistGroupProgress(
+                    group,
+                    store.prepChecks
+                  );
+                  return (
+                    <div
+                      key={group.id}
+                      id={guideDomId(group.id)}
+                      style={{
+                        border: '1px solid var(--border)',
+                        borderRadius: 12,
+                        padding: 14,
+                        background: 'var(--bg-elevated)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 8,
+                        scrollMarginTop: 90,
+                        ...(highlightedId === group.id
+                          ? {
+                              borderColor: 'var(--accent)',
+                              boxShadow:
+                                '0 0 0 3px var(--accent-soft), var(--shadow-md)',
+                            }
+                          : {}),
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          gap: 8,
+                          flexWrap: 'wrap',
+                        }}
+                      >
+                        <h4 style={{ margin: 0 }}>{group.category}</h4>
+                        <span
+                          className={`pill ${
+                            gProg.percent === 100 ? 'pill-success' : 'pill-primary'
+                          }`}
+                        >
+                          {gProg.completed}/{gProg.total} ready
+                        </span>
+                      </div>
+                      <p style={{ fontSize: '0.81rem', color: 'var(--text-muted)', margin: 0 }}>
+                        {group.whyItMatters}
+                      </p>
+                      {group.items.map((item) => {
+                        const checked = store.prepChecks.includes(item.id);
+                        return (
+                          <div
+                            key={item.id}
+                            id={guideDomId(item.id)}
+                            style={{
+                              scrollMarginTop: 90,
+                              borderRadius: 10,
+                              ...(highlightedId === item.id
+                                ? {
+                                    boxShadow:
+                                      '0 0 0 3px var(--accent-soft), var(--shadow-md)',
+                                  }
+                                : {}),
+                            }}
+                          >
+                            <label
+                              className={`check-row ${checked ? 'checked' : ''}`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                aria-label={item.title}
+                                onChange={() =>
+                                  store.togglePrepCheck(item.id, item.title)
+                                }
+                                style={{ marginTop: 3, flexShrink: 0 }}
+                              />
+                              <span
+                                style={{
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: 4,
+                                  flex: 1,
+                                  minWidth: 0,
+                                }}
+                              >
+                                <span
+                                  style={{
+                                    display: 'flex',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'flex-start',
+                                    gap: 8,
+                                    flexWrap: 'wrap',
+                                  }}
+                                >
+                                  <strong style={{ fontSize: '0.86rem', lineHeight: 1.35 }}>
+                                    {item.title}
+                                  </strong>
+                                  <span
+                                    className={`pill ${
+                                      item.essential ? 'pill-primary' : 'pill-accent'
+                                    }`}
+                                  >
+                                    {item.essential ? 'Core' : 'Case-specific'}
+                                  </span>
+                                </span>
+                                <span
+                                  style={{
+                                    fontSize: '0.8rem',
+                                    color: 'var(--text-secondary)',
+                                    lineHeight: 1.45,
+                                  }}
+                                >
+                                  {item.detail}
+                                </span>
+                                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                                  {item.format}
+                                </span>
+                              </span>
+                            </label>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
 
           {/* Checklist */}
           <div className="card">

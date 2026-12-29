@@ -228,7 +228,7 @@ SUPPORTING EVIDENCE CHECKLIST:
           <div className="card">
             <div className="card-top">
               <div>
-                <span className="pill" pill-accent style={{ marginBottom: 8 }}>
+                <span className="pill pill-accent" style={{ marginBottom: 8 }}>
                   {wizardPlan.urgency}
                 </span>
                 <h3>{wizardPlan.title}</h3>
@@ -266,14 +266,14 @@ SUPPORTING EVIDENCE CHECKLIST:
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 'auto' }}>
               <button
                 type="button"
-                className="btn" btn-primary btn-sm
+                className="btn btn-primary btn-sm"
                 onClick={() => onNavigate(wizardPlan.recommendedView, wizardPlan.recommendedItemId)}
               >
                 Open Category Playbook <ArrowRight size={14} />
               </button>
               <button
                 type="button"
-                className="btn" btn-outline btn-sm
+                className="btn btn-outline btn-sm"
                 onClick={() => setTab('prep')}
               >
                 Open Complaint Form
@@ -299,7 +299,7 @@ SUPPORTING EVIDENCE CHECKLIST:
                       {step.number}
                     </div>
                     <div>
-                      <span className="pill" pill-primary style={{ marginBottom: 4 }}>
+                      <span className="pill pill-primary" style={{ marginBottom: 4 }}>
                         {step.duration}
                       </span>
                       <h3>{step.title}</h3>
@@ -370,7 +370,7 @@ SUPPORTING EVIDENCE CHECKLIST:
               </div>
               <button
                 type="button"
-                className="btn" btn-outline btn-sm
+                className="btn btn-outline btn-sm"
                 onClick={() => {
                   store.resetComplaintDraft();
                   onNotify?.('Complaint form cleared');
@@ -514,12 +514,12 @@ SUPPORTING EVIDENCE CHECKLIST:
                   />
                 </div>
                 <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  <button type="submit" className="btn" btn-amber>
+                  <button type="submit" className="btn btn-amber">
                     <BookmarkPlus size={16} /> Save Complaint Draft
                   </button>
                   <button
                     type="button"
-                    className="btn" btn-outline
+                    className="btn btn-outline"
                     onClick={() => onNavigate('saved')}
                   >
                     View Saved Drafts ({store.savedDrafts.length})
@@ -541,14 +541,14 @@ SUPPORTING EVIDENCE CHECKLIST:
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <button
                       type="button"
-                      className="btn" btn-outline btn-sm
+                      className="btn btn-outline btn-sm"
                       onClick={downloadSummary}
                     >
                       <Download size={14} /> Save .txt
                     </button>
                     <button
                       type="button"
-                      className="btn" btn-primary btn-sm
+                      className="btn btn-primary btn-sm"
                       onClick={copySummary}
                     >
                       <Copy size={14} /> Copy Summary
@@ -569,7 +569,7 @@ SUPPORTING EVIDENCE CHECKLIST:
                   Gather these 5 essential groups of information before submitting any complaint.
                 </p>
               </div>
-              <span className="pill" pill-success>{prepPercent}% Ready</span>
+              <span className="pill pill-success">{prepPercent}% Ready</span>
             </div>
             <div className="progress-track">
               <div className="progress-fill" style={{ width: `${prepPercent}%` }} />

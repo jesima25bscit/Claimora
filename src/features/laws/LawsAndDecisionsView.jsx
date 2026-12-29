@@ -35,7 +35,7 @@ export function LawsView({ store, onNotify }) {
                 </div>
                 <div>
                   <span className="pill pill-primary" style={{ marginBottom: 4 }}>
-                    {law.category} � {law.region}
+                    {law.category} • {law.region}
                   </span>
                   <h3>{law.title}</h3>
                 </div>

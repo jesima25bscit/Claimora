@@ -32,7 +32,7 @@ Claimora is **React 19 + Vite 6 + Capacitor 9** in JavaScript/JSX. Do not scaffo
 | Entry | `index.html` -> `src/main.jsx` -> `src/app/App.jsx` |
 | UI and routing | Custom view state (`activeView`) + `history.pushState`/`popstate` in `src/app/App.jsx`; no React Router |
 | Navigation config | `src/app/navigation.js` (`NAV_ITEMS` 13 sidebar items, `MOBILE_BOTTOM_NAV` 5 items) |
-| Theme | Custom CSS variables in `src/styles/theme.css`, light/dark via `data-theme`; no Material UI or Tailwind |
+| Theme | Navy (`#0B1F3D` / `#133A6B`), white, and light-blue palette in `src/styles/theme.css` (CSS variables + `--primary-text`/`--on-primary` tokens), navy sidebar in both modes, light/dark via `data-theme`; no Material UI or Tailwind |
 | Feature screens | `src/features/<domain>/` — 13 folders (`auth`, `dashboard`, `categories`, `rights`, `guidance`, `documents`, `definitions`, `laws` (exports `LawsView` and `DecisionsView`), `saved`, `notifications`, `faq`, `support`, `search`) |
 | Shared UI | `src/components/common/ActionControls.jsx` (reusable bookmark / mark-learned controls) |
 | Architecture doc | `docs/ARCHITECTURE.md` (layer responsibilities, dependency rules, how to add a feature) |
@@ -84,7 +84,7 @@ $env:Path = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:Path"
 See `docs/IMPLEMENTATION_PLAN.md` for full details. Remaining items:
 - No backend complaint submission, PDF generation, evidence file upload, or OS push notifications (export is `.txt`/clipboard; notifications are in-app).
 - Local auth/data is prototype-grade (plaintext IndexedDB, no encryption at rest, weak non-WebCrypto fallbacks, `allowBackup="true"`).
-- Ten malformed JSX `className` attributes in `src/features/guidance/GuidanceView.jsx`, one replacement character in `src/features/laws/LawsAndDecisionsView.jsx`, unchecked `h.altNumber` interpolation in `src/utils/searchIndex.js`.
+- Unchecked `h.altNumber` interpolation in `src/utils/searchIndex.js`. (The 10 malformed `GuidanceView.jsx` `className` attributes and the `LawsAndDecisionsView.jsx` replacement character are fixed.)
 - `package.json` version `1.0.0` vs Android `1.1.0` (version alignment intentionally left for M1).
 
 ## Commit workflow (`/commit`)

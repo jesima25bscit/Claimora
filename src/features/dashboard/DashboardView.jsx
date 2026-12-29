@@ -241,7 +241,7 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 6,
-                    color: 'var(--primary)',
+                    color: 'var(--primary-text)',
                     fontWeight: 600,
                     fontSize: '0.86rem',
                   }}
@@ -366,7 +366,7 @@ export function DashboardView({ store, onNavigate, onOpenBeginnerWizard }) {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 6,
-                    color: 'var(--primary)',
+                    color: 'var(--primary-text)',
                     fontWeight: 600,
                     fontSize: '0.86rem',
                   }}

@@ -97,7 +97,7 @@ main.jsx
 - **Content:** 100% offline static data from `src/data/legalData.js`; search builds a 75-entry in-memory corpus via `src/utils/searchIndex.js`.
 - **User state:** Managed in `src/hooks/useClaimoraStore.js` and persisted per user (`email` or `guest`) in IndexedDB database `claimora_db` (`users`, `userState`, `meta` stores) through `src/services/db.js`.
 - **Authentication:** Local-only credential store in `users` using PBKDF2-SHA256 (120,000 iterations, 32-hex salt) from `src/utils/authUtils.js`. Legacy SHA-256 hashes upgrade transparently on successful login. This is prototype-grade local auth, not a server account system.
-- **Styling:** Plain CSS variables and component classes in `src/styles/theme.css`, toggled by `data-theme` (`light`/`dark`). Do not introduce Tailwind or Material UI without an explicit decision.
+- **Styling:** Plain CSS variables and component classes in `src/styles/theme.css`, toggled by `data-theme` (`light`/`dark`). Palette is navy (`#0B1F3D` / `#133A6B`), white (`#FFFFFF`), and light blue (`#7CC2FF` / `#E3EFFE` / `#E6F3FF`), with a navy sidebar in both modes. Use `var(--primary-text)` for navy/blue text and icons on surfaces, `var(--on-primary)` for text on solid `--primary` buttons, and keep semantic `--success`/`--danger`/`--warning` tokens for status badges. Do not introduce Tailwind or Material UI without an explicit decision.
 
 ## 5. Testing conventions
 

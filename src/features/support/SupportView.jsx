@@ -37,7 +37,7 @@ export function SupportView({ store, onNotify }) {
       {/* App Help & Navigation Guide (Prompt 20) */}
       <section style={{ marginBottom: 24 }}>
         <h3 style={{ marginBottom: 12, display: 'flex', alignItems: 'center', gap: 8 }}>
-          <Compass size={18} color="var(--primary)" /> How to Use Claimora
+          <Compass size={18} color="var(--primary-text)" /> How to Use Claimora
         </h3>
         <div className="grid-3">
           {APP_HELP_GUIDE.map((item) => (

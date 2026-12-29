@@ -135,7 +135,7 @@ export function AuthView({ store, onNotify, onDone }) {
           <div className="brand-mark brand-mark-lg" style={{ margin: '0 auto 14px' }}>
             <Scale size={24} />
           </div>
-          <p style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--primary)', marginBottom: 6 }}>
+          <p style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--primary-text)', marginBottom: 6 }}>
             Welcome to {APP_INFO.name}
           </p>
           <h2 style={{ fontSize: '1.6rem', marginBottom: 6 }}>

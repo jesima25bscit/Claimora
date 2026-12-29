@@ -63,12 +63,12 @@ The codebase is organized in a feature-first modular structure (full dependency 
 
 ### Theme and design
 
-Custom CSS design system in `src/styles/theme.css` with light and dark palettes (`data-theme`), responsive sidebar/mobile bottom navigation, and `lucide-react` icons. No Flutter Material theme applies.
+Custom CSS design system in `src/styles/theme.css` with navy, white, and light-blue light/dark palettes (`data-theme`), a navy sidebar in both modes, light-blue accents in place of amber/gold, `--primary-text`/`--on-primary` contrast tokens, responsive sidebar/mobile bottom navigation, and `lucide-react` icons. Semantic success/danger/warning colors are retained for status badges. No Flutter Material theme applies.
 
 ## 4. Gaps and defects found by audit
 
-1. **Malformed JSX styling (open):** 10 occurrences in `src/features/guidance/GuidanceView.jsx` use `className="btn" btn-primary btn-sm` or similar bare extra attributes, so buttons/pills lose combined classes.
-2. **Encoding defect (open):** `src/features/laws/LawsAndDecisionsView.jsx` (line ~38) renders a literal replacement character between `law.category` and `law.region`.
+1. **Malformed JSX styling (resolved in theme pass):** All 10 occurrences in `src/features/guidance/GuidanceView.jsx` that used `className="btn" btn-primary btn-sm` or similar bare extra attributes are now valid combined `className` strings, so button and pill styles apply again.
+2. **Encoding defect (resolved in theme pass):** `src/features/laws/LawsAndDecisionsView.jsx` no longer renders a replacement character between `law.category` and `law.region`; it now uses a clean bullet separator (`•`).
 3. **Search interpolation risk (open):** `src/utils/searchIndex.js` interpolates `h.altNumber` without a fallback; current 6 helplines define it, but future entries missing it would include `"undefined"` in search text.
 4. **Version mismatch (open):** `package.json` is `1.0.0`, Android is `versionName "1.1.0"` / `versionCode 2`, and tracked APKs are named `Claimora-1.1.0.apk`. Bundled web assets inside `android/app/src/main/assets/public/` are stale relative to source.
 5. **Script/docs mismatch (resolved in structure checkpoint):** `package.json` now has a `test` script (`node --test`) and `README.md` instructions work from the standalone repo root.
@@ -83,7 +83,7 @@ Every milestone is incremental and must preserve existing user data and files un
 
 | Milestone | Deliverable | Verification | Screenshot (real capture) |
 |---|---|---|---|
-| M1 | Fix GuidanceView className attributes, LawsAndDecisions replacement char, safe `altNumber` fallback, align `package.json` version to `1.1.0` | `npm.cmd test`, temp-dir Vite build, review diff | `screenshots/01-dashboard.png` |
+| M1 | ~~GuidanceView className attributes~~ (done), ~~LawsAndDecisions replacement char~~ (done); remaining: safe `altNumber` fallback, align `package.json` version to `1.1.0` | `npm.cmd test`, temp-dir Vite build, review diff | `screenshots/01-dashboard.png` |
 | M2 | Expand test suite: IndexedDB migration mock tests, store action tests, and optional GitHub Actions test workflow | `npm.cmd test` green, clean temp build | `screenshots/02-guidance-form.png` |
 | M3 | Deep-link non-category search results (definitions, rights, laws, FAQ) and persist wizard + document quick-fill state per user in store | `npm.cmd test`, manual navigation test on port 8080 | `screenshots/03-search-deep-link.png` |
 | M4 | Local privacy hardening: remove weak FNV/random fallbacks for new credentials, set `allowBackup="false"`, add optional local data export/import (never auto-clear data), evaluate passphrase encryption | `npm.cmd test`, manual backup/restore check | `screenshots/04-saved-privacy.png` |

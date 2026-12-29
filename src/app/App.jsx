@@ -152,7 +152,7 @@ export default function App() {
         </div>
         {toast && (
           <div className="toast" role="status" aria-live="polite">
-            <CheckCircle2 size={16} color="#4ade80" />
+            <CheckCircle2 size={16} color="#7CC2FF" />
             <span>{toast}</span>
           </div>
         )}
@@ -197,7 +197,7 @@ export default function App() {
           </button>
         </div>
 
-        <div style={{ padding: '0 10px 10px', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+        <div style={{ padding: '0 10px 10px', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--sidebar-muted)' }}>
           Navigation
         </div>
         <nav className="nav-list" aria-label="Main navigation">
@@ -418,7 +418,7 @@ export default function App() {
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">
-          <CheckCircle2 size={16} color="#4ade80" />
+          <CheckCircle2 size={16} color="#7CC2FF" />
           <span>{toast}</span>
         </div>
       )}

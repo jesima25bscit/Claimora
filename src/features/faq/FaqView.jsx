@@ -73,7 +73,7 @@ export function FaqView({ store, onNotify }) {
                 aria-expanded={isOpen}
               >
                 <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <HelpCircle size={18} color="var(--primary)" style={{ flexShrink: 0 }} />
+                  <HelpCircle size={18} color="var(--primary-text)" style={{ flexShrink: 0 }} />
                   <span style={{ fontWeight: 700, fontSize: '1rem' }}>
                     {faq.question}
                   </span>

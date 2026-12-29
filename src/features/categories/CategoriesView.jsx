@@ -158,7 +158,7 @@ export function CategoriesView({ store, onNotify, onNavigate, initialCategoryId 
             }}
           >
             <h4 style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 10 }}>
-              <FileText size={17} color="var(--primary)" />
+              <FileText size={17} color="var(--primary-text)" />
               Required Evidence
             </h4>
             <ul className="bullet-list">

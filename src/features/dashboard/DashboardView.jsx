@@ -11,6 +11,10 @@ import {
   FileCheck2,
   Sparkles,
   ClipboardEdit,
+  ShoppingBag,
+  ShieldAlert,
+  Building2,
+  Briefcase,
 } from 'lucide-react';
 import {
   APP_INFO,
@@ -20,6 +24,7 @@ import {
   CITIZEN_RESPONSIBILITIES,
   LEGAL_DEFINITIONS,
   CONSUMER_LAWS,
+  COMPLAINT_CATEGORIES,
 } from '../../data/legalData';
 import { ClaimoraLogo } from '../../components/common/ClaimoraLogo';
 
@@ -41,6 +46,13 @@ const MORE_SECTIONS = [
   { id: 'notifications', label: 'Notifications' },
   { id: 'faq', label: 'FAQs' },
   { id: 'support', label: 'Help & Support' },
+];
+
+const HOME_FEATURED_CATEGORIES = [
+  { id: 'cat-consumer', Icon: ShoppingBag, tag: 'Consumer' },
+  { id: 'cat-cybercrime', Icon: ShieldAlert, tag: 'Cybercrime' },
+  { id: 'cat-public', Icon: Building2, tag: 'Public Services' },
+  { id: 'cat-workplace', Icon: Briefcase, tag: 'Workplace' },
 ];
 
 export function DashboardView({
@@ -226,6 +238,87 @@ export function DashboardView({
               {section.label}
             </button>
           ))}
+        </div>
+      </section>
+
+      {/* Featured Complaint Categories */}
+      <section style={{ marginBottom: 26 }} aria-labelledby="home-categories-heading">
+        <div className="section-header">
+          <div>
+            <h2 id="home-categories-heading" className="section-title">
+              Complaint Categories
+            </h2>
+            <p className="section-subtitle">
+              Consumer, Cybercrime, Public Services, and Workplace — pick a category to see warning signs, evidence, deadlines, and where to file.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            onClick={() => onNavigate('categories')}
+          >
+            View all categories <ArrowRight size={14} />
+          </button>
+        </div>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: 14,
+          }}
+        >
+          {HOME_FEATURED_CATEGORIES.map(({ id, Icon, tag }) => {
+            const cat = COMPLAINT_CATEGORIES.find((c) => c.id === id);
+            if (!cat) return null;
+            return (
+              <div
+                key={id}
+                className="card card-interactive"
+                style={{ marginBottom: 0, display: 'flex', flexDirection: 'column' }}
+                onClick={() => onNavigate('categories', id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onNavigate('categories', id);
+                  }
+                }}
+                aria-label={`Explore ${cat.name} category`}
+              >
+                <div className="card-top">
+                  <div className={`icon-box icon-${cat.color}`}>
+                    <Icon size={20} />
+                  </div>
+                  <span className={`pill pill-${cat.color}`}>{tag}</span>
+                </div>
+                <h3 style={{ fontSize: '1.04rem', marginBottom: 6 }}>{cat.name}</h3>
+                <p
+                  style={{
+                    fontSize: '0.88rem',
+                    color: 'var(--text-secondary)',
+                    lineHeight: 1.55,
+                    marginBottom: 10,
+                  }}
+                >
+                  {cat.summary}
+                </p>
+                <span
+                  style={{
+                    marginTop: 'auto',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    fontSize: '0.83rem',
+                    fontWeight: 700,
+                    color: 'var(--primary-text)',
+                  }}
+                >
+                  Open category playbook <ArrowRight size={14} />
+                </span>
+              </div>
+            );
+          })}
         </div>
       </section>
 

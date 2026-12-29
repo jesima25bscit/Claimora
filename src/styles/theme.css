@@ -1792,3 +1792,75 @@ label.check-row input[type='checkbox'] {
 .duty-ignore-box strong {
   color: var(--text-primary);
 }
+
+.guide-step-card {
+  scroll-margin-top: 90px;
+  border-left: 4px solid var(--primary);
+}
+
+.guide-route-card {
+  scroll-margin-top: 90px;
+}
+
+.guide-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.guide-ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-ladder-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+}
+
+.guide-ladder-badge {
+  flex-shrink: 0;
+  min-width: 92px;
+  text-align: center;
+}
+
+.guide-timeline-cols {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.guide-timeline-head {
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.guide-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .guide-timeline-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-ladder-badge {
+    min-width: 0;
+  }
+}

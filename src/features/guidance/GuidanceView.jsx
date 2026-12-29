@@ -10,22 +10,54 @@ import {
   BookmarkPlus,
   ArrowRight,
   RotateCcw,
+  BookOpen,
 } from 'lucide-react';
 import {
   COMPLAINT_STEPS,
   REQUIRED_INFORMATION,
   BEGINNER_PATHS,
   COMPLAINT_CATEGORIES,
+  COMPLAINT_PREPARATION_GUIDE,
+  COMPLAINT_ROUTES,
+  COMPLAINT_LETTER_PARTS,
+  COMPLAINT_LETTER_TEMPLATE,
 } from '../../data/legalData';
 import { ActionControls } from '../../components/common/ActionControls';
+import {
+  resolveGuidanceTab,
+  resolveGuidanceTarget,
+  findComplaintRoute,
+  getGuidePreparationProgress,
+  getGuidanceItemHistoryInfo,
+} from './guidanceLogic';
+
+const GUIDE_COLLECTIONS = {
+  steps: COMPLAINT_STEPS,
+  requiredInfo: REQUIRED_INFORMATION,
+  walkthrough: COMPLAINT_PREPARATION_GUIDE,
+  routes: COMPLAINT_ROUTES,
+};
+
+function guideDomId(id) {
+  return `guide-card-${id}`;
+}
 
 export function GuidanceView({
   store,
   onNotify,
   onNavigate,
-  initialTab = 'steps',
+  initialTab,
+  focusTarget = null,
 }) {
-  const [tab, setTab] = useState(initialTab);
+  const requestedTarget = focusTarget || initialTab || 'guide';
+  const [tab, setTab] = useState(
+    () =>
+      resolveGuidanceTarget(requestedTarget, GUIDE_COLLECTIONS)?.tab ||
+      resolveGuidanceTab(requestedTarget)
+  );
+  const [highlightedId, setHighlightedId] = useState(null);
+  const [selectedRouteId, setSelectedRouteId] = useState('route-consumer');
+  const [reviewedSteps, setReviewedSteps] = useState([]);
   const [issueType, setIssueType] = useState('defective');
   const [contactedSeller, setContactedSeller] = useState('no');
   const [hasProof, setHasProof] = useState('yes');
@@ -33,15 +65,54 @@ export function GuidanceView({
   const draft = store.complaintDraft;
   const setDraft = store.updateComplaintDraft;
 
-  useEffect(() => {
-    setTab(initialTab);
-  }, [initialTab]);
+  const scrollToElement = (domId) => {
+    setTimeout(() => {
+      const el = document.getElementById(domId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  };
+
+  const switchTab = (nextTab) => {
+    setHighlightedId(null);
+    setTab(resolveGuidanceTab(nextTab));
+  };
 
   useEffect(() => {
+    const resolved = resolveGuidanceTarget(requestedTarget, GUIDE_COLLECTIONS);
+    if (!resolved) {
+      setTab(resolveGuidanceTab(requestedTarget));
+      setHighlightedId(null);
+      return;
+    }
+    setTab(resolved.tab);
+    setHighlightedId(resolved.focusId);
+    if (resolved.focusId) {
+      const route = findComplaintRoute(COMPLAINT_ROUTES, resolved.focusId);
+      if (route) setSelectedRouteId(route.id);
+      const info = getGuidanceItemHistoryInfo(resolved.focusId, GUIDE_COLLECTIONS);
+      if (info) {
+        store.recordHistory({
+          id: `view-guidance-${resolved.focusId}`,
+          title: info.title,
+          type: info.type,
+          view: 'guidance',
+          action: 'Opened item from link or search',
+        });
+      }
+      scrollToElement(
+        route ? 'guide-route-selector' : guideDomId(resolved.focusId)
+      );
+    }
+  }, [requestedTarget]);
+
+  useEffect(() => {
+    if (highlightedId) return;
     store.recordHistory({
       id: `view-guidance-${tab}`,
       title:
-        tab === 'wizard'
+        tab === 'guide'
+          ? 'How to Prepare a Complaint Guide'
+          : tab === 'wizard'
           ? 'Where to Begin Wizard'
           : tab === 'prep'
           ? 'Complaint Form & Required Information'
@@ -51,6 +122,33 @@ export function GuidanceView({
       action: 'Opened guide',
     });
   }, [tab]);
+
+  const guideProgress = getGuidePreparationProgress(
+    COMPLAINT_PREPARATION_GUIDE,
+    reviewedSteps
+  );
+  const activeRoute =
+    findComplaintRoute(COMPLAINT_ROUTES, selectedRouteId) || COMPLAINT_ROUTES[0];
+
+  const toggleReviewedStep = (id) => {
+    setReviewedSteps((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const jumpToGuideStep = (id) => {
+    setHighlightedId(id);
+    scrollToElement(guideDomId(id));
+  };
+
+  const copyGuideTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(COMPLAINT_LETTER_TEMPLATE);
+      onNotify?.('Complaint letter template copied to clipboard');
+    } catch {
+      onNotify?.('Select and copy the template text below');
+    }
+  };
 
   const totalChecklistItems = REQUIRED_INFORMATION.reduce(
     (sum, sec) => sum + sec.items.length,
@@ -142,8 +240,16 @@ SUPPORTING EVIDENCE CHECKLIST:
       <div className="tab-row">
         <button
           type="button"
+          className={`tab-pill ${tab === 'guide' ? 'active' : ''}`}
+          onClick={() => switchTab('guide')}
+        >
+          <BookOpen size={16} />
+          How to Prepare a Complaint
+        </button>
+        <button
+          type="button"
           className={`tab-pill ${tab === 'prep' ? 'active' : ''}`}
-          onClick={() => setTab('prep')}
+          onClick={() => switchTab('prep')}
         >
           <FileSpreadsheet size={16} />
           Complaint Form &amp; Prep ({checkedCount}/{totalChecklistItems})
@@ -151,7 +257,7 @@ SUPPORTING EVIDENCE CHECKLIST:
         <button
           type="button"
           className={`tab-pill ${tab === 'steps' ? 'active' : ''}`}
-          onClick={() => setTab('steps')}
+          onClick={() => switchTab('steps')}
         >
           <ListChecks size={16} />
           6-Step Guidance ({store.completedSteps.length}/6)
@@ -159,12 +265,390 @@ SUPPORTING EVIDENCE CHECKLIST:
         <button
           type="button"
           className={`tab-pill ${tab === 'wizard' ? 'active' : ''}`}
-          onClick={() => setTab('wizard')}
+          onClick={() => switchTab('wizard')}
         >
           <Compass size={16} />
           Where Do I Begin?
         </button>
       </div>
+
+      {/* TAB 0: HOW TO PREPARE A COMPLAINT — STEP-BY-STEP GUIDE */}
+      {tab === 'guide' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div className="rights-intro-card">
+            <div className="rights-intro-icon" aria-hidden="true">
+              <BookOpen size={26} />
+            </div>
+            <div>
+              <span className="pill pill-accent">Step-by-Step Walkthrough</span>
+              <h3>How to Prepare a Complaint — From First Notice to Final Relief</h3>
+              <p>
+                Follow the 7 steps below in order: decide urgency, name the right party and forum, organize evidence into numbered annexures, write an 8-part complaint, review and submit it on official channels, then track it to closure. Informal notices to a seller differ from formal Consumer Commission filings (which require a signed notarized affidavit and prescribed format). Engaging an advocate is not mandatory before Consumer Commissions.
+              </p>
+              <p className="rights-intro-note">
+                General legal awareness only, not personal legal advice. Claimora drafts offline on your device — you submit only through official portals or offices. Free legal aid for eligible persons: NALSA helpline 15100. False statements or suppression of facts can have legal consequences for the filer.
+              </p>
+            </div>
+          </div>
+
+          <section
+            id="guide-route-selector"
+            className={`card guide-route-card ${
+              highlightedId === activeRoute.id ? 'rights-card-highlight' : ''
+            }`}
+          >
+            <div className="card-top">
+              <div>
+                <h3>Choose Your Complaint Route First</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                  Where you file depends on the type of dispute. Pick a route to see its escalation ladder,
+                  deadlines, documents, and official channels.
+                </p>
+              </div>
+              <span className="pill pill-accent">{activeRoute.badge}</span>
+            </div>
+
+            <div className="guide-jump-row" role="group" aria-label="Complaint routes">
+              {COMPLAINT_ROUTES.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  aria-pressed={activeRoute.id === r.id}
+                  className={`btn btn-sm ${
+                    activeRoute.id === r.id ? 'btn-primary' : 'btn-outline'
+                  }`}
+                  onClick={() => {
+                    setSelectedRouteId(r.id);
+                    setHighlightedId(r.id);
+                  }}
+                >
+                  {r.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="guide-step-head">
+              <h4 style={{ margin: 0 }}>{activeRoute.title}</h4>
+              <span className="pill pill-primary">{activeRoute.urgency}</span>
+            </div>
+            <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+              {activeRoute.summary}
+            </p>
+            <div className="rights-legal-ref">
+              <strong>Legal basis:</strong> {activeRoute.legalBasis}
+            </div>
+
+            <div>
+              <h4 style={{ marginBottom: 10 }}>Escalation Ladder</h4>
+              <ul className="guide-ladder">
+                {activeRoute.ladder.map((rung) => (
+                  <li key={rung.level} className="guide-ladder-item">
+                    <span className="pill pill-primary guide-ladder-badge">
+                      {rung.level}
+                    </span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                      <strong style={{ fontSize: '0.94rem' }}>{rung.name}</strong>
+                      <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                        {rung.detail}
+                      </span>
+                      <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                        <strong>When to move ahead:</strong> {rung.waitRule}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="duty-ignore-box callout-box">
+              <strong>Deadlines &amp; Fee Rules to Watch:</strong> {activeRoute.timeLimit}
+            </div>
+
+            <div className="grid-2">
+              <div>
+                <h4 style={{ marginBottom: 8 }}>Documents for This Route</h4>
+                <ul className="bullet-list">
+                  {activeRoute.keyDocuments.map((doc, i) => (
+                    <li key={i} style={{ fontSize: '0.88rem' }}>{doc}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 style={{ marginBottom: 8 }}>Official Channels</h4>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  {activeRoute.channels.map((ch) => (
+                    <div key={ch.name} className="guide-ladder-item" style={{ flexDirection: 'column', gap: 4 }}>
+                      {ch.website ? (
+                        <a
+                          href={ch.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{ fontWeight: 700, fontSize: '0.9rem' }}
+                        >
+                          {ch.name} ↗
+                        </a>
+                      ) : (
+                        <strong style={{ fontSize: '0.9rem' }}>{ch.name}</strong>
+                      )}
+                      <span style={{ fontSize: '0.83rem', color: 'var(--text-secondary)' }}>
+                        {ch.detail}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="action-bar" style={{ marginTop: 'auto' }}>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => onNavigate('categories', activeRoute.categoryId)}
+              >
+                Open Category Playbook <ArrowRight size={14} />
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => switchTab('prep')}
+              >
+                Open Complaint Form
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => onNavigate('support')}
+              >
+                Support &amp; Helplines
+              </button>
+            </div>
+          </section>
+
+          <section style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <div className="card">
+              <div className="card-top">
+                <div>
+                  <h3>7-Step Complaint Preparation Timeline</h3>
+                  <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    Work through each step at your own pace. Mark a step reviewed to track your preparation —
+                    this progress stays on this screen only and does not overwrite your saved drafts.
+                  </p>
+                </div>
+                <span className="pill pill-success">
+                  {guideProgress.completed}/{guideProgress.total} Reviewed
+                </span>
+              </div>
+              <div className="progress-track">
+                <div
+                  className="progress-fill"
+                  style={{ width: `${guideProgress.percent}%` }}
+                />
+              </div>
+              <div className="guide-jump-row" role="group" aria-label="Jump to guide step">
+                {COMPLAINT_PREPARATION_GUIDE.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={`btn btn-sm ${
+                      highlightedId === s.id ? 'btn-primary' : 'btn-outline'
+                    }`}
+                    onClick={() => jumpToGuideStep(s.id)}
+                  >
+                    Step {s.number}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {COMPLAINT_PREPARATION_GUIDE.map((step, index) => {
+              const reviewed = reviewedSteps.includes(step.id);
+              const isHighlighted = highlightedId === step.id;
+              const nextStep = COMPLAINT_PREPARATION_GUIDE[index + 1];
+              return (
+                <article
+                  key={step.id}
+                  id={guideDomId(step.id)}
+                  className={`card guide-step-card ${
+                    isHighlighted ? 'rights-card-highlight' : ''
+                  }`}
+                >
+                  <div className="card-top">
+                    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+                      <div
+                        className={`icon-box ${reviewed ? 'icon-success' : 'icon-primary'}`}
+                        style={{ fontWeight: 800, fontSize: '1rem' }}
+                      >
+                        {step.number}
+                      </div>
+                      <div>
+                        <span className="pill pill-primary" style={{ marginBottom: 4 }}>
+                          Step {step.number} of 7 • {step.duration}
+                        </span>
+                        <h3>{step.title}</h3>
+                      </div>
+                    </div>
+                    {reviewed && (
+                      <span className="pill pill-success">Reviewed</span>
+                    )}
+                  </div>
+
+                  <div className="callout-box rights-simple-box">
+                    <div className="rights-simple-label">In Simple Words</div>
+                    <p>{step.inSimpleWords}</p>
+                  </div>
+
+                  <div>
+                    <h4 style={{ marginBottom: 8 }}>What to Do</h4>
+                    <ol className="bullet-list">
+                      {step.actions.map((act, i) => (
+                        <li key={i}>{act}</li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="duty-ignore-box callout-box">
+                    <strong>Mistake to Avoid:</strong> {step.avoidMistake}
+                  </div>
+
+                  {step.id === 'guide-step-4' && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      <h4 style={{ marginBottom: 0 }}>
+                        Anatomy of a Complaint Letter — 8 Parts in Order
+                      </h4>
+                      <div className="grid-2">
+                        {COMPLAINT_LETTER_PARTS.map((part) => (
+                          <div key={part.number} className="guide-ladder-item">
+                            <span className="pill pill-primary guide-ladder-badge">
+                              Part {part.number}
+                            </span>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+                              <strong style={{ fontSize: '0.92rem' }}>{part.label}</strong>
+                              <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+                                {part.whatToWrite}
+                              </span>
+                              <span style={{ fontSize: '0.82rem', fontStyle: 'italic' }}>
+                                Example: {part.example}
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="callout-box">
+                    <strong>What You Have After This Step:</strong> {step.output}
+                  </div>
+
+                  <div className="rights-legal-ref">
+                    <strong>Legal reference:</strong> {step.legalNote}
+                  </div>
+
+                  <div className="action-bar">
+                    <button
+                      type="button"
+                      className={`learned-btn ${reviewed ? 'done' : ''}`}
+                      onClick={() => toggleReviewedStep(step.id)}
+                    >
+                      {reviewed ? <CheckCircle2 size={14} /> : <Circle size={14} />}
+                      {reviewed ? 'Reviewed' : 'Mark Reviewed'}
+                    </button>
+                    {nextStep ? (
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => jumpToGuideStep(nextStep.id)}
+                      >
+                        Next: Step {nextStep.number} <ArrowRight size={14} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => switchTab('prep')}
+                      >
+                        Open Complaint Form <ArrowRight size={14} />
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+
+          <section className="card">
+            <div className="card-top">
+              <div>
+                <h3>Copy-Ready Complaint Letter Template</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                  Copy this plain-text structure into your notes or Word document and replace every
+                  [bracketed] placeholder with your verified details. For Consumer Commission filings,
+                  also prepare the prescribed format and notarized affidavit required by that Commission.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={copyGuideTemplate}
+                >
+                  <Copy size={14} /> Copy Template
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => switchTab('prep')}
+                >
+                  Open Complaint Form
+                </button>
+              </div>
+            </div>
+            <div className="draft-preview">{COMPLAINT_LETTER_TEMPLATE}</div>
+          </section>
+
+          <section className="rights-help-strip">
+            <div>
+              <BookOpen size={20} aria-hidden="true" />
+              <div>
+                <strong>Need to go further?</strong>
+                <span>
+                  Use the form to save a draft, review the 6-step action habits, or answer the beginner questions.
+                </span>
+              </div>
+            </div>
+            <div className="rights-help-strip-btns">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => switchTab('prep')}
+              >
+                Complaint Form &amp; Prep
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => switchTab('steps')}
+              >
+                6-Step Guidance
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => switchTab('wizard')}
+              >
+                Where Do I Begin?
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => onNavigate('support')}
+              >
+                Official Helplines
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* TAB 1: BEGINNER WIZARD */}
       {tab === 'wizard' && (
@@ -289,7 +773,13 @@ SUPPORTING EVIDENCE CHECKLIST:
           {COMPLAINT_STEPS.map((step) => {
             const done = store.completedSteps.includes(step.id);
             return (
-              <article key={step.id} className="card">
+              <article
+                key={step.id}
+                id={guideDomId(step.id)}
+                className={`card ${
+                  highlightedId === step.id ? 'rights-card-highlight' : ''
+                }`}
+              >
                 <div className="card-top">
                   <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
                     <div
@@ -579,6 +1069,7 @@ SUPPORTING EVIDENCE CHECKLIST:
               {REQUIRED_INFORMATION.map((group) => (
                 <div
                   key={group.id}
+                  id={guideDomId(group.id)}
                   style={{
                     border: '1px solid var(--border)',
                     borderRadius: 12,
@@ -587,6 +1078,13 @@ SUPPORTING EVIDENCE CHECKLIST:
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 8,
+                    scrollMarginTop: 90,
+                    ...(highlightedId === group.id
+                      ? {
+                          borderColor: 'var(--accent)',
+                          boxShadow: '0 0 0 3px var(--accent-soft), var(--shadow-md)',
+                        }
+                      : {}),
                   }}
                 >
                   <h4>{group.category}</h4>

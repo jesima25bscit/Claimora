@@ -156,35 +156,246 @@ export const CONSUMER_RESPONSIBILITIES = [
 
 export const COMPLAINT_CATEGORIES = [
   {
-    id: 'cat-fraud',
-    name: 'Fraud & Scams',
-    shortLabel: 'Fraud',
+    id: 'cat-consumer',
+    name: 'Consumer Complaints',
+    shortLabel: 'Consumer',
+    severity: 'Goods & Services',
+    color: 'primary',
+    summary:
+      'General disputes with shops, service providers, airlines, telecoms, or online marketplaces over unfulfilled promises, poor service, or denied refunds.',
+    warningSigns: [
+      'Paid service is delayed endlessly, cancelled without refund, or delivered below promised quality.',
+      'Store refuses a valid return or forces store credit instead of refunding a failed delivery.',
+      'Customer support closes tickets without resolving the root issue.',
+    ],
+    immediateActions: [
+      'Compile your invoice, service agreement, and order confirmation in one place.',
+      'Send a written grievance email to the company\'s Grievance Officer with a 7-14 day deadline.',
+      'Escalate unresolved tickets to National Consumer Helpline (1915) or e-Jagriti.',
+    ],
+    evidenceNeeded: [
+      'Receipt, booking ID, or tax invoice.',
+      'Written correspondence and ticket IDs showing prior notice.',
+      'Photos or logs proving service shortfall or non-delivery.',
+    ],
+    typicalRemedies: [
+      'Full or partial refund, re-performance of service, or replacement.',
+      'Compensation for documented inconvenience or financial loss.',
+    ],
+    group: 'consumer',
+    inSimpleWords:
+      'Use this for everyday disputes with shops, online sellers, or service providers when a product or paid service falls short, a refund is denied, or a promise is broken. Start with a written complaint to the company before escalating.',
+    examples: [
+      'Online marketplace order cancelled or refunded only as store credit',
+      'Airline, bus, or railway ticket refund delay or service deficiency',
+      'Broadband, mobile, or telecom billing dispute and service downtime',
+      'Food delivery missing items, spoiled order, or wrong billing',
+      'Home service, gym, or coaching paid package not honoured',
+    ],
+    timeLimit:
+      'Consumer Commission limitation is 2 years from cause of action (Section 69, Consumer Protection Act, 2019); condonation is possible for sufficient cause. Give seller 7–14 days written notice unless return window is closing.',
+    whereToFile: [
+      {
+        name: 'Company Grievance Officer',
+        detail:
+          'First written escalation to seller or platform Grievance Officer using official support email or portal; note ticket ID and response deadline.',
+      },
+      {
+        name: 'National Consumer Helpline (NCH)',
+        detail:
+          'Free pre-litigation grievance support against participating companies. Call 1915 or 1800-11-4000, or WhatsApp 8800001915.',
+        helpline: '1915 / 1800-11-4000',
+        website: 'https://consumerhelpline.gov.in',
+      },
+      {
+        name: 'e-Jagriti Consumer Commission E-Filing',
+        detail:
+          'Formal complaint to District (consideration up to ₹50 lakh), State (above ₹50 lakh to ₹2 crore), or National (above ₹2 crore) Commission; signed notarized affidavit required.',
+        website: 'https://e-jagriti.gov.in',
+      },
+    ],
+    recommendedRouteId: 'route-consumer',
+  },
+  {
+    id: 'cat-cybercrime',
+    name: 'Cybercrime & Digital Abuse',
+    shortLabel: 'Cybercrime',
     severity: 'Urgent Action',
     color: 'danger',
     summary:
-      'Deceptive schemes designed to steal money, personal data, or goods-including fake stores, phishing links, impersonation, and non-delivery scams.',
+      'Online crimes including identity theft, phishing links, unauthorized account access, UPI/OTP scams, fake loan apps, and digital harassment.',
     warningSigns: [
-      'Requests for OTPs, PINs, screen-sharing apps, or upfront processing fees to claim a prize or refund.',
-      'Deep discounts (70-90% off) on newly created websites with no verifiable address or phone number.',
-      'Pressure tactics demanding immediate payment via irreversible bank transfer or gift cards.',
-      'Fake customer care numbers found via unverified search ads instead of official brand websites.',
+      'Unknown logins, password reset alerts, or unauthorized deductions from bank/wallet accounts.',
+      'Blackmail, impersonation profiles, or threats sent via messaging apps or email.',
+      'Requests to install remote-access apps (AnyDesk/TeamViewer) for KYC verification.',
     ],
     immediateActions: [
-      'Freeze or block compromised cards/accounts immediately through your bank\'s official app or helpline.',
-      'Report financial cyber fraud right away to your national cybercrime helpline (e.g., 1930 in India) to attempt freezing funds.',
-      'Preserve URLs, payment UTR/transaction IDs, phone numbers, and chat screenshots before blocking the scammer.',
-      'File a formal bank dispute / chargeback request in writing with your transaction reference.',
+      'Change compromised passwords immediately and enable 2-factor authentication.',
+      'Call 1930 (Cyber Crime Helpline) or report on cybercrime.gov.in right away for financial fraud.',
+      'Do not delete abusive messages, headers, or suspicious URLs-take full screenshots.',
     ],
     evidenceNeeded: [
-      'Bank/UPI/card statement showing transaction ID, timestamp, and recipient account.',
-      'Screenshots of the fraudulent listing, website URL, SMS/WhatsApp messages, or caller ID.',
-      'Copy of your bank fraud ticket number and police/cybercrime acknowledgment.',
+      'Transaction UTR/reference IDs and bank alert SMS screenshots.',
+      'Full URLs, phone numbers, email headers, and chat logs.',
+      'Device details and timestamps of unauthorized access.',
     ],
     typicalRemedies: [
-      'Transaction reversal / chargeback via card network or bank fraud desk.',
-      'Account freeze on recipient fraudster wallets when reported within the golden hour.',
-      'Criminal cyber complaint + consumer grievance against negligent intermediaries.',
+      'Emergency bank hold/reversal on stolen funds reported quickly.',
+      'Takedown of impersonation/phishing accounts and criminal investigation.',
     ],
+    group: 'cybercrime',
+    inSimpleWords:
+      'For online crimes such as UPI or OTP theft, phishing, hacked accounts, fake KYC calls, loan-app harassment, or online blackmail. Report financial fraud to your bank and helpline 1930 immediately — never wait days.',
+    examples: [
+      'UPI, debit/credit card, or netbanking OTP phishing loss',
+      'Fake KYC, screen-sharing app, or impersonation customer-care scam',
+      'Hacked email, WhatsApp, or social media account takeover',
+      'Fake loan app harassment, threats, or morphed-photo blackmail',
+      'Cyberbullying, obscene messages, or online stalking',
+    ],
+    timeLimit:
+      'Report financial cyber fraud immediately (golden hour improves fund-freeze chances) via 1930 and cybercrime.gov.in. Cognizable offences can be reported via Zero FIR under BNSS s.173; keep original messages and devices safe.',
+    whereToFile: [
+      {
+        name: 'Cyber Crime Helpline & National Portal',
+        detail:
+          'Immediate reporting of financial cyber fraud and other cyber offences online or by phone.',
+        helpline: '1930',
+        website: 'https://cybercrime.gov.in',
+      },
+      {
+        name: 'Police Station / Zero FIR (BNSS Section 173)',
+        detail:
+          'Report orally or electronically for cognizable offences and receive a free signed FIR copy immediately; escalate refusal to Superintendent of Police or Magistrate.',
+      },
+      {
+        name: 'Bank Fraud Desk & Emergency 112',
+        detail:
+          'Freeze cards, block UPI, and raise a written bank fraud ticket immediately. For physical threat or a crime in progress, dial emergency 112.',
+        helpline: '112 (Emergency)',
+      },
+    ],
+    recommendedRouteId: 'route-cyber-fraud',
+  },
+  {
+    id: 'cat-public',
+    name: 'Public Services & Civic Grievances',
+    shortLabel: 'Public Services',
+    severity: 'Civic Redressal',
+    color: 'accent',
+    summary:
+      'Delays or failures in municipal utilities, civic certificates, public transport, electricity/water billing, or government portal grievance responses.',
+    warningSigns: [
+      'Statutory service application exceeds published Citizen Charter processing timelines.',
+      'Unresolved utility billing errors, prolonged outages, or ignored civic repair tickets.',
+      'Lack of response from a local department despite multiple written follow-ups.',
+    ],
+    immediateActions: [
+      'Note your official application/acknowledgment number and Citizen Charter timeline.',
+      'File a follow-up grievance on the official public grievance portal (e.g., CPGRAMS / state portal).',
+      'Use Right to Information (RTI) if official status or reasons for delay are withheld.',
+    ],
+    evidenceNeeded: [
+      'Application receipt, docket number, and submission date.',
+      'Utility bills, meter readings, or photos of civic/infrastructure issues.',
+      'Copies of earlier escalation letters or portal tickets.',
+    ],
+    typicalRemedies: [
+      'Expedited processing of pending public service or correction of erroneous bills.',
+      'Official written status explanation and accountability review.',
+    ],
+    group: 'public',
+    inSimpleWords:
+      'Use this when a government department, municipality, or public utility delays certificates, ignores civic complaints, overbills utilities, or fails to deliver a public service within its Citizen Charter timeline.',
+    examples: [
+      'Garbage pile-up, broken streetlights, or municipal road repair ignored',
+      'Electricity or water bill overcharging and unresolved meter complaint',
+      'Delay in income/caste certificate, ration card, or municipal license',
+      'Central or state government application status withheld without reason',
+      'Public transport, civic helpline, or government portal grievance unanswered',
+    ],
+    timeLimit:
+      'Citizen Charter timelines apply to service requests. RTI Act Section 7 sets a 30-day reply window (48 hours where life or liberty is involved). CPGRAMS permits an appeal after closure if unsatisfied with the resolution.',
+    whereToFile: [
+      {
+        name: 'Concerned Department / Municipal Office',
+        detail:
+          'Submit a written complaint at ward office, municipal commissioner, or service centre and get a dated acknowledgement with docket number.',
+      },
+      {
+        name: 'CPGRAMS (Centralized Public Grievance Portal)',
+        detail:
+          'For Central Ministries/Departments and State government service-delivery grievances; issues a unique registration ID for tracking and appeal after closure.',
+        website: 'https://pgportal.gov.in',
+      },
+      {
+        name: 'RTI Online (Central Government Authorities Only)',
+        detail:
+          'Seek official records or status under RTI for Central Government public authorities only (fee ₹10, text up to 3,000 characters). Do NOT file State authority RTIs here — they are returned without refund; use State RTI portals or post for State bodies.',
+        website: 'https://rtionline.gov.in',
+      },
+    ],
+    recommendedRouteId: 'route-civic-work',
+  },
+  {
+    id: 'cat-workplace',
+    name: 'Workplace Issues',
+    shortLabel: 'Workplace',
+    severity: 'Employment Rights',
+    color: 'warning',
+    summary:
+      'Workplace grievances involving unpaid wages/salaries, wrongful termination, missing relieving letters, unsafe conditions, or workplace harassment.',
+    warningSigns: [
+      'Repeated salary delays without written notice or unexplained deductions from pay.',
+      'Pressure to resign without settlement of earned leave, notice pay, or statutory dues.',
+      'Unsafe working environment or ignored internal complaints.',
+    ],
+    immediateActions: [
+      'Save copies of your offer letter, employment contract, payslips, and attendance records.',
+      'Send a polite, factual HR/management email requesting written clarification or overdue settlement.',
+      'Escalate unresolved wage or safety claims to the Labour Commissioner or Internal Committee (IC).',
+    ],
+    evidenceNeeded: [
+      'Signed appointment letter, salary slips, and bank credit history.',
+      'Emails, chat approvals, and relieving/termination correspondence.',
+      'Details of HR tickets or Internal Committee filings.',
+    ],
+    typicalRemedies: [
+      'Recovery of unpaid salary, notice pay, or statutory benefits.',
+      'Formal inquiry and corrective action against unfair or unsafe practices.',
+    ],
+    group: 'workplace',
+    inSimpleWords:
+      'For problems at work such as unpaid salary, withheld final settlement, unfair termination, unsafe conditions, or workplace sexual harassment. Keep payslips and written emails and choose Labour or Internal Committee channels carefully.',
+    examples: [
+      'Unpaid monthly salary, overtime dues, or full-and-final settlement delay',
+      'Forced resignation, wrongful termination, or notice-pay dispute',
+      'Sexual harassment at the workplace (PoSH Internal or Local Committee)',
+      'Unsafe factory, construction site, or office conditions',
+      'Non-deposit of provident fund (PF) or statutory benefit deductions',
+    ],
+    timeLimit:
+      'For sexual harassment of women under PoSH Act 2013 s.9, file with the Internal/Local Committee within 3 months (extendable by up to 3 months) and inquiry completes within 90 days. Raise wage and PF grievances promptly and check scheme-specific limits.',
+    whereToFile: [
+      {
+        name: 'HR / Internal Committee (PoSH Act, 2013)',
+        detail:
+          'Escalate to employer HR in writing. For sexual harassment complaints by women, approach the Internal Committee or Local Committee (ss.6, 9); the Committee must assist in writing if needed.',
+      },
+      {
+        name: 'Labour Commissioner / Ministry of Labour & Employment',
+        detail:
+          'For unpaid wages, industrial disputes, or labour law issues, contact the State Labour Commissioner or refer to SAMADHAN and Shram Suvidha portals listed on the official Ministry website.',
+        website: 'https://www.labour.gov.in/',
+      },
+      {
+        name: 'CPGRAMS (EPFO / ESIC / Government Service Grievances)',
+        detail:
+          'Raise service-delivery grievances against Central government bodies (including EPFO/ESIC service issues) on CPGRAMS and track with your registration ID.',
+        website: 'https://pgportal.gov.in',
+      },
+    ],
+    recommendedRouteId: 'route-civic-work',
   },
   {
     id: 'cat-defective',
@@ -216,6 +427,38 @@ export const COMPLAINT_CATEGORIES = [
       'Compensation for proven consequential loss or injury under product liability principles.',
       'Recall or safety inspection notice for hazardous batch items.',
     ],
+    group: 'consumer',
+    inSimpleWords:
+      'Use this when a product breaks down, arrives damaged, or fails safety standards within warranty or normal use. Stop using unsafe items and raise a written claim with both seller and brand service centre.',
+    examples: [
+      'Mobile phone or laptop hardware fault within warranty',
+      'Home appliance repeatedly failing after authorised service repair',
+      'Expired food, medicine, or sealed packaged item with tampered label',
+      'Furniture or electronics delivered broken in transit',
+      'Electric shock, overheating, or battery fire risk',
+    ],
+    timeLimit:
+      'File warranty claims before warranty expiry. Consumer Commission complaints carry a 2-year limitation from cause of action under Section 69; report transit damage within the seller return window.',
+    whereToFile: [
+      {
+        name: 'Seller & Manufacturer Authorised Service Centre',
+        detail:
+          'Submit warranty claim in writing with invoice; collect a stamped job sheet whenever handing over the device for inspection.',
+      },
+      {
+        name: 'National Consumer Helpline (NCH)',
+        detail: 'Free pre-litigation grievance escalation for unresolved warranty or defect claims.',
+        helpline: '1915 / 1800-11-4000',
+        website: 'https://consumerhelpline.gov.in',
+      },
+      {
+        name: 'e-Jagriti Consumer Commission E-Filing',
+        detail:
+          'Formal consumer complaint for replacement, refund, or product liability compensation before the appropriate Commission.',
+        website: 'https://e-jagriti.gov.in',
+      },
+    ],
+    recommendedRouteId: 'route-consumer',
   },
   {
     id: 'cat-overcharging',
@@ -247,6 +490,36 @@ export const COMPLAINT_CATEGORIES = [
       'Reversal of duplicate payment within statutory settlement timelines.',
       'Penalty or corrective action against deceptive pricing practices.',
     ],
+    group: 'consumer',
+    inSimpleWords:
+      'Use this when a bill is above the printed MRP, you are charged twice, or surprise fees or service charges appear without consent. Ask for an itemized bill and photo proof of MRP immediately.',
+    examples: [
+      'Packaged water or food item billed above printed MRP',
+      'Restaurant bill including compulsory service charge without consent',
+      'Duplicate UPI or card debit for one purchase',
+      'Hidden convenience, packing, or handling fee added at online checkout',
+    ],
+    timeLimit:
+      'Contest within 7–14 days of billing and keep payment proof. Consumer Commission complaints carry a 2-year limitation under Section 69; MRP overcharging can also be reported promptly to State Legal Metrology / weights and measures authorities.',
+    whereToFile: [
+      {
+        name: 'Store / Platform Billing Grievance Desk',
+        detail:
+          'Share itemized bill and MRP or checkout screenshot; request written reversal of the excess amount to the original payment method.',
+      },
+      {
+        name: 'National Consumer Helpline (NCH)',
+        detail: 'Report overcharging or billing disputes and escalate toward formal consumer remedy.',
+        helpline: '1915 / 1800-11-4000',
+        website: 'https://consumerhelpline.gov.in',
+      },
+      {
+        name: 'e-Jagriti Consumer Commission E-Filing',
+        detail: 'Formal consumer complaint for refund of excess charge and corrective orders.',
+        website: 'https://e-jagriti.gov.in',
+      },
+    ],
+    recommendedRouteId: 'route-consumer',
   },
   {
     id: 'cat-misleading',
@@ -278,118 +551,102 @@ export const COMPLAINT_CATEGORIES = [
       'Directive ordering the advertiser to withdraw or modify the misleading campaign.',
       'Regulatory penalties for false endorsements and unfair trade practices.',
     ],
+    group: 'consumer',
+    inSimpleWords:
+      'Use this when an advertisement, influencer post, or sales promise makes false claims, hides conditions in fine print, or baits you with a deal that does not exist at checkout.',
+    examples: [
+      'False cure, miracle fitness, or guaranteed-return product claim',
+      'Bait-and-switch sale price unavailable at checkout',
+      'Fake discount banner with hidden compulsory charges',
+      'Influencer promotion without disclosure or false endorsement',
+      'Coaching or service brochure promise contradicted by final contract',
+    ],
+    timeLimit:
+      'Capture ad screenshots before campaigns are taken down (same day). Consumer Commission complaints carry a 2-year limitation under Section 69; misleading ads can also be reported to consumer portals for CCPA/regulatory scrutiny.',
+    whereToFile: [
+      {
+        name: 'Brand / Advertiser Grievance Channel',
+        detail:
+          'Write to the advertiser citing the specific ad claim, date, and proof of reliance; demand cancellation or full refund.',
+      },
+      {
+        name: 'National Consumer Helpline (NCH)',
+        detail: 'Report misleading advertisements and unfair trade practices affecting consumers.',
+        helpline: '1915 / 1800-11-4000',
+        website: 'https://consumerhelpline.gov.in',
+      },
+      {
+        name: 'e-Jagriti Consumer Commission E-Filing',
+        detail: 'Seek relief for misleading representation or unfair trade practice before a Consumer Commission.',
+        website: 'https://e-jagriti.gov.in',
+      },
+    ],
+    recommendedRouteId: 'route-consumer',
   },
   {
-    id: 'cat-consumer',
-    name: 'Consumer Complaints',
-    shortLabel: 'Consumer',
-    severity: 'Goods & Services',
-    color: 'primary',
-    summary:
-      'General disputes with shops, service providers, airlines, telecoms, or online marketplaces over unfulfilled promises, poor service, or denied refunds.',
-    warningSigns: [
-      'Paid service is delayed endlessly, cancelled without refund, or delivered below promised quality.',
-      'Store refuses a valid return or forces store credit instead of refunding a failed delivery.',
-      'Customer support closes tickets without resolving the root issue.',
-    ],
-    immediateActions: [
-      'Compile your invoice, service agreement, and order confirmation in one place.',
-      'Send a written grievance email to the company\'s Grievance Officer with a 7-14 day deadline.',
-      'Escalate unresolved tickets to National Consumer Helpline (1915) or e-Jagriti.',
-    ],
-    evidenceNeeded: [
-      'Receipt, booking ID, or tax invoice.',
-      'Written correspondence and ticket IDs showing prior notice.',
-      'Photos or logs proving service shortfall or non-delivery.',
-    ],
-    typicalRemedies: [
-      'Full or partial refund, re-performance of service, or replacement.',
-      'Compensation for documented inconvenience or financial loss.',
-    ],
-  },
-  {
-    id: 'cat-cybercrime',
-    name: 'Cybercrime & Digital Abuse',
-    shortLabel: 'Cybercrime',
+    id: 'cat-fraud',
+    name: 'Fraud & Scams',
+    shortLabel: 'Fraud',
     severity: 'Urgent Action',
     color: 'danger',
     summary:
-      'Online crimes including identity theft, phishing links, unauthorized account access, UPI/OTP scams, fake loan apps, and digital harassment.',
+      'Deceptive schemes designed to steal money, personal data, or goods-including fake stores, phishing links, impersonation, and non-delivery scams.',
     warningSigns: [
-      'Unknown logins, password reset alerts, or unauthorized deductions from bank/wallet accounts.',
-      'Blackmail, impersonation profiles, or threats sent via messaging apps or email.',
-      'Requests to install remote-access apps (AnyDesk/TeamViewer) for KYC verification.',
+      'Requests for OTPs, PINs, screen-sharing apps, or upfront processing fees to claim a prize or refund.',
+      'Deep discounts (70-90% off) on newly created websites with no verifiable address or phone number.',
+      'Pressure tactics demanding immediate payment via irreversible bank transfer or gift cards.',
+      'Fake customer care numbers found via unverified search ads instead of official brand websites.',
     ],
     immediateActions: [
-      'Change compromised passwords immediately and enable 2-factor authentication.',
-      'Call 1930 (Cyber Crime Helpline) or report on cybercrime.gov.in right away for financial fraud.',
-      'Do not delete abusive messages, headers, or suspicious URLs-take full screenshots.',
+      'Freeze or block compromised cards/accounts immediately through your bank\'s official app or helpline.',
+      'Report financial cyber fraud right away to your national cybercrime helpline (e.g., 1930 in India) to attempt freezing funds.',
+      'Preserve URLs, payment UTR/transaction IDs, phone numbers, and chat screenshots before blocking the scammer.',
+      'File a formal bank dispute / chargeback request in writing with your transaction reference.',
     ],
     evidenceNeeded: [
-      'Transaction UTR/reference IDs and bank alert SMS screenshots.',
-      'Full URLs, phone numbers, email headers, and chat logs.',
-      'Device details and timestamps of unauthorized access.',
+      'Bank/UPI/card statement showing transaction ID, timestamp, and recipient account.',
+      'Screenshots of the fraudulent listing, website URL, SMS/WhatsApp messages, or caller ID.',
+      'Copy of your bank fraud ticket number and police/cybercrime acknowledgment.',
     ],
     typicalRemedies: [
-      'Emergency bank hold/reversal on stolen funds reported quickly.',
-      'Takedown of impersonation/phishing accounts and criminal investigation.',
+      'Transaction reversal / chargeback via card network or bank fraud desk.',
+      'Account freeze on recipient fraudster wallets when reported within the golden hour.',
+      'Criminal cyber complaint + consumer grievance against negligent intermediaries.',
     ],
-  },
-  {
-    id: 'cat-workplace',
-    name: 'Workplace Issues',
-    shortLabel: 'Workplace',
-    severity: 'Employment Rights',
-    color: 'warning',
-    summary:
-      'Workplace grievances involving unpaid wages/salaries, wrongful termination, missing relieving letters, unsafe conditions, or workplace harassment.',
-    warningSigns: [
-      'Repeated salary delays without written notice or unexplained deductions from pay.',
-      'Pressure to resign without settlement of earned leave, notice pay, or statutory dues.',
-      'Unsafe working environment or ignored internal complaints.',
+    group: 'cybercrime',
+    inSimpleWords:
+      'Use this for deliberate cheating for money or goods — fake shopping websites, prize-lottery scams, advance-fee tricks, or non-delivery by fraudsters. Protect your bank account first and report cyber fraud at once.',
+    examples: [
+      'Fake online store taking advance payment and never delivering',
+      'Fake prize, lottery, or KYC processing-fee scam payment',
+      'Impersonation of bank officer or government official for money',
+      'Fake job or travel agency collecting non-refundable fees',
+      'Social media marketplace seller taking UPI advance and disappearing',
     ],
-    immediateActions: [
-      'Save copies of your offer letter, employment contract, payslips, and attendance records.',
-      'Send a polite, factual HR/management email requesting written clarification or overdue settlement.',
-      'Escalate unresolved wage or safety claims to the Labour Commissioner or Internal Committee (IC).',
+    timeLimit:
+      'Act immediately on payment fraud: block cards and call your bank fraud helpline and 1930 at once. FIR reporting for cheating is not subject to consumer return windows; consumer claims carry a 2-year Section 69 limitation where applicable.',
+    whereToFile: [
+      {
+        name: 'Bank Fraud Helpline & Cyber Crime 1930',
+        detail:
+          'Call immediately to freeze recipient accounts and report financial cyber fraud; keep UTR IDs and recipient account details ready.',
+        helpline: '1930',
+        website: 'https://cybercrime.gov.in',
+      },
+      {
+        name: 'Police Station / FIR (BNSS Section 173)',
+        detail:
+          'File FIR for cheating or fraud at any police station (Zero FIR) and receive a free signed copy immediately.',
+      },
+      {
+        name: 'National Consumer Helpline (NCH)',
+        detail:
+          'For non-delivery or deceptive trade practice by an identifiable seller, also lodge a consumer grievance where appropriate.',
+        helpline: '1915',
+        website: 'https://consumerhelpline.gov.in',
+      },
     ],
-    evidenceNeeded: [
-      'Signed appointment letter, salary slips, and bank credit history.',
-      'Emails, chat approvals, and relieving/termination correspondence.',
-      'Details of HR tickets or Internal Committee filings.',
-    ],
-    typicalRemedies: [
-      'Recovery of unpaid salary, notice pay, or statutory benefits.',
-      'Formal inquiry and corrective action against unfair or unsafe practices.',
-    ],
-  },
-  {
-    id: 'cat-public',
-    name: 'Public Services & Civic Grievances',
-    shortLabel: 'Public Services',
-    severity: 'Civic Redressal',
-    color: 'accent',
-    summary:
-      'Delays or failures in municipal utilities, civic certificates, public transport, electricity/water billing, or government portal grievance responses.',
-    warningSigns: [
-      'Statutory service application exceeds published Citizen Charter processing timelines.',
-      'Unresolved utility billing errors, prolonged outages, or ignored civic repair tickets.',
-      'Lack of response from a local department despite multiple written follow-ups.',
-    ],
-    immediateActions: [
-      'Note your official application/acknowledgment number and Citizen Charter timeline.',
-      'File a follow-up grievance on the official public grievance portal (e.g., CPGRAMS / state portal).',
-      'Use Right to Information (RTI) if official status or reasons for delay are withheld.',
-    ],
-    evidenceNeeded: [
-      'Application receipt, docket number, and submission date.',
-      'Utility bills, meter readings, or photos of civic/infrastructure issues.',
-      'Copies of earlier escalation letters or portal tickets.',
-    ],
-    typicalRemedies: [
-      'Expedited processing of pending public service or correction of erroneous bills.',
-      'Official written status explanation and accountability review.',
-    ],
+    recommendedRouteId: 'route-cyber-fraud',
   },
 ];
 
@@ -2092,3 +2349,498 @@ export const INITIAL_NOTIFICATIONS = [
     timestamp: '2026-12-21T09:05:00.000Z',
   },
 ];
+
+export const COMPLAINT_ROUTES = [
+  {
+    id: 'route-consumer',
+    label: 'Consumer Dispute',
+    title: 'Consumer Dispute (Products & Services)',
+    badge: 'Consumer Route',
+    urgency: 'Start notice today; file within 2 years',
+    summary:
+      'Use this route for defective goods, poor services, overcharging above MRP, or misleading advertisements. Start with a written notice to the seller, try the free National Consumer Helpline for pre-litigation settlement, and file a formal case before a Consumer Commission on e-Jagriti if still unresolved.',
+    legalBasis:
+      'Consumer Protection Act, 2019 (ss.2(7), 34, 47, 58, 69); Jurisdiction Rules, 2021 (G.S.R. 912(E))',
+    categoryId: 'cat-consumer',
+    ladder: [
+      {
+        level: 'Level 1',
+        name: 'Seller / Service Provider Grievance Officer',
+        detail:
+          'Send a written complaint to official support or the Grievance Officer with order ID, invoice proof, defect details, and a specific refund, replacement, or repair demand.',
+        waitRule:
+          'Give a clear 7 to 14 day written deadline; act sooner if a return or warranty window is about to close.',
+      },
+      {
+        level: 'Level 2',
+        name: 'National Consumer Helpline (NCH)',
+        detail:
+          'Register on consumerhelpline.gov.in, call 1915 or 1800-11-4000, or WhatsApp 8800001915. NCH connects with participating companies for pre-litigation resolution and issues a docket number — it is not a court judgment.',
+        waitRule:
+          'Escalate after your seller notice deadline passes or if you receive an unsatisfactory rejection.',
+      },
+      {
+        level: 'Level 3',
+        name: 'Consumer Commission via e-Jagriti or In Person',
+        detail:
+          'File a formal complaint on https://e-jagriti.gov.in or at the Commission counter. Pecuniary slabs follow consideration paid: District up to ₹50 lakh, State above ₹50 lakh to ₹2 crore, National above ₹2 crore.',
+        waitRule:
+          'File within 2 years from the date the cause of action arises (Section 69); notarized affidavit is mandatory.',
+      },
+    ],
+    timeLimit:
+      'Section 69 limitation is 2 years from cause of action (delay condonable for sufficient cause). Consideration up to ₹5,00,000 attracts Nil fee; higher fee slabs depend on consideration and commission level — verify on e-Jagriti.',
+    keyDocuments: [
+      'Tax invoice, order receipt, or payment proof showing consideration paid',
+      'Dated photos/videos of defect or listing/ad screenshots',
+      'Written notice and prior support emails/chats with ticket IDs',
+      'Signed complaint memo and notarized verification affidavit for Commission filing',
+    ],
+    channels: [
+      {
+        name: 'National Consumer Helpline (NCH)',
+        detail:
+          'Free pre-litigation grievance registration and advice — call 1915 or 1800-11-4000, or WhatsApp 8800001915.',
+        website: 'https://consumerhelpline.gov.in',
+      },
+      {
+        name: 'e-Jagriti (Consumer Commission E-Filing)',
+        detail:
+          'Official online filing portal for District, State, and National Consumer Commissions (launched 1 Jan 2025).',
+        website: 'https://e-jagriti.gov.in',
+      },
+    ],
+  },
+  {
+    id: 'route-cyber-fraud',
+    label: 'Cyber Fraud / Police',
+    title: 'Online Fraud, Cybercrime or Police Complaint',
+    badge: 'Urgent Criminal / Fraud Route',
+    urgency: 'Report immediately — call 1930 within minutes',
+    summary:
+      'Use this route for UPI/bank phishing, OTP fraud, fake customer-care scams, impersonation, or threats. This is a criminal complaint route, not a consumer refund request — never spend days waiting for customer care before reporting fraud.',
+    legalBasis:
+      'Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) s.173 (FIR, Zero FIR, free copy); Information Technology Act, 2000 as applicable',
+    categoryId: 'cat-cybercrime',
+    ladder: [
+      {
+        level: 'Immediate Step',
+        name: 'Bank Freeze + Cyber Crime Helpline 1930',
+        detail:
+          'Call your bank or card issuer fraud number and 1930 right away to try to freeze the money trail, and report online at cybercrime.gov.in. Note UTR IDs, transaction time, receiver account/UPI ID, phone numbers, and URLs.',
+        waitRule:
+          'Do this immediately — within minutes or hours. Never wait 7 to 14 days to report financial cyber fraud.',
+      },
+      {
+        level: 'Level 2',
+        name: 'Police Station FIR (BNSS Section 173)',
+        detail:
+          'For a cognizable offence, police must record an FIR whether given orally or electronically. Zero FIR can be lodged at any police station regardless of where the offence happened, and you get a free signed copy immediately (s.173(2)).',
+        waitRule:
+          'Report promptly so CCTV footage, cell-tower logs, and platform records are not overwritten.',
+      },
+      {
+        level: 'Level 3',
+        name: 'Superintendent of Police / Magistrate or 112',
+        detail:
+          'If police refuse to register a cognizable offence, send a written complaint to the Superintendent of Police or approach the Magistrate. Non-cognizable matters are referred to the Magistrate. For physical danger call 112.',
+        waitRule:
+          'Escalate without delay if a cognizable offence is refused at the police station.',
+      },
+    ],
+    timeLimit:
+      'No cooling-off waiting period applies to reporting fraud or crime. Golden-hour bank/1930 reporting greatly improves the chance of freezing funds before layers of withdrawal.',
+    keyDocuments: [
+      'UTR / transaction reference IDs, date-time, and amount for every transfer',
+      'Receiver bank account number, UPI ID, mobile number, or wallet details',
+      'Screenshots of scam messages, phishing links, caller IDs, and profile pages',
+      'Bank statement highlighting the disputed debit entries',
+    ],
+    channels: [
+      {
+        name: 'National Cyber Crime Reporting Portal',
+        detail:
+          'Official 24x7 portal to report cybercrime and financial cyber fraud alongside calling 1930.',
+        website: 'https://cybercrime.gov.in',
+      },
+    ],
+  },
+  {
+    id: 'route-ombudsman',
+    label: 'Bank / Insurance',
+    title: 'Banking, Insurance or Telecom Service Dispute',
+    badge: 'Regulator Route',
+    urgency: 'Complain to bank first; strict Ombudsman window',
+    summary:
+      'Use this route for unauthorized bank charges, failed UPI/cards refunds, loan or account errors, insurance claim delays, or telecom billing issues that the provider has not resolved. You must complain to the regulated company first before approaching its sector Ombudsman.',
+    legalBasis:
+      'RBI Integrated Ombudsman Scheme, 2026 (in force 1 July 2026); IRDAI (Protection of Policyholders Interests) framework; TRAI/DoT telecom grievance framework',
+    categoryId: 'cat-consumer',
+    ladder: [
+      {
+        level: 'Level 1',
+        name: 'Bank, NBFC, Insurer or Telecom Operator',
+        detail:
+          'Lodge a written complaint with the bank branch, nodal/grievance officer, insurer grievance cell, or telecom operator and get a complaint/reference number. Include account or policy number, disputed date, amount, and remedy sought.',
+        waitRule:
+          'Wait up to 30 days (or a higher RBI/NPCI/card-network timeline if specified) or escalate earlier on written rejection.',
+      },
+      {
+        level: 'Level 2',
+        name: 'Sector Ombudsman (RBI CMS, Insurance or Telecom)',
+        detail:
+          'For banks/NBFCs/payment issues, file free on RBI CMS (https://cms.rbi.org.in) or call 14448 if unsatisfied or no reply within timeline. Insurance complaints go to the Insurance Ombudsman via IRDAI channels; telecom issues go via appellate authority and DoT channels.',
+        waitRule:
+          'Under RB-IOS, 2026, file within 90 days after the bank reply window expires or date of last bank communication, whichever is later.',
+      },
+      {
+        level: 'Level 3',
+        name: 'Court / Consumer Commission / Legal Advice',
+        detail:
+          'Ombudsman schemes restrict parallel proceedings on the same cause of action in court, arbitration, or consumer forums. Check scheme rules or take legal advice before filing simultaneously elsewhere.',
+        waitRule:
+          'Follow the specific Ombudsman scheme window for appeal, award acceptance, or review.',
+      },
+    ],
+    timeLimit:
+      'RBI Ombudsman (RB-IOS, 2026): prior bank complaint within Limitation Act period; Ombudsman filing within 90 days of reply-window expiry or last bank communication, whichever is later. Complaints are free of cost.',
+    keyDocuments: [
+      'Copy of written complaint to bank/NBFC with date and reference number',
+      'Proof that 30 days passed without reply or copy of unsatisfactory bank reply',
+      'Account statement, passbook page, or policy schedule showing disputed entries',
+      'Last bank communication showing reply date for the 90-day window calculation',
+    ],
+    channels: [
+      {
+        name: 'RBI Complaint Management System (CMS)',
+        detail:
+          'Official free online portal for banking, NBFC, and digital payment Ombudsman complaints; toll-free helpline 14448.',
+        website: 'https://cms.rbi.org.in',
+      },
+      {
+        name: 'Regulated Entity Nodal / Grievance Officer',
+        detail:
+          'Use the official grievance email and postal address printed on the bank or insurer website and your statement (check spelling carefully).',
+      },
+    ],
+  },
+  {
+    id: 'route-civic-work',
+    label: 'Govt / Workplace',
+    title: 'Government Service, Civic or Workplace Complaint',
+    badge: 'Civic / Employment Route',
+    urgency: 'PoSH: 3 months (+3); Civic: check charter',
+    summary:
+      'Use this route for municipal/civic failures, pending government service applications, unpaid wages, or workplace sexual harassment. Pick the channel that matches the legal power of the office: CPGRAMS for government service delivery, Labour Commissioner for wages, or Internal/Local Committee under PoSH.',
+    legalBasis:
+      'CPGRAMS service-delivery framework (pgportal.gov.in); Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (ss.6, 9–11); labour laws for wage claims',
+    categoryId: 'cat-public',
+    ladder: [
+      {
+        level: 'Level 1',
+        name: 'Concerned Department, Municipal Office or HR',
+        detail:
+          'Submit a dated written application to the municipal ward office, department head, service centre, or employer with application numbers, dates, and requested action. Keep a stamped acknowledgement on your copy.',
+        waitRule:
+          'Give the office its published citizen charter timeline or a reasonable stated period such as 15 to 30 days.',
+      },
+      {
+        level: 'Level 2',
+        name: 'CPGRAMS Portal or Labour Commissioner',
+        detail:
+          'For Central/State government service-delivery grievances, lodge online on CPGRAMS (https://pgportal.gov.in). It issues a unique registration number, allows status tracking, and enables appeal after closure if unsatisfied. For wage/labour disputes, approach the Labour Commissioner.',
+        waitRule:
+          'Track via CPGRAMS View Status using your registration ID; use the appeal option after closure if dissatisfied.',
+      },
+      {
+        level: 'Level 3',
+        name: 'Internal or Local Committee (PoSH Act, 2013)',
+        detail:
+          'An aggrieved woman files a written complaint to the Internal Committee, or Local Committee where no IC is constituted (fewer than 10 workers) or complaint is against the employer. Committee must help write it if needed; conciliation only at her request, with no monetary settlement.',
+        waitRule:
+          'Within 3 months of the incident (or last incident), extendable by up to 3 more months for recorded reasons; inquiry within 90 days (ss.9, 10, 11).',
+      },
+    ],
+    timeLimit:
+      'PoSH Act 2013 s.9: 3 months from incident or last incident, extendable by up to 3 more months by the Committee for recorded reasons. Wage limitation depends on applicable labour law — approach Labour Department early.',
+    keyDocuments: [
+      'Application copies with stamped acknowledgement, reference, or registration numbers',
+      'Dated photos, location details, or official notices showing the service failure',
+      'Salary slips, attendance records, or employment proof for workplace/wage issues',
+      'Chronological written record of incidents, dates, witnesses, and emails',
+    ],
+    channels: [
+      {
+        name: 'CPGRAMS (Centralized Public Grievance Redress and Monitoring System)',
+        detail:
+          'Official 24x7 portal for Central Ministries/Departments and State government service-delivery grievances; also accessible via Common Service Centres and UMANG.',
+        website: 'https://pgportal.gov.in',
+      },
+    ],
+  },
+];
+
+export const COMPLAINT_PREPARATION_GUIDE = [
+  {
+    id: 'guide-step-1',
+    number: 1,
+    title: 'Check Urgency, Safety & Deadlines',
+    duration: 'First 15 minutes',
+    inSimpleWords:
+      'Before writing anything, check whether money, safety, or a legal deadline is at risk right now. Fraud victims must act in minutes, while ordinary consumer disputes allow a short written notice to the seller.',
+    actions: [
+      'For UPI, card, or online banking fraud, call your bank fraud helpline and Cyber Crime Helpline 1930 immediately and report at cybercrime.gov.in.',
+      'For physical danger, threats, or a crime in progress, call emergency number 112 or go straight to the nearest police station.',
+      'Note return windows, warranty expiry, and policy or subscription cancellation deadlines so customer-care chats do not make them expire.',
+      'Note statutory outer limits: Consumer Commission claims carry a 2-year limitation from cause of action (Section 69), and RBI Ombudsman complaints have a 90-day window under RB-IOS, 2026 after the bank reply period.',
+    ],
+    avoidMistake:
+      'Do not spend three weeks arguing on customer-care chat after a UPI scam — delayed reporting makes freezing stolen money much harder.',
+    output:
+      'A clear choice of urgent vs. standard route and the key dates you must beat.',
+    legalNote:
+      'Consumer Protection Act, 2019 s.69 (2-year limitation; delay condonable for sufficient cause); RBI Integrated Ombudsman Scheme, 2026 (30-day prior bank complaint and 90-day filing rule); BNSS s.173 for FIRs.',
+  },
+  {
+    id: 'guide-step-2',
+    number: 2,
+    title: 'Identify the Opposite Party & Correct Forum',
+    duration: 'Day 0–1',
+    inSimpleWords:
+      'Name the exact legal entity or office responsible, and choose a forum that has authority over it. Filing against a vague brand nickname or in the wrong commission can get your complaint returned.',
+    actions: [
+      'Copy the registered business name and address from the tax invoice, GSTIN line, website Terms page, or policy schedule — not just the app icon or shop signboard.',
+      'Note marketplace seller and platform details separately: on an online marketplace you may need both the platform entity and the third-party seller named on the invoice.',
+      'Check territorial jurisdiction: a Consumer Commission can hear a case where you reside or personally work for gain, where the cause of action arises, or where the opposite party carries on business (Section 34(2)).',
+      'Check pecuniary jurisdiction by consideration paid (price paid for goods/services), not claim amount: District up to ₹50 lakh, State above ₹50 lakh to ₹2 crore, National above ₹2 crore.',
+      'For non-consumer matters, match power to body: police for crimes, RBI/IRDAI Ombudsman for regulated finance, CPGRAMS for government service delivery, Internal Committee for workplace sexual harassment.',
+    ],
+    avoidMistake:
+      'Do not inflate your compensation demand on a small purchase hoping to jump to a higher commission — pecuniary slabs follow consideration paid, not claimed damages.',
+    output:
+      'Correct legal name and address of the opposite party plus the right forum level and location.',
+    legalNote:
+      'Consumer Protection Act, 2019 s.34(2) (territorial jurisdiction) and G.S.R. 912(E) dated 30 December 2021 (consideration-based slabs of ₹50 lakh and ₹2 crore).',
+  },
+  {
+    id: 'guide-step-3',
+    number: 3,
+    title: 'Gather Evidence & Build a Clean Timeline',
+    duration: 'Day 1 (1–2 hours)',
+    inSimpleWords:
+      'Collect documents that prove four things: what was promised, what you paid, what went wrong, and how the seller responded. Arrange them in date order and number each file as an annexure.',
+    actions: [
+      'Save proof of payment and purchase: tax invoice, order confirmation email, booking receipt, UPI UTR ID, or bank statement entry (mask full card numbers and never include CVV).',
+      'Capture dated screenshots or photos of product listings, MRP stickers, advertisements, defective items from multiple angles, and packaging labels before listings change.',
+      'Export or screenshot prior emails, WhatsApp/SMS chats, call logs, and support ticket numbers showing you complained earlier and what reply you received.',
+      'Make a one-page timeline table with three columns: Date, What happened, and Proof file name — stick to facts you can point to in a document.',
+      'Rename files clearly (for example Annexure-1-Invoice.pdf, Annexure-2-Photos.pdf, Annexure-3-Chats.pdf) and prepare one index list matching those numbers.',
+    ],
+    avoidMistake:
+      'Do not paste raw, unlabelled screenshots out of order — officials should not have to guess which screenshot proves which date or promise.',
+    output:
+      'A dated timeline sheet plus numbered, readable Annexure files and a matching index.',
+    legalNote:
+      'Electronic records such as screenshots, emails, and chats must be proved with authenticity under the Bharatiya Sakshya Adhiniyam, 2023 — keep original devices and unedited original files intact.',
+  },
+  {
+    id: 'guide-step-4',
+    number: 4,
+    title: 'Write the Complaint Using 8 Clear Parts',
+    duration: 'Day 1–2 (45–60 minutes)',
+    inSimpleWords:
+      'Write a short, factual letter that a stranger can understand in two minutes. State who you are, who did what on which date, what you already tried, and the exact remedy you want.',
+    actions: [
+      'Start with To address, date, your full contact details, and the opposite party registered name and address.',
+      'Write a one-line Subject stating the problem and remedy, with order ID or policy number (for example: Refund of ₹18,500 not received for Order #10452).',
+      'Explain facts in 4 to 6 short numbered paragraphs in strict date order — quote exact amounts, dates, and ticket IDs, and refer to Annexure numbers in brackets.',
+      'List prior resolution attempts with dates and ticket IDs so the reader sees you gave the business a fair chance to fix the issue.',
+      'Close with itemized relief sought, a reasonable response deadline (such as 15 days), list of Annexures, truth declaration, place, date, and your signature.',
+    ],
+    avoidMistake:
+      'Avoid insults, threats, sarcasm, or exaggerated damage figures — rude or inflated complaints are harder to mediate and can hurt your credibility.',
+    output:
+      'A signed, 1 to 3 page complaint draft with 8 clear sections and matching annexure references.',
+    legalNote:
+      'For formal Consumer Commission filings, a signed notarized affidavit verifying the complaint is mandatory (per official e-Jagriti FAQ); use the prescribed format of the concerned Commission.',
+  },
+  {
+    id: 'guide-step-5',
+    number: 5,
+    title: 'Review, Format & Protect Sensitive Details',
+    duration: 'Before submitting (15–20 minutes)',
+    inSimpleWords:
+      'Do a quick pre-flight review before you click submit or post your envelope. Check names, dates, attachments, file format, signatures, and whether every claim has a document behind it.',
+    actions: [
+      'Match every opposite party name, address, order number, date, and rupee figure in the letter against the original invoice or statement.',
+      'Number pages and label PDF filenames clearly so each Annexure cited in the text can be found in seconds.',
+      'Convert photos and scans into readable PDFs where the portal asks for PDFs, keep file sizes within portal limits, and check that text is sharp and uncut.',
+      'Follow the signature upload and notarized affidavit instructions shown on the e-Jagriti filing screen and official FAQ for your commission; sign physical copies in ink.',
+      'Keep one complete signed copy with annexures saved to your phone or cloud drive and a second backup for your own records.',
+    ],
+    avoidMistake:
+      'Never include your full card number, CVV, UPI PIN, or OTP in a complaint or email — banks and consumer forums never ask for your PIN or OTP.',
+    output:
+      'A clean, verified packet ready for online upload or physical submission.',
+    legalNote:
+      'Check prescribed specimen formats and maximum upload sizes on e-Jagriti Help Docs or the concerned Commission; copy and format requirements can vary by commission.',
+  },
+  {
+    id: 'guide-step-6',
+    number: 6,
+    title: 'Submit on Official Channels & Save Proof',
+    duration: 'Submission Day (30–45 minutes)',
+    inSimpleWords:
+      'Submit only through official government portals, verified company support emails, or registered post. The moment you submit, save your acknowledgement PDF, reference number, and fee payment receipt.',
+    actions: [
+      'For Consumer Commissions, file online on e-Jagriti (https://e-jagriti.gov.in) with OTP registration and online fee payment, or physically at the Commission counter per local rules.',
+      'Verify the filing fee on the official portal: consideration up to ₹5,00,000 attracts Nil fee, and higher slabs depend on consideration value and commission level.',
+      'For pre-litigation consumer help, register on consumerhelpline.gov.in or call 1915 or 1800-11-4000 and note the NCH grievance docket number given to you.',
+      'For CPGRAMS or RBI CMS, save the unique registration number generated at submission and note the SMS or email confirmation date.',
+      'For physical postal or hand delivery, use Registered Post or Speed Post with tracking receipt, or get your office copy stamped with date and official seal.',
+    ],
+    avoidMistake:
+      'Never pay a stranger on WhatsApp or Telegram who promises guaranteed fast refunds for an advance fee — official complaint portals never use private agents.',
+    output:
+      'Official docket, ticket, or FIR number plus downloaded acknowledgement and fee receipt saved in one folder.',
+    legalNote:
+      'e-Jagriti supports online fee payment through Bharat Kosh, PayGov, or SBI ePay (or offline options per portal), and engaging an advocate is not mandatory.',
+  },
+  {
+    id: 'guide-step-7',
+    number: 7,
+    title: 'Track Progress, Respond & Close Properly',
+    duration: 'Until resolution',
+    inSimpleWords:
+      'Check your case status and messages regularly, respond to mediator or commission notices before deadlines, and confirm the refund or replacement actually reaches you before marking it closed.',
+    actions: [
+      'Track status using official tools: e-Jagriti CASE HISTORY/STATUS tab with Reference or Case Number, CPGRAMS View Status with registration ID, NCH docket tracker, or RBI CMS dashboard.',
+      'Maintain a simple follow-up diary with date, person or office contacted, mode (call, email, or portal), summary of reply, and next action date.',
+      'Check cause lists or SMS/email alerts for hearing dates and mode — State and National Commission hearings run in hybrid mode, while District Commission mode depends on that commission.',
+      'Attend mediation or hearings on time with original documents, Annexure index, and a written note of your minimum acceptable settlement terms.',
+      'Verify refund credit or replacement delivery before confirming closure; if an order is ignored, seek advice on enforcement, or contact NALSA free legal aid helpline 15100 if eligible.',
+    ],
+    avoidMistake:
+      'Do not click email links from unknown senders claiming your court case is cancelled — verify hearing dates only on official court or commission portals.',
+    output:
+      'An up-to-date case log, timely responses, and verified receipt of your remedy.',
+    legalNote:
+      'e-Jagriti provides SMS/email alerts and case tracking by Reference or Case Number (official e-Jagriti FAQ); eligible persons can seek free legal aid via NALSA/DLSA (helpline 15100).',
+  },
+];
+
+export const COMPLAINT_LETTER_PARTS = [
+  {
+    number: 1,
+    label: 'Addressee & Date',
+    whatToWrite:
+      'Name the officer or body (Grievance Officer, Consumer Commission, Department) and its address, plus the date of writing.',
+    example:
+      'To, The Grievance Officer, ElectroMart Pvt. Ltd., Mumbai — Date: 29-12-2026',
+  },
+  {
+    number: 2,
+    label: 'Complainant Details',
+    whatToWrite:
+      'Your full legal name, residential or postal address (supports local jurisdiction), active phone number, and email.',
+    example:
+      'From: Aarav Sharma, 24 Lake View Road, Pune 411001 | Phone: +91-98XXXXXX21 | Email: aarav@example.com',
+  },
+  {
+    number: 3,
+    label: 'Opposite Party Details',
+    whatToWrite:
+      'Registered legal name, branch or registered office address, official support email, and GSTIN or seller ID if shown on invoice.',
+    example:
+      'Against: ElectroMart Pvt. Ltd. (GSTIN on invoice), Andheri West, Mumbai 400053 — Seller ID EM-882',
+  },
+  {
+    number: 4,
+    label: 'Subject & Reference Number',
+    whatToWrite:
+      'One or two crisp lines stating the dispute and exact relief, plus the order, invoice, policy, or account number.',
+    example:
+      'Subject: Refund of ₹45,000 for defective laptop not replaced — Order ID EM-994182 (Invoice INV-5521)',
+  },
+  {
+    number: 5,
+    label: 'Chronological Facts',
+    whatToWrite:
+      'Numbered short paragraphs in strict date order covering purchase, promise, defect or failure, and impact — citing Annexure numbers in brackets.',
+    example:
+      '1. On 10-12-2026 I bought a laptop for ₹45,000 via UPI (Annexure 1). 2. On 20-12-2026 it stopped powering on despite normal use (Annexure 2).',
+  },
+  {
+    number: 6,
+    label: 'Prior Notice & Seller Response',
+    whatToWrite:
+      'Dates you contacted the seller, support ticket IDs, and what reply, offer, or refusal you received.',
+    example:
+      'On 22-12-2026 I raised Ticket #SR-88213 by email (Annexure 3); on 28-12-2026 support refused return after inspection (Annexure 4).',
+  },
+  {
+    number: 7,
+    label: 'Specific Relief & Reasonable Deadline',
+    whatToWrite:
+      'Itemized demand — refund, replacement, repair, or fee reversal plus documented extra costs — with a clear response deadline.',
+    example:
+      'I request a full refund of ₹45,000 plus ₹450 return courier charge (total ₹45,450, Annexure 5) within 15 days of receipt of this complaint.',
+  },
+  {
+    number: 8,
+    label: 'Annexure List, Declaration & Signature',
+    whatToWrite:
+      'Numbered list of attachments matching Annexure labels, truth declaration, place, date, and signature (notarized affidavit for Consumer Commission filing).',
+    example:
+      'Enclosures: Annexure 1–5 listed above. I declare the facts above are true to my knowledge. Place: Pune | Date: 29-12-2026 | Signature: ______',
+  },
+];
+
+export const COMPLAINT_LETTER_TEMPLATE = `To,
+The Grievance Officer / [Name of Authority or Commission]
+[Office / Company Registered Address]
+
+Date: [DD-MM-YYYY]
+
+From (Complainant):
+[Full Legal Name]
+[Residential / Postal Address]
+Phone: [Mobile Number] | Email: [Email Address]
+
+Opposite Party:
+[Registered Business / Entity Legal Name]
+[Registered Office or Branch Address, City, PIN]
+
+Subject: [Brief statement of problem and exact remedy requested] — [Order / Invoice / Policy / Account No.: ______]
+
+Dear Sir / Madam,
+
+1. Background and transaction: On [date], I purchased / availed [product or service] for ₹[amount] paid via [UPI / card / netbanking / cash] against Order / Invoice No. [number] (Annexure 1).
+
+2. What went wrong: [State the defect, deficiency, overcharge, or false promise in 2–3 factual sentences with exact dates] (Annexure 2).
+
+3. Impact and loss: [State exact financial loss or inconvenience with figures and proof — no exaggeration] (Annexure 3).
+
+4. Prior attempts to resolve: I contacted support on [dates] through [email / app / phone] under Ticket No(s). [ticket IDs]. Your reply on [date] was [summarize response or attach Annexure 4].
+
+Relief / Remedy Requested:
+(a) [Primary remedy: full refund of ₹___ / free replacement / free repair / reversal of excess charge];
+(b) [Documented out-of-pocket expenses, if any: ₹___ for courier or repair, with proof];
+(c) Resolution within [7–15] days of receipt of this complaint.
+
+List of Annexures (attached in this order):
+Annexure 1 — Tax invoice / order receipt / payment proof
+Annexure 2 — Photos / listing / advertisement screenshots
+Annexure 3 — Expense proof (courier, repair, extra charge)
+Annexure 4 — Prior emails / chat transcripts / ticket replies
+[Add or remove annexures to match your evidence]
+
+I declare that the facts stated above are true and correct to the best of my knowledge and belief.
+
+Place: [City]
+Date: [DD-MM-YYYY]
+Yours faithfully,
+[Full Signature]
+[Full Legal Name]
+
+(Note: For filing before a Consumer Commission on e-Jagriti or in person, follow the concerned Commission's prescribed format and attach a signed, notarized affidavit.)`;

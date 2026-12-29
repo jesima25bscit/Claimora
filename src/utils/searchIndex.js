@@ -5,6 +5,8 @@ import {
   CITIZEN_RESPONSIBILITIES,
   COMPLAINT_CATEGORIES,
   COMPLAINT_STEPS,
+  COMPLAINT_PREPARATION_GUIDE,
+  COMPLAINT_ROUTES,
   REQUIRED_INFORMATION,
   LEGAL_DEFINITIONS,
   CONSUMER_LAWS,
@@ -100,7 +102,26 @@ export function buildSearchCorpus() {
       view: 'categories',
       title: c.name,
       summary: c.summary,
-      searchText: `${c.name} ${c.summary} ${c.warningSigns.join(' ')} ${c.immediateActions.join(' ')} ${c.evidenceNeeded.join(' ')}`.toLowerCase(),
+      searchText: [
+        c.name,
+        c.shortLabel,
+        c.group,
+        c.severity,
+        c.summary,
+        c.inSimpleWords,
+        c.timeLimit,
+        ...(Array.isArray(c.examples) ? c.examples : []),
+        ...(Array.isArray(c.warningSigns) ? c.warningSigns : []),
+        ...(Array.isArray(c.immediateActions) ? c.immediateActions : []),
+        ...(Array.isArray(c.evidenceNeeded) ? c.evidenceNeeded : []),
+        ...(Array.isArray(c.typicalRemedies) ? c.typicalRemedies : []),
+        ...(Array.isArray(c.whereToFile)
+          ? c.whereToFile.flatMap((w) => [w.name, w.detail, w.helpline, w.website])
+          : []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
     })
   );
 
@@ -112,6 +133,59 @@ export function buildSearchCorpus() {
       title: `Step ${s.number}: ${s.title}`,
       summary: s.summary,
       searchText: `${s.title} ${s.summary} ${s.actions.join(' ')} ${s.tip}`.toLowerCase(),
+    })
+  );
+
+  COMPLAINT_PREPARATION_GUIDE.forEach((s) =>
+    entries.push({
+      id: s.id,
+      type: 'Complaint Step',
+      view: 'guidance',
+      title: `Guide Step ${s.number}: ${s.title}`,
+      summary: s.inSimpleWords,
+      searchText: [
+        s.title,
+        s.inSimpleWords,
+        s.duration,
+        ...(Array.isArray(s.actions) ? s.actions : []),
+        s.avoidMistake,
+        s.output,
+        s.legalNote,
+        'how to prepare a complaint step by step complaint guide',
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
+    })
+  );
+
+  COMPLAINT_ROUTES.forEach((r) =>
+    entries.push({
+      id: r.id,
+      type: 'Complaint Step',
+      view: 'guidance',
+      title: `Complaint Route: ${r.title}`,
+      summary: r.summary,
+      searchText: [
+        r.label,
+        r.title,
+        r.badge,
+        r.urgency,
+        r.summary,
+        r.legalBasis,
+        r.timeLimit,
+        ...(Array.isArray(r.keyDocuments) ? r.keyDocuments : []),
+        ...(Array.isArray(r.ladder)
+          ? r.ladder.flatMap((l) => [l.level, l.name, l.detail, l.waitRule])
+          : []),
+        ...(Array.isArray(r.channels)
+          ? r.channels.flatMap((c) => [c.name, c.detail])
+          : []),
+        'where to file complaint forum route escalation',
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
     })
   );
 

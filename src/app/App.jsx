@@ -30,8 +30,8 @@ import { SearchResultsView } from '../features/search/SearchResultsView';
 export default function App() {
   const store = useClaimoraStore();
   const [activeView, setActiveView] = useState('dashboard');
-  const [guidanceInitialTab, setGuidanceInitialTab] = useState('prep');
-  const [categoryFocusId, setCategoryFocusId] = useState(null);
+  const [guidanceTarget, setGuidanceTarget] = useState('guide');
+  const [categoryFocus, setCategoryFocus] = useState({ id: null, nonce: 0 });
   const [rightsTarget, setRightsTarget] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -76,23 +76,26 @@ export default function App() {
   }, []);
 
   const handleNavigate = (viewId, targetItemId = null) => {
-    if (viewId === 'categories' && targetItemId?.startsWith('cat-')) {
-      setCategoryFocusId(targetItemId);
+    if (viewId === 'categories') {
+      setCategoryFocus({
+        id:
+          typeof targetItemId === 'string' && targetItemId.startsWith('cat-')
+            ? targetItemId
+            : null,
+        nonce: Date.now(),
+      });
     }
     if (viewId === 'rights') {
       setRightsTarget(
         typeof targetItemId === 'string' && targetItemId ? targetItemId : null
       );
     }
-    if (
-      viewId === 'guidance' &&
-      (targetItemId === 'wizard' ||
-        targetItemId === 'prep' ||
-        targetItemId === 'steps')
-    ) {
-      setGuidanceInitialTab(targetItemId);
-    } else if (viewId === 'guidance') {
-      setGuidanceInitialTab('steps');
+    if (viewId === 'guidance') {
+      setGuidanceTarget(
+        typeof targetItemId === 'string' && targetItemId
+          ? targetItemId
+          : 'guide'
+      );
     }
     if (viewId !== activeView) {
       window.history.pushState({ view: viewId }, '');
@@ -111,7 +114,7 @@ export default function App() {
   };
 
   const openBeginnerWizard = () => {
-    setGuidanceInitialTab('wizard');
+    setGuidanceTarget('wizard');
     setActiveView('guidance');
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -340,10 +343,11 @@ export default function App() {
           )}
           {activeView === 'categories' && (
             <CategoriesView
+              key={`categories-${categoryFocus.nonce}`}
               store={store}
               onNotify={showToast}
               onNavigate={handleNavigate}
-              initialCategoryId={categoryFocusId}
+              initialCategoryId={categoryFocus.id}
             />
           )}
           {activeView === 'guidance' && (
@@ -351,7 +355,7 @@ export default function App() {
               store={store}
               onNotify={showToast}
               onNavigate={handleNavigate}
-              initialTab={guidanceInitialTab}
+              focusTarget={guidanceTarget}
             />
           )}
           {activeView === 'documents' && (

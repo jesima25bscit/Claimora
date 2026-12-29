@@ -666,6 +666,294 @@ export const LEGAL_DEFINITIONS = [
     whyItMatters:
       'Regulators increasingly classify dark patterns as unfair trade practices eligible for refund and action.',
   },
+  {
+    id: 'def-misleading-ad',
+    term: 'Misleading Advertisement',
+    category: 'Violations',
+    alsoKnownAs: 'false advertisement, deceptive ad, false claim',
+    plainMeaning:
+      'An advertisement that gives false information about a product or service, makes a fake guarantee, or tricks buyers about its quality, quantity, or benefits.',
+    example:
+      'An ad promising "cure your diabetes in 7 days without medicine" for an unverified herbal supplement, or claiming a phone has 5G when it only supports 4G.',
+    whyItMatters:
+      'You can complain against misleading ads to the advertiser, platform Grievance Officer, National Consumer Helpline (1915), or the Consumer Commission, and the CCPA can penalize misleading claims.',
+  },
+  {
+    id: 'def-drip-pricing',
+    term: 'Drip Pricing',
+    category: 'Pricing & Billing',
+    alsoKnownAs: 'hidden charges, surprise fees, mandatory add-ons',
+    plainMeaning:
+      'Advertising a low starting price and then revealing compulsory extra charges — like service, handling, or convenience fees — only as you move towards checkout.',
+    example:
+      'A food-delivery app shows a meal at ₹199, but by the payment page adds a ₹35 "packaging charge", ₹49 "delivery fee", and ₹20 "platform fee" you could not remove.',
+    whyItMatters:
+      'Drip pricing is recognized as a dark pattern under Indian consumer rules. Always check the final all-inclusive bill before paying and screenshot every checkout step if extra charges appear.',
+  },
+  {
+    id: 'def-unfair-contract',
+    term: 'Unfair Contract Term',
+    category: 'Contracts & Terms',
+    alsoKnownAs: 'one-sided clause, unfair term, unfair condition',
+    plainMeaning:
+      'A standard contract condition written heavily in the business\'s favour that unfairly reduces your rights or shifts all risk onto you.',
+    example:
+      'A repair shop slip printed with "No responsibility for any damage or loss to items left for repair under any circumstances" even if its own staff broke the item.',
+    whyItMatters:
+      'A pre-printed disclaimer or "no refund under any condition" stamp does not automatically erase consumer rights protected by law. Keep the original receipt and challenge one-sided terms before a consumer commission.',
+  },
+  {
+    id: 'def-breach-contract',
+    term: 'Breach of Contract',
+    category: 'Contracts & Terms',
+    alsoKnownAs: 'breaking a contract, contract default, failure to perform',
+    plainMeaning:
+      'When one side fails to do what a valid agreement legally promised — such as delivering goods on time, completing agreed work, or making a promised payment.',
+    example:
+      'You pay an advance for modular kitchen installation by a written date, and the company neither delivers nor completes the work despite repeated reminders.',
+    whyItMatters:
+      'Depending on the agreement and the loss caused, you may ask for completion of work, repair, a refund of advances, or compensation for losses proved.',
+  },
+  {
+    id: 'def-product-liability',
+    term: 'Product Liability',
+    category: 'Violations',
+    alsoKnownAs: 'defective product liability, manufacturer liability',
+    plainMeaning:
+      'The legal responsibility of a manufacturer, producer, or seller to pay for injury or property damage caused by a defective or unsafe product, subject to the law\'s conditions.',
+    example:
+      'A newly bought pressure cooker explodes because of a manufacturing defect in its safety valve, causing burns and kitchen damage.',
+    whyItMatters:
+      'Under the Consumer Protection Act, 2019 product liability chapter, a person harmed by a defective product can seek compensation — so preserve the product, invoice, medical records, and photos without tampering with them.',
+  },
+  {
+    id: 'def-legal-notice',
+    term: 'Legal Notice',
+    category: 'Procedure',
+    alsoKnownAs: 'demand notice, lawyer notice, notice letter',
+    plainMeaning:
+      'A formal written letter — usually prepared or sent through a lawyer — telling the other side what went wrong, what you demand, and by when they must respond.',
+    example:
+      'Your landlord refuses to refund a ₹40,000 security deposit, so you send a legal notice giving 15 days to return the amount before filing a recovery claim.',
+    whyItMatters:
+      'It creates a clear dated record and often settles disputes without a case. Ordinary consumer complaints do not always require prior notice, but special laws have strict deadlines — for example, a cheque-bounce demand notice under Section 138 of the NI Act must be sent within 30 days of the bank\'s return memo.',
+  },
+  {
+    id: 'def-cause-of-action',
+    term: 'Cause of Action',
+    category: 'Procedure',
+    alsoKnownAs: 'grounds of claim, cause for complaint',
+    plainMeaning:
+      'The chain of facts and events that gives you the legal right to file a complaint or case against someone.',
+    example:
+      'A shop delivers a defective television on 1 May and finally refuses any replacement in writing on 20 May. Those delivery and refusal events form the cause of action.',
+    whyItMatters:
+      'Courts and consumer commissions use the cause of action to decide which forum can hear the dispute and from which date the limitation period (filing deadline) is counted.',
+  },
+  {
+    id: 'def-burden-of-proof',
+    term: 'Burden of Proof',
+    category: 'Procedure',
+    alsoKnownAs: 'onus of proof, responsibility to prove',
+    plainMeaning:
+      'The responsibility to prove a disputed claim or fact with evidence. As a general rule, whoever asserts something must prove it.',
+    example:
+      'If you claim you paid ₹15,000 in cash for a phone repair, you bear the burden of proving payment — with a receipt, message acknowledgment, or other proof.',
+    whyItMatters:
+      'Knowing what you must prove tells you which bills, photos, chats, and witnesses to collect. In some situations the burden shifts or the business must produce records it controls.',
+  },
+  {
+    id: 'def-damages',
+    term: 'Damages (Compensation)',
+    category: 'Court & Remedies',
+    alsoKnownAs: 'compensation, monetary award, damages money',
+    plainMeaning:
+      'Money ordered by a court or commission to make good the actual loss, injury, or suffering caused to you by someone\'s wrongdoing or breach of duty.',
+    example:
+      'If a negligently fitted electrical wire causes a fire that ruins your furniture, damages can cover the proven cost of replacing the ruined furniture.',
+    whyItMatters:
+      'Damages aim to put you back in the financial position you would have been in without the harm. Keep bills, estimates, and medical records to show the exact amount lost.',
+  },
+  {
+    id: 'def-negligence',
+    term: 'Negligence',
+    category: 'Core Concepts',
+    alsoKnownAs: 'careless conduct, lack of reasonable care',
+    plainMeaning:
+      'Failing to take the care a reasonably careful person would take in that situation, and thereby causing harm to someone you owed a duty of care to.',
+    example:
+      'A maintenance worker leaves live electrical wires uncovered after repairing a meter box, and a resident gets an electric shock touching them.',
+    whyItMatters:
+      'To claim compensation for negligence, you generally show four things: a duty of care, a breach of that duty, a direct link to the harm caused, and actual loss or injury.',
+  },
+  {
+    id: 'def-grievance-officer',
+    term: 'Grievance Officer',
+    category: 'Redressal Bodies',
+    alsoKnownAs: 'complaint officer, nodal grievance contact',
+    plainMeaning:
+      'A designated person that an online platform or business must appoint to receive and resolve customer complaints.',
+    example:
+      'Your refund for a cancelled order is stuck for 20 days despite tickets to customer care, so you email the Grievance Officer named in the app\'s Contact Us or Policies page.',
+    whyItMatters:
+      'Under India\'s Consumer Protection (E-Commerce) Rules, platforms must acknowledge complaints within 48 hours and redress them within 1 month. Escalating to this officer creates a formal record before going to NCH 1915 or a consumer commission.',
+  },
+  {
+    id: 'def-lok-adalat',
+    term: 'Lok Adalat',
+    category: 'Redressal Bodies',
+    alsoKnownAs: 'people\'s court, National Lok Adalat',
+    plainMeaning:
+      'A free forum organized by Legal Services Authorities where disputes are settled by mutual compromise between the parties instead of a full court trial.',
+    example:
+      'Two neighbours or a customer and a service provider settle a pending money dispute in a National Lok Adalat organized at the district court complex.',
+    whyItMatters:
+      'There is no court fee, and an award passed with the parties\' consent is final and binding — it generally cannot be challenged by an ordinary appeal. Read settlement terms carefully before agreeing.',
+  },
+  {
+    id: 'def-mediation',
+    term: 'Mediation',
+    category: 'Redressal Bodies',
+    alsoKnownAs: 'mediator, negotiated settlement',
+    plainMeaning:
+      'A voluntary process where a neutral mediator helps both sides talk and reach a settlement they both accept. The mediator does not impose a judgment.',
+    example:
+      'After a defective appliance dispute, the seller and buyer agree in a Consumer Commission mediation session on a partial refund and free replacement.',
+    whyItMatters:
+      'Mediation is usually quicker, confidential, and less confrontational than litigation. You are not forced to accept terms you disagree with, and a written settlement signed by both sides is legally binding.',
+  },
+  {
+    id: 'def-arbitration',
+    term: 'Arbitration',
+    category: 'Procedure',
+    alsoKnownAs: 'arbitrator, private tribunal',
+    plainMeaning:
+      'Resolving a dispute privately before one or more arbitrators chosen under an agreement, instead of fighting the case in a regular civil court.',
+    example:
+      'A commercial supply contract between two businesses has an arbitration clause, so their payment dispute is heard before an arbitrator and decided by an arbitral award.',
+    whyItMatters:
+      'An arbitral award is enforceable like a court decree. However, as a consumer you generally cannot be deprived of your statutory Consumer Commission remedies just because a contract mentions arbitration.',
+  },
+  {
+    id: 'def-fir',
+    term: 'FIR (First Information Report)',
+    category: 'Criminal & Police',
+    alsoKnownAs: 'first information report, police report, zero fir',
+    plainMeaning:
+      'The first official record made by police when someone gives information about a cognizable offence. It starts the formal police investigation.',
+    example:
+      'After a house burglary, you visit the police station and give the facts of the theft; the officer records them in an FIR and gives you a signed copy.',
+    whyItMatters:
+      'Under BNSS Section 173 (which replaced CrPC Section 154), information can be given orally or electronically and irrespective of where the offence happened (Zero FIR). You are entitled to a copy free of cost immediately. If police refuse, write to the Superintendent of Police or approach the Magistrate.',
+  },
+  {
+    id: 'def-cognizable',
+    term: 'Cognizable vs. Non-Cognizable Offence',
+    category: 'Criminal & Police',
+    alsoKnownAs: 'cognizable offence, non-cognizable offence, arrest without warrant',
+    plainMeaning:
+      'A cognizable offence is one for which police may arrest without a warrant. For a non-cognizable offence, police cannot arrest without a warrant and cannot investigate without a Magistrate\'s order.',
+    example:
+      'Under the BNS First Schedule, voluntarily causing grievous hurt is cognizable, while voluntarily causing simple hurt is non-cognizable. Even theft changes classification: property below ₹5,000 is listed as non-cognizable.',
+    whyItMatters:
+      'For non-cognizable complaints, police record the information and refer you to a Magistrate (BNSS Section 174). Check the BNS First Schedule or ask a lawyer rather than assuming an offence is cognizable.',
+  },
+  {
+    id: 'def-bail',
+    term: 'Bail',
+    category: 'Criminal & Police',
+    alsoKnownAs: 'bail bond, regular bail, anticipatory bail',
+    plainMeaning:
+      'Temporary release of a person accused of an offence from custody on their promise — backed by a bond with or without sureties — to appear before the court as required.',
+    example:
+      'After being arrested in a non-bailable case, a person applies to the court for regular bail; in another case, a person fearing arrest applies for anticipatory bail before being arrested.',
+    whyItMatters:
+      'Bail is not an acquittal — the criminal case continues, and conditions like appearing when called and not influencing witnesses can be imposed. In bailable offences, bail is a right; for non-bailable offences, the court decides it.',
+  },
+  {
+    id: 'def-writ',
+    term: 'Writ Petition',
+    category: 'Court & Remedies',
+    alsoKnownAs: 'habeas corpus, mandamus, certiorari, prohibition, quo warranto',
+    plainMeaning:
+      'An urgent petition asking a High Court or Supreme Court to issue a special judicial order protecting rights or correcting unlawful official action.',
+    example:
+      'Five major writs are Habeas Corpus (bring an unlawfully detained person to court), Mandamus (order a public body to do its legal duty), Prohibition, Certiorari (quash an unlawful lower tribunal order), and Quo Warranto.',
+    whyItMatters:
+      'High Courts can issue writs under Article 226 for Fundamental Rights and other legal rights, while Article 32 allows moving the Supreme Court directly for Fundamental Rights.',
+  },
+  {
+    id: 'def-injunction',
+    term: 'Injunction (Stay Order)',
+    category: 'Court & Remedies',
+    alsoKnownAs: 'stay order, interim injunction, restraining order',
+    plainMeaning:
+      'A court order telling someone to stop doing a particular act (or to do a required act) either temporarily until the case is decided or permanently.',
+    example:
+      'A court grants a temporary injunction stopping a neighbour from building a wall across a disputed passage until the property case is heard.',
+    whyItMatters:
+      'Injunctions prevent harm that money cannot easily undo and preserve the current situation while a dispute is decided. Disobeying an injunction can lead to contempt of court action.',
+  },
+  {
+    id: 'def-summons',
+    term: 'Summons',
+    category: 'Court & Remedies',
+    alsoKnownAs: 'court summons, summons to appear, court call notice',
+    plainMeaning:
+      'An official document issued by a court calling a person to appear before it or file a written reply on a stated date in a case.',
+    example:
+      'You receive a court summons naming a recovery suit filed against you, with the courtroom, case number, and a date to appear or answer.',
+    whyItMatters:
+      'Never ignore a summons — read the case number and date and contact a lawyer promptly. If you do not respond, the court can proceed ex-parte (deciding the case from only the other side\'s evidence).',
+  },
+  {
+    id: 'def-affidavit',
+    term: 'Affidavit',
+    category: 'Court & Remedies',
+    alsoKnownAs: 'sworn statement, sworn affidavit',
+    plainMeaning:
+      'A written statement of facts that you formally swear or affirm to be true before an authorized person, such as a Notary Public or Oath Commissioner.',
+    example:
+      'To apply for free legal aid or to support a court petition, you sign an affidavit stating your income, residence, and the facts of your case, sworn before a Notary.',
+    whyItMatters:
+      'Affidavits are widely used to present facts in court and government applications. Deliberately swearing a false affidavit can lead to criminal action for giving false evidence, so state only facts you know are true.',
+  },
+  {
+    id: 'def-power-of-attorney',
+    term: 'Power of Attorney (PoA)',
+    category: 'Property & Family',
+    alsoKnownAs: 'poa, general power of attorney, special power of attorney, gpa, spa',
+    plainMeaning:
+      'A legal document in which you (the principal) authorize a trusted person (the attorney or agent) to act on your behalf in specified legal, financial, or property matters.',
+    example:
+      'An elderly parent living abroad gives a Specific (Special) Power of Attorney to their daughter to complete registration formalities for one specific flat sale.',
+    whyItMatters:
+      'Limit a PoA to the exact powers needed and get it properly stamped/registered where required. A PoA for a property sale does not by itself transfer ownership like a registered sale deed, and a PoA normally ends on the principal\'s death.',
+  },
+  {
+    id: 'def-nominee-heir',
+    term: 'Nominee vs. Legal Heir',
+    category: 'Property & Family',
+    alsoKnownAs: 'nomination, nominee, legal heirs, inheritance',
+    plainMeaning:
+      'A nominee is named on an account or policy to receive payouts from the institution when you die. A legal heir is someone who inherits your estate under succession law or a valid Will.',
+    example:
+      'A bank account names one family member as nominee, but the depositor\'s surviving spouse and other children are also legal heirs under inheritance law.',
+    whyItMatters:
+      'In many banking, insurance, and investment cases, naming a nominee makes fund settlement easier for the institution but does not by itself make the nominee the absolute owner overriding legal heirs (specific statutory rules can differ). Keep your Will and nominations aligned.',
+  },
+  {
+    id: 'def-pil',
+    term: 'Public Interest Litigation (PIL)',
+    category: 'Court & Remedies',
+    alsoKnownAs: 'pil, public interest litigation, letter petition',
+    plainMeaning:
+      'A case filed in a High Court or Supreme Court to protect the public interest or the rights of a group of people, rather than just one person\'s private benefit.',
+    example:
+      'A resident or NGO files a PIL asking the High Court to direct authorities to clear hazardous industrial waste contaminating a town\'s drinking water.',
+    whyItMatters:
+      'PIL relaxes the strict rule of who can file a case so people can approach court on behalf of those unable to do so themselves (sometimes even through a written letter to the court). Courts discourage frivolous or publicity-driven PILs and can penalize misuse.',
+  },
 ];
 
 export const CONSUMER_LAWS = [

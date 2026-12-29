@@ -914,53 +914,303 @@ export const CITIZEN_RIGHTS = [
     id: 'cit-equality',
     title: 'Right to Equality Before Law',
     badge: 'Citizen Right',
+    group: 'equality',
+    legalBasis: 'Articles 14–18, Constitution of India',
+    appliesTo: 'Equality before law: all persons; equal opportunity and public access: citizens',
+    inSimpleWords:
+      'Nobody is above the law, and public authorities cannot treat you unfairly because of your religion, caste, sex, or place of birth.',
     summary:
       'Every citizen is entitled to equal protection of the law without unfair discrimination.',
     details:
-      'Public authorities, courts, and service institutions must treat individuals fairly regardless of background, gender, or economic status.',
+      'Public authorities, courts, and service institutions must treat individuals fairly regardless of background, gender, or economic status. Articles 14 to 18 cover equality before law, prohibition of discrimination on grounds of religion, race, caste, sex or place of birth, equal opportunity in public employment, abolition of untouchability, and abolition of titles.',
+    keyPoints: [
+      'Government departments and public bodies must follow the same rules for you as for others.',
+      'Shops, hotels, and public places cannot deny entry to citizens based on religion, race, caste, sex, or birthplace.',
+      'Special schemes for women, children, and socially or educationally disadvantaged groups are allowed to create real equality.',
+    ],
     example:
       'A citizen seeking a public certificate or filing a grievance has the same right to acknowledgment and fair process as anyone else.',
     actionTip:
       'Always request a written receipt or acknowledgment number when submitting applications to public offices.',
+    whereToSeekHelp:
+      'National Human Rights Commission (NHRC helpline 14433), State Human Rights Commission, concerned public department, or High Court.',
   },
   {
-    id: 'cit-rti',
-    title: 'Right to Information & Transparency',
-    badge: 'Transparency',
+    id: 'cit-speech',
+    title: 'Freedom of Speech and Expression',
+    badge: 'Freedom',
+    group: 'freedom',
+    legalBasis: 'Article 19(1)(a), Constitution of India',
+    appliesTo: 'Citizens of India',
+    inSimpleWords:
+      'You can speak, write, and share your opinions freely — including criticising the government — within reasonable limits set by law.',
     summary:
-      'Right to seek official records, timelines, and status updates from public authorities.',
+      'Citizens can express their thoughts, opinions, and ideas freely through speech, writing, print, or other lawful forms of expression.',
     details:
-      'Transparency laws empower citizens to ask public departments why a service is delayed or how public rules apply to their application.',
+      'Article 19(1)(a) protects the freedom of speech and expression. It is not absolute: reasonable restrictions can be imposed in the interests of sovereignty and integrity of India, security of the State, friendly relations with foreign States, public order, decency or morality, or in relation to contempt of court, defamation, or incitement to an offence.',
+    keyPoints: [
+      'You may voice opinions peacefully in public, in print, or on social media.',
+      'Criticising a government policy is allowed; threats, incitement to violence, and unlawful hate speech are not protected.',
+      'Court orders and other people\'s reputations still apply — defamation and contempt of court remain punishable.',
+    ],
     example:
-      'If a municipal application or pension file stalls for months, you can file a formal information request for its current status.',
+      'You can write a letter to a newspaper criticising a municipal project, but you cannot spread false rumours intended to provoke violence.',
     actionTip:
-      'Keep your original application reference number handy before filing an information request.',
+      'Express views factually and peacefully, and save dated screenshots or copies if your post leads to threats or takedown notices.',
+    whereToSeekHelp:
+      'District Legal Services Authority (DLSA) for free legal guidance (NALSA helpline 15100) or a local advocate.',
   },
   {
-    id: 'cit-fair-hearing',
-    title: 'Right to Fair Hearing & Legal Aid',
-    badge: 'Access to Justice',
+    id: 'cit-assembly-association',
+    title: 'Freedom to Assemble Peacefully and Form Groups',
+    badge: 'Freedom',
+    group: 'freedom',
+    legalBasis: 'Articles 19(1)(b) and 19(1)(c)',
+    appliesTo: 'Citizens of India',
+    inSimpleWords:
+      'Citizens can meet peacefully without weapons and form associations, clubs, or unions, subject to rules protecting public order.',
     summary:
-      'Right to present your side calmly, inspect claims against you, and access free legal aid if eligible.',
+      'Citizens have the right to hold peaceful, unarmed assemblies and to form associations or unions.',
     details:
-      'Legal Services Authorities provide free legal counseling and representation to eligible citizens so cost does not block access to justice.',
+      'Articles 19(1)(b) and 19(1)(c) protect the right to assemble peaceably and without arms and to form associations or unions. The State may impose reasonable restrictions in the interests of sovereignty, integrity of India, public order, or morality.',
+    keyPoints: [
+      'You can form or join a neighbourhood association, cooperative, club, or trade union.',
+      'Peaceful, unarmed protests are protected, but organizers must follow local venue and permit rules.',
+      'Violence, rioting, or carrying weapons turns a gathering into a punishable offence.',
+    ],
     example:
-      'Before a consumer or labor dispute escalates, mediation and legal aid clinics help citizens understand procedures without heavy fees.',
+      'Residents can form a welfare association and hold a peaceful demonstration about water supply, following local police rules on timing and route.',
     actionTip:
-      'Check District Legal Services Authority (DLSA) or NALSA clinics if you need free procedural guidance.',
+      'Check local police intimation or permission requirements before organizing a public rally and keep it peaceful and unarmed.',
+    whereToSeekHelp:
+      'Local police station for permit rules, DLSA free legal advice (NALSA helpline 15100), or the High Court.',
+  },
+  {
+    id: 'cit-movement-work',
+    title: 'Freedom to Move, Live, and Work Anywhere in India',
+    badge: 'Freedom',
+    group: 'freedom',
+    legalBasis: 'Article 19(1)(d), (e) and (g)',
+    appliesTo: 'Citizens of India',
+    inSimpleWords:
+      'Indian citizens can travel anywhere in India, live in any state or city, and choose any lawful job or business.',
+    summary:
+      'Citizens are free to move throughout India, reside and settle in any part of India, and practise any lawful profession, trade, or business.',
+    details:
+      'Articles 19(1)(d), (e), and (g) protect freedom of movement, residence, and choice of occupation for citizens. Reasonable restrictions can be imposed in the interests of the general public, for the protection of Scheduled Tribes, or by prescribing professional or technical qualifications for certain work.',
+    keyPoints: [
+      'You can move to another state for a job, studies, or family life without special permission.',
+      'Authorities cannot bar you from entering an Indian state simply because of your language or origin.',
+      'Trade licences and professional qualification rules are lawful reasonable limits.',
+    ],
+    example:
+      'A citizen from one state can relocate to another state for work, rent a home there, and open a shop after getting the standard local trade licence.',
+    actionTip:
+      'If refused a trade licence or asked to leave an area, request the reason and order in writing with a reference number.',
+    whereToSeekHelp:
+      'Local municipal or revenue office, DLSA free legal advice (15100), or the concerned High Court.',
+  },
+  {
+    id: 'cit-religion',
+    title: 'Freedom of Religion, Belief, and Worship',
+    badge: 'Freedom',
+    group: 'freedom',
+    legalBasis: 'Articles 25–28, Constitution of India',
+    appliesTo: 'All persons in India',
+    inSimpleWords:
+      'Everyone is free to follow, practise, and worship according to their religion — or hold no religious belief — subject to public order, health, and morality.',
+    summary:
+      'Every person has freedom of conscience and the right freely to profess, practise, and propagate religion, subject to reasonable limits.',
+    details:
+      'Articles 25 to 28 guarantee freedom of conscience and freedom to profess, practise, and propagate religion, subject to public order, morality, health, and other Fundamental Rights. No person can be compelled to pay taxes whose proceeds are specifically used to promote a particular religion (Article 27), and no religious instruction can be given in educational institutions wholly maintained out of State funds (Article 28(1)).',
+    keyPoints: [
+      'You can pray, observe festivals, and follow religious customs without unlawful interference.',
+      'No religious instruction is allowed in schools wholly funded and maintained by the State.',
+      'Religious freedom does not override laws protecting public health, safety, and order.',
+    ],
+    example:
+      'A student cannot be forced to attend religious instruction in a wholly State-funded school, and worship at a place of worship cannot be disrupted unlawfully.',
+    actionTip:
+      'Note dates, times, and witnesses of any interference and seek legal guidance before escalating publicly.',
+    whereToSeekHelp:
+      'Local administration or police for public order issues, NHRC (14433) or State Human Rights Commission, or DLSA (15100).',
+  },
+  {
+    id: 'cit-life-liberty',
+    title: 'Right to Life, Dignity, and Personal Liberty',
+    badge: 'Fundamental Right',
+    group: 'safety',
+    legalBasis: 'Article 21, Constitution of India',
+    appliesTo: 'All persons in India',
+    inSimpleWords:
+      'No one can take away your life, personal freedom, or dignity except through a fair process established by law.',
+    summary:
+      'No person shall be deprived of life or personal liberty except according to procedure established by law; Article 21 also protects dignity and related basic rights.',
+    details:
+      'Article 21 protects life and personal liberty against arbitrary deprivation. The Supreme Court has interpreted it to include connected rights such as living with dignity, privacy, bodily integrity, a clean environment, health and medical care, shelter, livelihood, education, and a speedy trial.',
+    keyPoints: [
+      'No official or private person can kidnap, torture, or unlawfully confine you.',
+      'Your privacy and bodily integrity are protected as part of personal liberty.',
+      'Emergency medical care and clean environment protections are linked to Article 21.',
+    ],
+    example:
+      'If a person is held in unlawful private confinement or refused emergency medical stabilisation in violation of legal duties, Article 21 remedies can be sought.',
+    actionTip:
+      'Call 112 immediately if life or safety is in danger, then preserve medical records, complaint numbers, and witness names.',
+    whereToSeekHelp:
+      'Emergency helpline 112, local police, NHRC (14433) or State Human Rights Commission, and High Court for urgent protection.',
+  },
+  {
+    id: 'cit-arrest-protection',
+    title: 'Protection Against Unlawful Arrest and Detention',
+    badge: 'Arrest Safeguards',
+    group: 'safety',
+    legalBasis: 'Articles 22 and 20(3), Constitution of India',
+    appliesTo: 'All arrested persons (ordinary criminal cases)',
+    inSimpleWords:
+      'If you are arrested, police must tell you the reason, let you consult a lawyer, and produce you before a magistrate within 24 hours (excluding travel time).',
+    summary:
+      'An arrested person must be informed of the grounds of arrest, allowed to consult and be defended by a lawyer, produced before a magistrate within 24 hours, and protected against compelled self-incrimination.',
+    details:
+      'Article 22(1) requires informing an arrested person as soon as possible of the grounds of arrest and guarantees the right to consult and be defended by a legal practitioner of choice. Article 22(2) requires production before the nearest magistrate within 24 hours excluding journey time. Article 20(3) prohibits compelling an accused person to be a witness against themselves. Article 22(3) excludes enemy aliens and preventive detention cases from clauses (1) and (2), which follow separate rules.',
+    keyPoints: [
+      'Ask why you are being arrested and note the officer\'s name, rank, and police station.',
+      'Contact a family member or lawyer — you have the right to consult and be defended by a lawyer of your choice.',
+      'For bailable offences, release on bail is a legal right on furnishing the required bail bond.',
+      'Police cannot force you to confess or keep you in custody past 24 hours without a magistrate\'s order.',
+    ],
+    example:
+      'A person arrested at 9 AM on Tuesday must generally be produced before a magistrate by 9 AM on Wednesday (excluding journey time), not kept quietly in a lock-up for days.',
+    actionTip:
+      'Ask for the arrest memo, never sign a statement you do not understand, and inform family members or your lawyer immediately.',
+    whereToSeekHelp:
+      'Your lawyer or a family advocate immediately; District Legal Services Authority (DLSA) or NALSA helpline 15100 for free legal aid to persons in custody.',
   },
   {
     id: 'cit-digital-privacy',
     title: 'Right to Digital Safety & Data Protection',
     badge: 'Digital Citizen',
+    group: 'safety',
+    legalBasis: 'Article 21 (Right to Privacy) and Information Technology Act, 2000',
+    appliesTo: 'All persons in India',
+    inSimpleWords:
+      'Your personal data, phone, and bank accounts are protected — you can report cyber fraud or misuse of your identity and demand action.',
     summary:
       'Protection against unauthorized financial access, impersonation, and misuse of personal identity documents.',
     details:
-      'You have the right to report cyber fraud, unauthorized data sharing, and identity misuse to banking and cybercrime authorities.',
+      'You have the right to report cyber fraud, unauthorized data sharing, and identity misuse to banking and cybercrime authorities. The Supreme Court recognizes informational privacy as part of the right to life and personal liberty under Article 21, and cyber offences are addressed under the Information Technology Act, 2000 and applicable criminal laws.',
+    keyPoints: [
+      'Nobody is allowed to hack your accounts, clone your SIM, or misuse your Aadhaar or ID documents.',
+      'Call 1930 immediately after online financial fraud — fast reporting gives the best chance to freeze fraudulent transfers.',
+      'Never share OTPs, PINs, or passwords with callers or links sent by SMS or messaging apps.',
+    ],
     example:
       'If someone uses your ID or phone number fraudulently, you can lodge a cyber report and demand account blocks.',
     actionTip:
       'Share masked ID copies where permitted and write the purpose and date across photocopied IDs.',
+    whereToSeekHelp:
+      'National Cyber Crime Helpline 1930 and cybercrime.gov.in (also linked in Support), plus your bank or payment provider immediately.',
+  },
+  {
+    id: 'cit-education',
+    title: 'Right to Free and Compulsory Education',
+    badge: 'Education',
+    group: 'knowledge',
+    legalBasis: 'Article 21A & Right to Education Act, 2009',
+    appliesTo: 'All children aged 6 to 14 years',
+    inSimpleWords:
+      'Every child aged 6 to 14 has the right to free elementary schooling, without admission donations, screening tests, or corporal punishment.',
+    summary:
+      'The State must provide free and compulsory elementary education to all children aged six to fourteen under Article 21A and the Right to Education Act, 2009.',
+    details:
+      'Article 21A directs the State to provide free and compulsory education to all children of the age of six to fourteen years. The Right to Education Act, 2009 prohibits capitation fees, screening procedures for admission (Section 13), holding back or expelling children before completion of elementary education (Section 16), and corporal punishment or mental harassment (Section 17). Section 12(1)(c) also reserves 25% of entry-level seats in many private unaided schools for children from economically weaker sections and disadvantaged groups.',
+    keyPoints: [
+      'Children aged 6 to 14 cannot be made to pay fees or charges that block their elementary education.',
+      'Schools cannot conduct admission screening tests or demand capitation fees for regular admissions.',
+      'A child admitted to school cannot be held back in a class or expelled before completing elementary education (Class 8).',
+      'Eligible families can apply for the 25% EWS/disadvantaged quota seats in covered private unaided schools.',
+    ],
+    example:
+      'A parent applying under the 25% EWS quota in an unaided private school can file an application with address and income proof instead of paying a donation.',
+    actionTip:
+      'Keep birth and address certificates ready and check your state or district education department\'s official RTE admission schedule.',
+    whereToSeekHelp:
+      'District Education Officer (DEO) or Block Education Officer, State Commission for Protection of Child Rights, or Childline 1098 for a child in distress.',
+  },
+  {
+    id: 'cit-rti',
+    title: 'Right to Information & Transparency',
+    badge: 'Transparency',
+    group: 'knowledge',
+    legalBasis: 'Right to Information Act, 2005',
+    appliesTo: 'Citizens of India',
+    inSimpleWords:
+      'Citizens can ask government departments for official records and reasons for delays, and get a reply within a legal time limit.',
+    summary:
+      'Right to seek official records, timelines, and status updates from public authorities.',
+    details:
+      'Transparency laws empower citizens to ask public departments why a service is delayed or how public rules apply to their application. Under Section 7(1) of the Right to Information Act, 2005, information must ordinarily be provided within 30 days of receipt of the request, or within 48 hours where the information concerns the life or liberty of a person.',
+    keyPoints: [
+      'Address your application to the Public Information Officer (PIO) of the department holding the record.',
+      'Normal requests must be answered within 30 days; requests about life or liberty within 48 hours.',
+      'If there is no reply in time or the reply is unsatisfactory, you can file a First Appeal (usually within 30 days).',
+    ],
+    example:
+      'If a municipal application or pension file stalls for months, you can file a formal information request for its current status.',
+    actionTip:
+      'Keep your original application reference number handy before filing an information request.',
+    whereToSeekHelp:
+      'Departmental Public Information Officer (PIO), First Appellate Authority, State Information Commission, Central Information Commission, or rti.gov.in for central departments.',
+  },
+  {
+    id: 'cit-fair-hearing',
+    title: 'Right to Fair Hearing & Legal Aid',
+    badge: 'Access to Justice',
+    group: 'justice',
+    legalBasis: 'Article 39A & Legal Services Authorities Act, 1987',
+    appliesTo: 'Fair hearing for all; free legal aid for eligible categories',
+    inSimpleWords:
+      'You have the right to know the case against you and present your side before an impartial judge — with a free lawyer from the state if you qualify.',
+    summary:
+      'Right to present your side calmly, inspect claims against you, and access free legal aid if eligible.',
+    details:
+      'Legal Services Authorities provide free legal counseling and representation to eligible persons so cost does not block access to justice. Section 12 of the Legal Services Authorities Act, 1987 covers categories such as women and children, members of Scheduled Castes and Scheduled Tribes, persons with disabilities, persons in custody, victims of trafficking or mass disasters, industrial workmen, and persons within prescribed income limits. Services are free of charge to eligible beneficiaries.',
+    keyPoints: [
+      'A fair hearing means proper notice, an opportunity to present your evidence, and a decision by an impartial authority.',
+      'Eligible persons get free legal aid and lawyers — applying for legal aid at a DLSA office costs nothing.',
+      'Lok Adalats offer free, faster settlement of suitable disputes without court fees on cases withdrawn.',
+    ],
+    example:
+      'Before a consumer or labor dispute escalates, mediation and legal aid clinics help citizens understand procedures without heavy fees.',
+    actionTip:
+      'Check District Legal Services Authority (DLSA) or NALSA clinics if you need free procedural guidance.',
+    whereToSeekHelp:
+      'District Legal Services Authority (DLSA) at the district court complex, Taluk Legal Services Committee (TLSC), or NALSA toll-free helpline 15100.',
+  },
+  {
+    id: 'cit-remedies',
+    title: 'Right to Approach Courts When Fundamental Rights Are Violated',
+    badge: 'Remedies',
+    group: 'justice',
+    legalBasis: 'Article 32 (Supreme Court) & Article 226 (High Courts)',
+    appliesTo: 'Any person whose Fundamental Rights are violated',
+    inSimpleWords:
+      'If your fundamental rights are violated, you can approach the High Court or Supreme Court directly for special court orders called writs.',
+    summary:
+      'Fundamental Rights are judicially enforceable: affected persons can seek writs and orders from High Courts (Article 226) or the Supreme Court (Article 32).',
+    details:
+      'Article 32 guarantees the right to move the Supreme Court for enforcement of Fundamental Rights and empowers it to issue directions, orders, or writs. Article 226 empowers High Courts to issue writs for the enforcement of Fundamental Rights and for any other purpose. Common writs include Habeas Corpus (produce an unlawfully detained person), Mandamus (command a public authority to perform a legal duty), Prohibition, Certiorari, and Quo Warranto.',
+    keyPoints: [
+      'Habeas Corpus asks the court to have an unlawfully detained person brought before the judge.',
+      'Mandamus directs a public authority to carry out a legal duty it has refused or failed to perform.',
+      'High Courts can protect Fundamental Rights and also other legal rights through Article 226.',
+    ],
+    example:
+      'If a family member is unlawfully detained, relatives or a friend can file a Habeas Corpus petition in the High Court so the court can check the detention.',
+    actionTip:
+      'Collect dated proof (orders, FIR receipts, letters, medical records) and consult a lawyer or Legal Aid office quickly to choose the correct writ.',
+    whereToSeekHelp:
+      'A practising advocate, DLSA Legal Aid office (NALSA helpline 15100), or High Court Legal Services Committee (HCLSC).',
   },
 ];
 

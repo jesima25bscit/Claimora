@@ -198,7 +198,7 @@ export function SavedHistoryView({ store, onNavigate, onNotify }) {
                     <button
                       type="button"
                       className="btn btn-outline btn-sm"
-                      onClick={() => onNavigate(item.view || 'dashboard')}
+                      onClick={() => onNavigate(item.view || 'dashboard', item.id)}
                     >
                       Open Topic <ArrowRight size={14} />
                     </button>
@@ -267,7 +267,7 @@ export function SavedHistoryView({ store, onNavigate, onNotify }) {
                     background: 'var(--bg)',
                     cursor: 'pointer',
                   }}
-                  onClick={() => onNavigate(h.view || 'dashboard')}
+                  onClick={() => onNavigate(h.view || 'dashboard', h.id)}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <CheckCircle2 size={16} color="var(--success)" />

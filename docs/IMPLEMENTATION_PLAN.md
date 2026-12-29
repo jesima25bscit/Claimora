@@ -44,14 +44,14 @@ The codebase is organized in a feature-first modular structure (full dependency 
 - `src/app/navigation.js` — extracted `NAV_ITEMS` (13 sidebar items) and `MOBILE_BOTTOM_NAV` (now aliases the 5-item `SIMPLE_NAV_ITEMS`: Home, Legal Rights, Complaints, Guidance, Profile).
 - `src/components/common/ActionControls.jsx` — shared bookmark / mark-learned UI controls.
 - `src/features/` — 13 domain folders:
-  - `auth/AuthView.jsx`, `dashboard/DashboardView.jsx`, `categories/CategoriesView.jsx`, `rights/RightsView.jsx`
+  - `auth/AuthView.jsx`, `dashboard/DashboardView.jsx`, `categories/CategoriesView.jsx`, `rights/RightsView.jsx` (defaults to Basic Citizen Rights tab with 12 plain-language rights, keyword search, and group filter chips; pure helpers in `rights/rightsLogic.js` with `rights/rightsLogic.test.mjs`)
   - `guidance/GuidanceView.jsx` (beginner wizard, 6-step checklist, complaint form + `.txt` preview/download/save)
   - `documents/DocumentsView.jsx` (5 templates + quick-fill), `definitions/DefinitionsView.jsx`
   - `laws/LawsAndDecisionsView.jsx` (exports `LawsView` and `DecisionsView`), `saved/SavedHistoryView.jsx`
   - `notifications/NotificationsView.jsx`, `faq/FaqView.jsx`, `support/SupportView.jsx` (helplines + official portals), `search/SearchResultsView.jsx`
 - `src/hooks/useClaimoraStore.js` — single store hook for theme, session, saved items/notes, complaint drafts, learned IDs, step/checklist completion, history (cap 80, 4s dedupe), notifications (cap 40), complaint draft form.
 - `src/services/db.js` — IndexedDB wrapper (`claimora_db`, stores `users`, `userState`, `meta`) plus one-time legacy localStorage migration.
-- `src/data/legalData.js` — 18 content/config exports.
+- `src/data/legalData.js` — 17 content/config exports (`CITIZEN_RIGHTS` expanded from 4 to 12 plain-language basic citizen rights with legacy IDs preserved).
 - `src/utils/` — pure helpers (`authUtils.js`, `searchIndex.js`) and colocated unit tests (`authUtils.test.mjs`, `searchIndex.test.mjs`, `searchIndex.edge.test.mjs`).
 - `src/styles/theme.css` — custom CSS variables and component classes, light/dark themes via `data-theme`.
 
@@ -72,10 +72,10 @@ Custom CSS design system in `src/styles/theme.css` with navy, white, and light-b
 3. **Search interpolation risk (open):** `src/utils/searchIndex.js` interpolates `h.altNumber` without a fallback; current 6 helplines define it, but future entries missing it would include `"undefined"` in search text.
 4. **Version mismatch (open):** `package.json` is `1.0.0`, Android is `versionName "1.1.0"` / `versionCode 2`, and tracked APKs are named `Claimora-1.1.0.apk`. Bundled web assets inside `android/app/src/main/assets/public/` are stale relative to source.
 5. **Script/docs mismatch (resolved in structure checkpoint):** `package.json` now has a `test` script (`node --test`) and `README.md` instructions work from the standalone repo root.
-6. **Persistence/navigation gaps (open):** beginner wizard answers and document quick-fill inputs reset on view switch; search deep-links pass item IDs for non-category items, but receiving views only honor IDs for categories.
+6. **Persistence/navigation gaps (partially open):** beginner wizard answers and document quick-fill inputs reset on view switch. Rights deep-links now resolve (`cit-*` IDs from global search, saved items, and history open the Basic Citizen Rights tab and highlight the target card); deep-links for `definitions`, `laws`, and `faq` still open at section level.
 7. **Security/release posture (open):** plaintext IndexedDB, weak non-WebCrypto fallback hashes (`Math.random` salt / FNV-1a), `android:allowBackup="true"`, release `signingConfig` uses debug key, `INTERNET` permission plus external Google Fonts despite offline core.
 8. **Git hygiene (partially addressed):** env, keystore, coverage, and Gradle build patterns are now in tracked `.gitignore`. Root `Claimora-1.1.0.apk` remains tracked and untouched (no file deletion).
-9. **Feature boundaries and test coverage:** still no complaint submission API, PDF export, file/photo evidence attachments, push notifications, or password recovery. Unit tests now cover search and auth utilities (9 tests); IndexedDB migration, store action, UI component tests, and CI remain open.
+9. **Feature boundaries and test coverage:** still no complaint submission API, PDF export, file/photo evidence attachments, push notifications, or password recovery. Unit tests now cover search, auth utilities, navigation config, and citizen-rights dataset/filter/indexing logic (16 tests); IndexedDB migration, store action, UI component tests, and CI remain open.
 
 ## 5. Milestones for continued development
 
@@ -85,7 +85,7 @@ Every milestone is incremental and must preserve existing user data and files un
 |---|---|---|---|
 | M1 | ~~GuidanceView className attributes~~ (done), ~~LawsAndDecisions replacement char~~ (done); remaining: safe `altNumber` fallback, align `package.json` version to `1.1.0` | `npm.cmd test`, temp-dir Vite build, review diff | `screenshots/01-dashboard.png` |
 | M2 | Expand test suite: IndexedDB migration mock tests, store action tests, and optional GitHub Actions test workflow | `npm.cmd test` green, clean temp build | `screenshots/02-guidance-form.png` |
-| M3 | Deep-link non-category search results (definitions, rights, laws, FAQ) and persist wizard + document quick-fill state per user in store | `npm.cmd test`, manual navigation test on port 8080 | `screenshots/03-search-deep-link.png` |
+| M3 | ~~Rights deep-linking~~ (done for `cit-*`); remaining: deep-link non-category search results for definitions, laws, and FAQ and persist wizard + document quick-fill state per user in store | `npm.cmd test`, manual navigation test on port 8080 | `screenshots/03-search-deep-link.png` |
 | M4 | Local privacy hardening: remove weak FNV/random fallbacks for new credentials, set `allowBackup="false"`, add optional local data export/import (never auto-clear data), evaluate passphrase encryption | `npm.cmd test`, manual backup/restore check | `screenshots/04-saved-privacy.png` |
 | M5 | Complaint readiness usability: print/PDF-friendly summary (browser print or approved library), persist quick-fill templates, clarify official external filing links | `npm.cmd test`, temp build, manual print preview | `screenshots/05-complaint-preview.png` |
 | M6 | Android/release prep: session JDK/SDK env, `npx cap sync android`, debug APK build, real release keystore outside Git (never commit), release signing config, versioned APK/AAB report | Gradle assemble/bundle with real output, report file sizes, verify no secrets staged | `screenshots/06-android-app.png` |

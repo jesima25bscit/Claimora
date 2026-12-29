@@ -33,14 +33,14 @@ Claimora is **React 19 + Vite 6 + Capacitor 9** in JavaScript/JSX. Do not scaffo
 | UI and routing | Custom view state (`activeView`) + `history.pushState`/`popstate` in `src/app/App.jsx`; no React Router |
 | Navigation config | `src/app/navigation.js` (`NAV_ITEMS` 13 sidebar items, `SIMPLE_NAV_ITEMS` 5-item simple nav — Home, Legal Rights, Complaints, Guidance, Profile; `MOBILE_BOTTOM_NAV` reuses `SIMPLE_NAV_ITEMS`) |
 | Theme | Navy (`#0B1F3D` / `#133A6B`), white, and light-blue palette in `src/styles/theme.css` (CSS variables + `--primary-text`/`--on-primary` tokens), navy sidebar in both modes, light/dark via `data-theme`; no Material UI or Tailwind |
-| Feature screens | `src/features/<domain>/` — 13 folders (`auth`, `dashboard`, `categories`, `rights`, `guidance`, `documents`, `definitions`, `laws` (exports `LawsView` and `DecisionsView`), `saved`, `notifications`, `faq`, `support`, `search`) |
+| Feature screens | `src/features/<domain>/` — 13 folders (`auth`, `dashboard`, `categories`, `rights` (`RightsView.jsx` defaults to Basic Citizen Rights plain-language tab + `rightsLogic.js` pure helpers), `guidance`, `documents`, `definitions`, `laws` (exports `LawsView` and `DecisionsView`), `saved`, `notifications`, `faq`, `support`, `search`) |
 | Shared UI | `src/components/common/ActionControls.jsx` (bookmark / mark-learned controls) and `ClaimoraLogo.jsx` (inline SVG shield-and-scales logo + wordmark); favicon at `public/favicon.svg` |
 | Architecture doc | `docs/ARCHITECTURE.md` (layer responsibilities, dependency rules, how to add a feature) |
 | State | Single hook `src/hooks/useClaimoraStore.js` (no Redux/Context store) |
 | Persistence | IndexedDB `claimora_db` v1 (`users`, `userState`, `meta`) in `src/services/db.js`, per-user key (email or `guest`), one-time migration from legacy localStorage keys |
 | Auth | Local-only `src/utils/authUtils.js`: PBKDF2-SHA256 (120,000 iterations, random salt), legacy SHA-256/FNV verification with upgrade on login |
-| Data | `src/data/legalData.js` (18 exports; India-oriented with global help; 8 categories, 6 steps, 12 definitions, 4 laws, 3 decision guides, 5 document templates, 8 FAQs, 6 helplines) |
-| Search | `src/utils/searchIndex.js` builds a 75-entry corpus across 13 types; trimmed, case-insensitive substring match |
+| Data | `src/data/legalData.js` (17 exports; India-oriented with global help; 12 plain-language citizen rights (`CITIZEN_RIGHTS`), 6 consumer rights, 8 categories, 6 steps, 12 definitions, 4 laws, 3 decision guides, 5 document templates, 8 FAQs, 6 helplines) |
+| Search | `src/utils/searchIndex.js` builds an 83-entry corpus across 12 types (includes plain-language citizen-right fields); trimmed, case-insensitive substring match |
 | Android | Capacitor `appId`/`applicationId` `com.claimora.app`, `appName` Claimora, `webDir` `dist`, minSdk 26, compile/target 37, `versionName` `1.1.0`, `versionCode` 2 |
 
 ## Commands (PowerShell, from this directory)

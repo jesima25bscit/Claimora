@@ -379,7 +379,7 @@ export function DashboardView({
                     border: '1px solid var(--border)',
                     cursor: 'pointer',
                   }}
-                  onClick={() => onNavigate(entry.view || 'dashboard')}
+                  onClick={() => onNavigate(entry.view || 'dashboard', entry.id)}
                 >
                   <div>
                     <div style={{ fontSize: '0.86rem', fontWeight: 600 }}>

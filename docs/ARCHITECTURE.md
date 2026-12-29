@@ -24,7 +24,9 @@ Source-Code/
 │   │   ├── auth/AuthView.jsx
 │   │   ├── dashboard/DashboardView.jsx
 │   │   ├── categories/CategoriesView.jsx
-│   │   ├── rights/RightsView.jsx
+│   │   ├── rights/RightsView.jsx               # Basic Citizen Rights (default, plain language), Consumer Rights, Responsibilities
+│   │   ├── rights/rightsLogic.js               # Pure group/search filter and tab target helpers for RightsView
+│   │   ├── rights/rightsLogic.test.mjs         # Unit tests for citizen rights dataset, filters, tab logic, and search
 │   │   ├── guidance/GuidanceView.jsx
 │   │   ├── documents/DocumentsView.jsx
 │   │   ├── definitions/DefinitionsView.jsx
@@ -39,11 +41,11 @@ Source-Code/
 │   ├── services/
 │   │   └── db.js                   # IndexedDB persistence + legacy localStorage migration
 │   ├── data/
-│   │   └── legalData.js            # Static legal education content and metadata (18 exports)
+│   │   └── legalData.js            # Static legal education content and metadata (17 exports; 12 CITIZEN_RIGHTS)
 │   ├── utils/                      # Pure helpers and colocated unit tests
 │   │   ├── authUtils.js            # Email/text sanitization, validation, PBKDF2/legacy hashing
 │   │   ├── authUtils.test.mjs
-│   │   ├── searchIndex.js          # 75-entry search corpus builder and query function
+│   │   ├── searchIndex.js          # 83-entry search corpus builder and query function
 │   │   ├── searchIndex.test.mjs
 │   │   └── searchIndex.edge.test.mjs
 │   └── styles/
@@ -90,6 +92,7 @@ main.jsx
   - `SIMPLE_NAV_ITEMS` — 5-item simple navigation shown on Home (quick bar and menu cards): Home (`dashboard`), Legal Rights (`rights`), Complaints (`categories`), Guidance (`guidance`), Profile (`account`).
   - `MOBILE_BOTTOM_NAV` — aliases `SIMPLE_NAV_ITEMS` (`dashboard`, `rights`, `categories`, `guidance`, `account`) so mobile bottom navigation matches the simple navigation menu.
 - Global search is a view state (`activeView === 'search'`) fed by `searchQuery` into `SearchResultsView`.
+- Deep-link item IDs are passed through `onNavigate(viewId, targetItemId)`: `categories` honors `cat-*` IDs via `categoryFocusId`, `guidance` honors `wizard`/`prep`/`steps`, and `rights` honors `cit-*` IDs via `rightsFocusId` (opens the Basic Citizen Rights tab, clears filters, highlights the card, and scrolls it into view). `SavedHistoryView` and `DashboardView` recent activity pass item IDs back into `onNavigate`.
 - To add a new sidebar screen:
   1. Create `src/features/<domain>/<Domain>View.jsx`.
   2. Add its entry to `src/app/navigation.js` (with its `lucide-react` icon).
@@ -97,14 +100,15 @@ main.jsx
 
 ## 4. State, data, and offline model
 
-- **Content:** 100% offline static data from `src/data/legalData.js`; search builds a 75-entry in-memory corpus via `src/utils/searchIndex.js`.
+- **Content:** 100% offline static data from `src/data/legalData.js`; search builds an 83-entry in-memory corpus across 12 types via `src/utils/searchIndex.js`.
+- **Citizen rights plain-language model:** `CITIZEN_RIGHTS` (12 entries, original 4 IDs preserved) keeps `title`/`badge`/`summary`/`details`/`example`/`actionTip` for compatibility and adds `group` (`equality`, `freedom`, `safety`, `knowledge`, `justice`), `legalBasis`, `appliesTo`, `inSimpleWords`, `keyPoints` (3+ daily-life bullets), and `whereToSeekHelp` (verified official helplines such as NALSA 15100, emergency 112, cybercrime 1930, women 181, Childline 1098, Elderline 14567, NHRC 14433). `RightsView` defaults to `citizen-rights` with local keyword + group filtering via `rightsLogic.js` and keeps Save / Mark Learned via `ActionControls`.
 - **User state:** Managed in `src/hooks/useClaimoraStore.js` and persisted per user (`email` or `guest`) in IndexedDB database `claimora_db` (`users`, `userState`, `meta` stores) through `src/services/db.js`.
 - **Authentication:** Local-only credential store in `users` using PBKDF2-SHA256 (120,000 iterations, 32-hex salt) from `src/utils/authUtils.js`. Legacy SHA-256 hashes upgrade transparently on successful login. This is prototype-grade local auth, not a server account system.
 - **Styling:** Plain CSS variables and component classes in `src/styles/theme.css`, toggled by `data-theme` (`light`/`dark`). Palette is navy (`#0B1F3D` / `#133A6B`), white (`#FFFFFF`), and light blue (`#7CC2FF` / `#E3EFFE` / `#E6F3FF`), with a navy sidebar in both modes. Use `var(--primary-text)` for navy/blue text and icons on surfaces, `var(--on-primary)` for text on solid `--primary` buttons, and keep semantic `--success`/`--danger`/`--warning` tokens for status badges. Do not introduce Tailwind or Material UI without an explicit decision.
 
 ## 5. Testing conventions
 
-- Unit tests use Node's built-in test runner (`node:test` + `node:assert/strict`), ESM `.mjs` files colocated next to the module under test in `src/utils/` (plus `src/app/navigation.test.mjs` for pure navigation config, which imports `lucide-react` metadata without rendering DOM).
+- Unit tests use Node's built-in test runner (`node:test` + `node:assert/strict`), ESM `.mjs` files colocated next to the module under test in `src/utils/`, plus pure non-DOM tests `src/app/navigation.test.mjs` (navigation config) and `src/features/rights/rightsLogic.test.mjs` (citizen rights dataset, filters, tab target logic, and search indexing).
 - Run all tests from the project root with `npm.cmd test` (alias for `node --test`, which auto-discovers `*.test.mjs` and skips `node_modules/`).
 - Keep `utils/` and `data/` pure so tests run in Node without a browser, IndexedDB, or DOM. For future store tests, inject/mock the `services/db.js` boundary rather than modifying production exports.
 

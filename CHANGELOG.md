@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ed07ba3] - 2026-12-29 23:48:20 IST
+
+- **Progression**: `857bc7a` --> `185977e` --> `ed07ba3`
+- **Old Commit Hash**: `857bc7a` (changelog commit: `185977e`)
+- **New Commit Hash**: `ed07ba3`
+- **Timestamp (IST)**: `2026-12-29 23:48:20 IST`
+- **Commit Message**: `feat(guidance): add commonly required documents checklist`
+
+### Progression Summary
+Adds a Commonly Required Documents Checklist in the Guidance prep tab with 24 commonly required documents across 8 categories (identity, bills/orders/payments, product/listing/damage evidence, warranty/service, communications/legal notice, helpline/police/forum filings, banking/financial, and workplace records), each tagged Core or Case-specific with tips and format hints.
+Provides overall and per-group progress bars, All/Core only/Still needed filter chips with counts, keyword search, Copy Checklist and Save .txt export, and offline persistence in prepChecks via togglePrepCheck using stable doc-* IDs while keeping REQUIRED_INFORMATION progress scoped to its own req-* keys.
+Adds pure documentChecklistLogic helpers with 6 new unit tests, wires docgroup-* and doc-* deep links and history labels to prep (resetting checklist filter/search to reveal the target), and indexes the 8 groups in searchIndex under Required Document for a 135-entry corpus across 12 types.
+Updates categoryLogic search count test and syncs AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md; verified with 44/44 passing unit tests and a non-destructive temp-directory Vite build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.47 days (about 203.2 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this document checklist work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [857bc7a] - 2026-12-29 23:35:59 IST
 
 - **Progression**: `06b4555` --> `9664125` --> `857bc7a`

@@ -7,10 +7,24 @@ import {
   CheckCircle2,
   FileSpreadsheet,
   Edit3,
+  Copy,
+  Search,
+  X,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+import {
+  SAVED_DRAFT_SORT_OPTIONS,
+  filterAndSortSavedDrafts,
+  getSavedDraftDetails,
+  formatSavedDraftText,
+} from './savedDraftsLogic';
 
 export function SavedHistoryView({ store, onNavigate, onNotify }) {
   const [tab, setTab] = useState('drafts');
+  const [draftQuery, setDraftQuery] = useState('');
+  const [draftSort, setDraftSort] = useState('newest');
+  const [expandedDraftId, setExpandedDraftId] = useState(null);
 
   const formatTime = (iso) => {
     try {
@@ -24,6 +38,28 @@ export function SavedHistoryView({ store, onNavigate, onNotify }) {
       return '';
     }
   };
+
+  const formatFullDate = (iso) => {
+    try {
+      return new Date(iso).toLocaleString();
+    } catch {
+      return '';
+    }
+  };
+
+  const copySavedDraftText = async (draft) => {
+    try {
+      await navigator.clipboard.writeText(formatSavedDraftText(draft));
+      onNotify?.('Saved complaint draft copied to clipboard');
+    } catch {
+      onNotify?.('Use View Full Record to select and copy the details');
+    }
+  };
+
+  const visibleDrafts = filterAndSortSavedDrafts(store.savedDrafts, {
+    query: draftQuery,
+    sort: draftSort,
+  });
 
   return (
     <div>
@@ -84,57 +120,211 @@ export function SavedHistoryView({ store, onNavigate, onNotify }) {
               </div>
             </div>
           ) : (
-            <div className="grid-2">
-              {store.savedDrafts.map((d) => (
-                <article key={d.id} className="card">
-                  <div className="card-top">
-                    <div>
-                      <span className="pill pill-accent" style={{ marginBottom: 6 }}>
-                        {d.category}
-                      </span>
-                      <h3>{d.subject}</h3>
-                    </div>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                      {formatTime(d.savedAt)}
-                    </span>
-                  </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <div
+                className="card"
+                style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}
+              >
+                <div style={{ position: 'relative', flex: '1 1 220px' }}>
+                  <Search
+                    size={16}
+                    style={{
+                      position: 'absolute',
+                      left: 12,
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      color: 'var(--text-muted)',
+                    }}
+                  />
+                  <input
+                    type="search"
+                    className="field-input"
+                    style={{ paddingLeft: 36, paddingRight: 34 }}
+                    placeholder="Search saved drafts by subject, party, ID, or facts..."
+                    aria-label="Search saved drafts"
+                    maxLength={160}
+                    value={draftQuery}
+                    onChange={(e) => setDraftQuery(e.target.value)}
+                  />
+                  {draftQuery && (
+                    <button
+                      type="button"
+                      aria-label="Clear saved draft search"
+                      onClick={() => setDraftQuery('')}
+                      style={{
+                        position: 'absolute',
+                        right: 8,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        border: 'none',
+                        background: 'transparent',
+                        color: 'var(--text-muted)',
+                        cursor: 'pointer',
+                        padding: 4,
+                      }}
+                    >
+                      <X size={14} />
+                    </button>
+                  )}
+                </div>
+                <select
+                  className="field-select"
+                  style={{ width: 'auto', minWidth: 150 }}
+                  aria-label="Sort saved drafts by date"
+                  value={draftSort}
+                  onChange={(e) => setDraftSort(e.target.value)}
+                >
+                  {SAVED_DRAFT_SORT_OPTIONS.map((option) => (
+                    <option key={option.id} value={option.id}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+                <span className="pill pill-accent">
+                  {visibleDrafts.length} of {store.savedDrafts.length} drafts
+                </span>
+              </div>
 
-                  <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
-                    <strong>Complainant:</strong> {d.complainantName || '-'}
-                    {d.sellerName ? `  Against: ${d.sellerName}` : ''}
-                    {d.amount ? `  Amount: ${d.amount}` : ''}
-                  </div>
-
-                  <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                    {d.issueSummary}
+              {visibleDrafts.length === 0 ? (
+                <div className="card">
+                  <h3>No saved drafts match your search</h3>
+                  <p style={{ color: 'var(--text-secondary)' }}>
+                    Try a different keyword, or clear the search to view all saved drafts.
                   </p>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => setDraftQuery('')}
+                  >
+                    Clear Search
+                  </button>
+                </div>
+              ) : (
+                <div className="grid-2">
+                  {visibleDrafts.map((d) => {
+                    const expanded = expandedDraftId === d.id;
+                    return (
+                      <article key={d.id} className="card">
+                        <div className="card-top">
+                          <div>
+                            <span className="pill pill-accent" style={{ marginBottom: 6 }}>
+                              {d.category}
+                            </span>
+                            <h3>{d.subject}</h3>
+                          </div>
+                          <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                            {formatTime(d.savedAt)}
+                          </span>
+                        </div>
 
-                  <div className="action-bar">
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      onClick={() => {
-                        store.loadDraftIntoForm(d);
-                        onNavigate('guidance', 'prep');
-                        onNotify?.(`Loaded "${d.subject}" into Complaint Form`);
-                      }}
-                    >
-                      <Edit3 size={14} /> Open in Form
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm"
-                      style={{ color: 'var(--danger)' }}
-                      onClick={() => {
-                        store.deleteComplaintDraft(d.id);
-                        onNotify?.(`Deleted draft "${d.subject}"`);
-                      }}
-                    >
-                      <Trash2 size={14} /> Delete
-                    </button>
-                  </div>
-                </article>
-              ))}
+                        <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                          <strong>Complainant:</strong> {d.complainantName || '-'}
+                          {d.sellerName ? `  Against: ${d.sellerName}` : ''}
+                          {d.amount ? `  Amount: ${d.amount}` : ''}
+                        </div>
+
+                        <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                          {d.issueSummary}
+                        </p>
+
+                        <div className="action-bar">
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            onClick={() => setExpandedDraftId(expanded ? null : d.id)}
+                          >
+                            {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                            {expanded ? 'Hide Full Record' : 'View Full Record'}
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            onClick={() => copySavedDraftText(d)}
+                          >
+                            <Copy size={14} /> Copy .txt
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => {
+                              store.loadDraftIntoForm(d);
+                              onNavigate('guidance', 'prep');
+                              onNotify?.(`Loaded "${d.subject}" into Complaint Form`);
+                            }}
+                          >
+                            <Edit3 size={14} /> Open in Form
+                          </button>
+                          <button
+                            type="button"
+                            className="btn btn-outline btn-sm"
+                            style={{ color: 'var(--danger)' }}
+                            onClick={() => {
+                              store.deleteComplaintDraft(d.id);
+                              if (expanded) setExpandedDraftId(null);
+                              onNotify?.(`Deleted draft "${d.subject}"`);
+                            }}
+                          >
+                            <Trash2 size={14} /> Delete
+                          </button>
+                        </div>
+
+                        {expanded && (
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: 8,
+                              marginTop: 12,
+                              padding: 12,
+                              borderRadius: 12,
+                              background: 'var(--bg)',
+                              border: '1px solid var(--border)',
+                            }}
+                          >
+                            <div
+                              style={{
+                                fontSize: '0.76rem',
+                                fontWeight: 700,
+                                letterSpacing: '0.06em',
+                                textTransform: 'uppercase',
+                                color: 'var(--text-muted)',
+                              }}
+                            >
+                              Full Saved Record
+                            </div>
+                            {getSavedDraftDetails(d).map((f) => (
+                              <div
+                                key={f.key}
+                                style={{
+                                  display: 'grid',
+                                  gridTemplateColumns: 'minmax(120px, 38%) 1fr',
+                                  gap: 8,
+                                  fontSize: '0.86rem',
+                                }}
+                              >
+                                <strong style={{ color: 'var(--text-secondary)' }}>
+                                  {f.label}
+                                </strong>
+                                <span
+                                  style={{
+                                    color: f.filled ? undefined : 'var(--text-muted)',
+                                    whiteSpace: 'pre-wrap',
+                                  }}
+                                >
+                                  {f.value}
+                                </span>
+                              </div>
+                            ))}
+                            <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+                              Saved: {formatFullDate(d.savedAt)}
+                            </div>
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
         </div>

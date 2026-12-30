@@ -1,60 +1,59 @@
-# Claimora — Source Code
+# Claimora – Consumer Legal Awareness App
 
-**Claimora** is a user-friendly, responsive Consumer Legal Awareness & Complaint Readiness web application built with React + Vite.
+## App Details
+- **App Name:** Claimora
+- **App ID:** com.claimora.legalawareness
 
-## Problem Description & Solution
+## Five Main Features
+1. Consumer Legal Awareness
+2. Complaint Guidance
+3. Legal Documents
+4. Consumer Rights Information
+5. Saved History
 
-**Problem:** People often do not know where to begin when learning about consumer rights or preparing a complaint. Legal terminology and procedures can be confusing and difficult to navigate.
+## Technical Uses
+- Frontend: React.js
+- Languages: HTML, CSS, JavaScript
+- Framework: Vite
+- Mobile Integration: Capacitor
+- Development: VS Code
+- Android Build: Android Studio
+- Version Control: Git and GitHub
 
-**Solution:** Claimora provides a structured consumer legal awareness resource that brings together important definitions, consumer rights and responsibilities, and step-by-step complaint preparation guidance in one accessible platform.
+## End Users
+- General Consumers
+- College Students
+- Online Shopping Customers
+- First-Time Consumers
+- People Seeking Legal Awareness
 
-## Application Outcome/Use
+## Development Prompts
+1. Create a consumer legal awareness app named Claimora.
+2. Design an attractive homepage.
+3. Create a professional app logo.
+4. Add a responsive navigation menu.
+5. Add a search bar.
+6. Create a user-friendly dashboard.
+7. Add consumer rights information.
+8. Display consumer protection laws.
+9. Create a complaint guidance section.
+10. Add complaint preparation steps.
+11. Create a legal documents section.
+12. Add useful legal resources.
+13. Include online shopping guidance.
+14. Add defective product information.
+15. Include refund and replacement guidance.
+16. Create a saved information section.
+17. Add saved history functionality.
+18. Design attractive feature cards.
+19. Add suitable icons.
+20. Make the app mobile responsive.
+21. Improve colours and typography.
+22. Connect all navigation pages.
+23. Add form validation.
+24. Test and fix application errors.
+25. Prepare the application for Android APK deployment.
 
-Users can find everything needed for complaint preparation in one place, make informed decisions, and keep a record of their choices and learning progress.
-
-## Project Structure
-
-Claimora follows a modular, feature-first React architecture:
-
-```text
-Source-Code/
-├── docs/                     # Architecture and implementation roadmap
-├── src/
-│   ├── app/                  # App shell (App.jsx) and navigation config (navigation.js)
-│   ├── components/common/    # Reusable UI controls shared across features
-│   ├── features/             # Domain feature modules (auth, dashboard, laws, rights, ...)
-│   ├── hooks/                # Shared state hook (useClaimoraStore.js)
-│   ├── services/             # Infrastructure services (IndexedDB in db.js)
-│   ├── data/                 # Legal content and static datasets (legalData.js)
-│   ├── utils/                # Pure helpers and colocated unit tests (*.test.mjs)
-│   └── styles/               # Global theme and design tokens (theme.css)
-├── android/                  # Capacitor Android native project
-├── capacitor.config.json     # Capacitor app configuration (com.claimora.app)
-└── vite.config.js            # Vite build configuration
-```
-
-## Run Locally
-
-From this project root (`Source-Code` when inside the outer template, or the repository root when cloned directly):
-
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
-
-Open `http://localhost:8080` in your browser.
-
-## Build & Test
-
-```powershell
-npm.cmd test
-npm.cmd run build
-```
-
-`npm.cmd test` runs all unit tests with the Node built-in test runner. `npm.cmd run build` writes the production bundle to `dist/`. To verify without touching an existing `dist/` folder, build to a fresh temporary `--outDir` with `--emptyOutDir=false` (see `AGENTS.md`).
-
-## Documentation
-
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — folder responsibilities, dependency rules, and data flow.
-- [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — audit findings, roadmap, and milestones.
-- [`AGENTS.md`](AGENTS.md) — developer rules, Android toolchain paths, and commit workflow.
+26. Test and fix application errors.
+27. Prepare the application for Android APK deployment.
+28.

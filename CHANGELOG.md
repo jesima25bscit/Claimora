@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [47c5a88] - 2026-12-30 07:33:26 IST
+
+- **Progression**: `a9c9428` --> `4df29af` --> `47c5a88`
+- **Old Commit Hash**: `a9c9428` (changelog commit: `4df29af`)
+- **New Commit Hash**: `47c5a88`
+- **Timestamp (IST)**: `2026-12-30 07:33:26 IST`
+- **Commit Message**: `feat(learn): add legal-awareness FAQs and educational articles`
+
+### Progression Summary
+Expands FAQ_ITEMS from 8 to 18 with 10 plain-language legal-awareness answers tagged across Legal Basics, Consumer Rights, Complaint Process, and Using Claimora, and upgrades FaqView with topic chips, counts, expand/collapse all, keyword search, and clear-filters empty state backed by pure faqLogic helpers.
+Adds EDUCATIONAL_ARTICLES with 6 beginner guides (law basics, consumer rights, proof, escalation ladder, agreements/warranties, and digital safety) and a new articles sidebar view with category chips, search, bookmarks/mark-learned, Copy/Save .txt, and article-* deep links backed by pure articlesLogic helpers.
+Indexes FAQ topics and full article text in searchIndex (151-entry corpus across 13 types) and adds an articles chip to DashboardView More sections while keeping SIMPLE_NAV_ITEMS and MOBILE_BOTTOM_NAV unchanged at 5.
+Syncs AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md; verified with 59/59 passing unit tests and a non-destructive temp-directory Vite build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.79 days (about 210.9 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this FAQ/articles work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [a9c9428] - 2026-12-30 07:17:45 IST
 
 - **Progression**: `ed07ba3` --> `dafb620` --> `a9c9428`

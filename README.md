@@ -4,12 +4,13 @@
 - **App Name:** Claimora
 - **App ID:** com.claimora.legalawareness
 
-## Five Main Features
-1. Consumer Legal Awareness
-2. Complaint Guidance
-3. Legal Documents
-4. Consumer Rights Information
-5. Saved History
+## Description
+1. Claimora is a consumer legal awareness application designed to educate people about their basic legal rights and responsibilities.
+2. It provides information about consumer protection and common consumer-related problems.
+3. It helps users understand how to prepare a complaint through simple, structured guidance.
+4. It explains important legal terms and definitions in easy-to-understand language.
+5. It provides information about consumer rights, protections, and responsibilities.
+6. It guides users in identifying the basic information required for complaint preparation.
 
 ## Technical Uses
 - Frontend: React.js
@@ -27,29 +28,6 @@
 - First-Time Consumers
 - People Seeking Legal Awareness
 
-## Development Prompts
-1. Create a consumer legal awareness app named Claimora.
-2. Design an attractive homepage.
-3. Create a professional app logo.
-4. Add a responsive navigation menu.
-5. Add a search bar.
-6. Create a user-friendly dashboard.
-7. Add consumer rights information.
-8. Display consumer protection laws.
-9. Create a complaint guidance section.
-10. Add complaint preparation steps.
-11. Create a legal documents section.
-12. Add useful legal resources.
-13. Include online shopping guidance.
-14. Add defective product information.
-15. Include refund and replacement guidance.
-16. Create a saved information section.
-17. Add saved history functionality.
-18. Design attractive feature cards.
-19. Add suitable icons.
-20. Make the app mobile responsive.
-21. Improve colours and typography.
-22. Connect all navigation pages.
 23. Add form validation.
 24. Test and fix application errors.
 25. Prepare the application for Android APK deployment.

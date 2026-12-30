@@ -2819,6 +2819,53 @@ export const APP_HELP_GUIDE = [
   },
 ];
 
+export const APP_UPDATE_NOTIFICATIONS = [
+  {
+    id: 'notif-update-articles',
+    title: 'New: Legal Awareness Articles',
+    message:
+      'Six short, plain-language articles now explain everyday laws, consumer rights, proof, escalation, agreements, and online safety.',
+    type: 'App Update',
+    view: 'articles',
+    targetId: 'article-legal-basics',
+    read: false,
+    timestamp: '2026-12-30T01:30:00.000Z',
+  },
+  {
+    id: 'notif-update-faq',
+    title: 'New: Legal Awareness FAQs',
+    message:
+      'FAQs now include 18 simple answers grouped into Legal Basics, Consumer Rights, Complaint Process, and Using Claimora, with topic filters and search.',
+    type: 'App Update',
+    view: 'faq',
+    targetId: 'faq-9',
+    read: false,
+    timestamp: '2026-12-30T01:45:00.000Z',
+  },
+  {
+    id: 'notif-update-saved-drafts',
+    title: 'Saved Drafts Are Easier to Review',
+    message:
+      'Search your saved drafts, sort by date, expand the full record, and copy it as .txt from the Saved Drafts tab.',
+    type: 'App Update',
+    view: 'saved',
+    targetId: null,
+    read: false,
+    timestamp: '2026-12-30T01:50:00.000Z',
+  },
+  {
+    id: 'notif-update-doc-checklist',
+    title: 'Commonly Required Documents Checklist',
+    message:
+      'Prepare complaint evidence with 24 commonly required documents in 8 groups, Core/Case-specific tags, progress tracking, and offline checkboxes.',
+    type: 'App Update',
+    view: 'guidance',
+    targetId: 'prep',
+    read: false,
+    timestamp: '2026-12-29T18:15:00.000Z',
+  },
+];
+
 export const INITIAL_NOTIFICATIONS = [
   {
     id: 'notif-welcome-update',

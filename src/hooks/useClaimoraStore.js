@@ -1,5 +1,9 @@
 ﻿import { useState, useEffect, useCallback, useRef } from "react";
-import { INITIAL_NOTIFICATIONS } from "../data/legalData";
+import { APP_UPDATE_NOTIFICATIONS, INITIAL_NOTIFICATIONS } from "../data/legalData";
+import {
+  buildSavedInfoNotification,
+  buildSavedDraftNotification,
+} from "../utils/notificationLogic";
 import {
   normalizeEmail,
   sanitizeText,
@@ -38,7 +42,8 @@ const DEFAULT_STATE = {
   completedSteps: [],
   prepChecks: [],
   history: [],
-  notifications: INITIAL_NOTIFICATIONS,
+  notifications: [...APP_UPDATE_NOTIFICATIONS, ...INITIAL_NOTIFICATIONS],
+  seenAppUpdates: APP_UPDATE_NOTIFICATIONS.map((n) => n.id),
   complaintDraft: DEFAULT_DRAFT,
 };
 
@@ -51,6 +56,17 @@ function getDataKey(session) {
 
 function normalizeState(parsed) {
   const base = parsed && typeof parsed === "object" ? parsed : {};
+  const existingNotifications = Array.isArray(base.notifications)
+    ? base.notifications
+    : DEFAULT_STATE.notifications;
+  const seenAppUpdates = Array.isArray(base.seenAppUpdates)
+    ? base.seenAppUpdates
+    : [];
+  const freshUpdates = APP_UPDATE_NOTIFICATIONS.filter(
+    (u) =>
+      !seenAppUpdates.includes(u.id) &&
+      !existingNotifications.some((n) => n?.id === u.id)
+  );
   return {
     ...DEFAULT_STATE,
     ...base,
@@ -60,9 +76,10 @@ function normalizeState(parsed) {
     completedSteps: Array.isArray(base.completedSteps) ? base.completedSteps : [],
     prepChecks: Array.isArray(base.prepChecks) ? base.prepChecks : [],
     history: Array.isArray(base.history) ? base.history : [],
-    notifications: Array.isArray(base.notifications)
-      ? base.notifications
-      : INITIAL_NOTIFICATIONS,
+    seenAppUpdates: [
+      ...new Set([...seenAppUpdates, ...APP_UPDATE_NOTIFICATIONS.map((n) => n.id)]),
+    ],
+    notifications: [...freshUpdates, ...existingNotifications].slice(0, 40),
     complaintDraft:
       base.complaintDraft && typeof base.complaintDraft === "object"
         ? { ...DEFAULT_DRAFT, ...base.complaintDraft }
@@ -213,7 +230,7 @@ export function useClaimoraStore() {
             read: false,
             timestamp: new Date().toISOString(),
           },
-          ...INITIAL_NOTIFICATIONS,
+          ...DEFAULT_STATE.notifications,
         ],
       });
 
@@ -384,6 +401,13 @@ export function useClaimoraStore() {
     setState((prev) => ({ ...prev, notifications: [] }));
   }, []);
 
+  const removeNotification = useCallback((id) => {
+    setState((prev) => ({
+      ...prev,
+      notifications: prev.notifications.filter((n) => n.id !== id),
+    }));
+  }, []);
+
   const isSaved = useCallback(
     (id) => state.savedItems.some((item) => item.id === id),
     [state.savedItems]
@@ -437,14 +461,7 @@ export function useClaimoraStore() {
           ...prev.history,
         ].slice(0, 80),
         notifications: [
-          {
-            id: `notif-save-${Date.now()}`,
-            title: "Information Saved",
-            message: `"${item.title}" added to your Saved library.`,
-            type: "Saved Info",
-            read: false,
-            timestamp: now,
-          },
+          buildSavedInfoNotification(item, now),
           ...prev.notifications,
         ].slice(0, 40),
       };
@@ -494,14 +511,7 @@ export function useClaimoraStore() {
         ...prev.history,
       ].slice(0, 80),
       notifications: [
-        {
-          id: `notif-draft-${Date.now()}`,
-          title: "Complaint Draft Saved",
-          message: `Saved "${cleanSubject}" (${draftEntry.category}) to your History & Saved Drafts.`,
-          type: "Saved Draft",
-          read: false,
-          timestamp: draftEntry.savedAt,
-        },
+        buildSavedDraftNotification(draftEntry, draftEntry.savedAt),
         ...prev.notifications,
       ].slice(0, 40),
     }));
@@ -664,6 +674,7 @@ export function useClaimoraStore() {
     markNotificationRead,
     markAllNotificationsRead,
     clearNotifications,
+    removeNotification,
     isSaved,
     toggleSaveItem,
     updateSavedNote,

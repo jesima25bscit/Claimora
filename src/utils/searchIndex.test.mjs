@@ -20,6 +20,7 @@ import {
   OFFICIAL_HELPLINES,
   LEGAL_DOCUMENT_TEMPLATES,
   FAQ_ITEMS,
+  EDUCATIONAL_ARTICLES,
   APP_HELP_GUIDE,
 } from '../data/legalData.js';
 
@@ -52,6 +53,7 @@ test('legal dataset includes all required Claimora domains and new categories', 
   assert.ok(OFFICIAL_HELPLINES.length >= 5);
   assert.ok(LEGAL_DOCUMENT_TEMPLATES.length >= 5);
   assert.ok(FAQ_ITEMS.length >= 6);
+  assert.equal(EDUCATIONAL_ARTICLES.length, 6);
   assert.ok(APP_HELP_GUIDE.length >= 4);
 });
 
@@ -70,6 +72,9 @@ test('search index returns relevant matches across all sections', () => {
 
   const faqResults = searchLegalContent(corpus, 'lawyer', 'FAQ');
   assert.ok(faqResults.length >= 1);
+
+  const articleResults = searchLegalContent(corpus, 'receipt', 'Legal Article');
+  assert.ok(articleResults.some((r) => r.id === 'article-documents-and-proof'));
 });
 
 test('auth utilities validate registration and hash passwords deterministically', async () => {

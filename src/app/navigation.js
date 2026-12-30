@@ -8,6 +8,7 @@ import {
   MessageSquareWarning,
   FileText,
   BookOpen,
+  GraduationCap,
   Lightbulb,
   Bookmark,
   Bell,
@@ -19,6 +20,7 @@ import {
 export const NAV_ITEMS = [
   { id: 'dashboard', label: 'Home & Dashboard', icon: LayoutDashboard },
   { id: 'laws', label: 'Legal Awareness', icon: Scale },
+  { id: 'articles', label: 'Legal Articles', icon: GraduationCap },
   { id: 'rights', label: 'Rights & Duties', icon: ShieldCheck },
   { id: 'guidance', label: 'Complaint Form & Guide', icon: Compass },
   { id: 'categories', label: 'Complaint Categories', icon: AlertTriangle },

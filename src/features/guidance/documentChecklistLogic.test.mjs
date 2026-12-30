@@ -205,8 +205,8 @@ test('guidance target resolution and history info route document groups and item
 
 test('search corpus indexes document checklist groups under Required Document and text export works', () => {
   const corpus = buildSearchCorpus();
-  assert.equal(corpus.length, 135);
-  assert.equal(new Set(corpus.map((c) => c.type)).size, 12);
+  assert.equal(corpus.length, 151);
+  assert.equal(new Set(corpus.map((c) => c.type)).size, 13);
 
   const reqDocEntries = corpus.filter((c) => c.type === 'Required Document');
   assert.equal(reqDocEntries.length, 13);

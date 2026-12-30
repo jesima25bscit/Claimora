@@ -2483,51 +2483,306 @@ Date: [TODAY_DATE]`,
 export const FAQ_ITEMS = [
   {
     id: 'faq-1',
+    topic: 'Complaint Process',
     question: 'Do I need a lawyer to file a basic consumer complaint?',
     answer:
       'No. Consumer helplines, sector ombudsmen, and consumer commissions are designed so everyday citizens can prepare and file genuine complaints themselves with clear facts and receipts.',
   },
   {
     id: 'faq-2',
+    topic: 'Complaint Process',
     question: 'What is the very first step if I have never filed a complaint before?',
     answer:
       'First preserve all evidence (bill, screenshots, payment ID). Next, send a short written notice to the seller or service provider giving them 7-14 days to resolve it-unless it is financial fraud, where you should call your bank and 1930 immediately.',
   },
   {
     id: 'faq-3',
+    topic: 'Complaint Process',
     question: 'What if I lost my paper bill or paid via UPI?',
     answer:
       'You can still prove payment using your bank statement, UPI transaction ID/UTR screenshot, SMS alert, or order confirmation email showing the date, amount, and merchant.',
   },
   {
     id: 'faq-4',
+    topic: 'Complaint Process',
     question: 'How long do I have to file a formal consumer complaint?',
     answer:
       'Under common consumer protection laws (such as India\'s Consumer Protection Act, 2019), formal consumer claims generally have a 2-year limitation period from when the problem arose. Bank chargebacks and return windows are much shorter (days to weeks), so act quickly.',
   },
   {
     id: 'faq-5',
+    topic: 'Consumer Rights',
     question: 'Can a shop force me to accept store credit for a defective product?',
     answer:
       'If a delivered item is defective, damaged, expired, or misrepresented, you generally have the right to seek repair, replacement, or refund to your original payment method rather than being forced into store credit.',
   },
   {
     id: 'faq-6',
+    topic: 'Using Claimora',
     question: 'Are my saved drafts and account data sent to any external server?',
     answer:
       'No. Claimora runs offline-first on your device and stores your account profile, saved legal guides, complaint drafts, and learning history locally on your device.',
   },
   {
     id: 'faq-7',
+    topic: 'Complaint Process',
     question: 'Where do I escalate if a bank ignores my failed UPI or card dispute?',
     answer:
       'Wait up to 30 days after your written complaint to the bank (or if they reject it unfairly), then file a free complaint with the RBI Integrated Ombudsman (14448 / cms.rbi.org.in).',
   },
   {
     id: 'faq-8',
+    topic: 'Using Claimora',
     question: 'How do I use the sample Legal Document templates in Claimora?',
     answer:
       'Open the Legal Documents section, choose a matching letter template, replace the bracketed placeholders like [YOUR_NAME] and [ORDER_ID], and tap Copy or Save .txt to send it by email or portal.',
+  },
+  {
+    id: 'faq-9',
+    topic: 'Legal Basics',
+    question: 'What is legal awareness, and why does it matter?',
+    answer:
+      'Legal awareness means knowing your basic rights, duties, and where to seek help before a problem becomes costly. It helps you read bills and contracts carefully, keep proof, and use official complaint channels safely.',
+  },
+  {
+    id: 'faq-10',
+    topic: 'Legal Basics',
+    question: 'Who counts as a consumer under consumer protection law?',
+    answer:
+      'A consumer is someone who buys goods or hires services for personal, family, or household use, not for resale or business. Online shopping, banking, insurance, travel, and healthcare services are usually covered.',
+  },
+  {
+    id: 'faq-11',
+    topic: 'Consumer Rights',
+    question: 'What does MRP mean, and can a shop charge more than it?',
+    answer:
+      'MRP stands for Maximum Retail Price, the highest price a packaged product may be sold for in India. A seller generally cannot charge above the printed MRP, and you can ask for a receipt showing the correct price.',
+  },
+  {
+    id: 'faq-12',
+    topic: 'Legal Basics',
+    question: 'What is a legal notice, and do I have to send one?',
+    answer:
+      'A legal notice is a short written message stating the facts, what went wrong, and what you want done within a deadline, usually 7-15 days. It is not always required, but it creates a written record and often resolves disputes without a formal filing.',
+  },
+  {
+    id: 'faq-13',
+    topic: 'Legal Basics',
+    question: 'What is a limitation period?',
+    answer:
+      'A limitation period is the time limit within which you must file a formal claim or case. For many consumer complaints in India it is 2 years from when the issue arose, while bank disputes and return windows are much shorter, so act early.',
+  },
+  {
+    id: 'faq-14',
+    topic: 'Legal Basics',
+    question: 'What is an ombudsman?',
+    answer:
+      'An ombudsman is an independent official body that resolves complaints against a specific sector, such as banks, insurance, or telecom, usually without a lawyer or court fee. You normally complain to the company first and wait for its reply before approaching the ombudsman.',
+  },
+  {
+    id: 'faq-15',
+    topic: 'Legal Basics',
+    question: 'What is the difference between a civil complaint and a criminal case?',
+    answer:
+      'A civil complaint seeks a remedy like refund, replacement, or compensation, usually through a consumer forum or civil court. A criminal case addresses an offence such as cheating or cyber fraud and is handled by the police or a criminal court.',
+  },
+  {
+    id: 'faq-16',
+    topic: 'Legal Basics',
+    question: 'When should I report online fraud to the police?',
+    answer:
+      'Report online fraud immediately to your bank to block the payment, then file a cybercrime report at cybercrime.gov.in or call 1930, and visit the police if needed. Keep the transaction ID, screenshots, chat records, and SMS alerts as evidence.',
+  },
+  {
+    id: 'faq-17',
+    topic: 'Consumer Rights',
+    question: 'Are online purchases and digital services protected?',
+    answer:
+      'Yes. Online shopping, food delivery, ticketing, banking, and digital subscriptions generally carry the same consumer protections as offline purchases. Save the order confirmation, listing screenshots, payment receipt, and support chat.',
+  },
+  {
+    id: 'faq-18',
+    topic: 'Consumer Rights',
+    question: 'What should I check before signing an agreement or accepting terms?',
+    answer:
+      'Read the price, delivery timeline, cancellation and refund rules, warranty terms, and any automatic renewal clause. Ask for a written copy, and never share your PIN, CVV, or OTP with anyone, even someone claiming to be support.',
+  },
+];
+
+export const EDUCATIONAL_ARTICLES = [
+  {
+    id: 'article-legal-basics',
+    category: 'Legal Basics',
+    title: 'What Is Law, and Why Does It Matter in Daily Life?',
+    readingMinutes: 3,
+    summary:
+      'Law is the set of rules that protects people, settles disagreements, and sets fair expectations in everyday life.',
+    inSimpleWords:
+      'You meet the law whenever you buy something, sign a lease, use a bank, travel, or work. Knowing the basics helps you spot problems early and ask for the right help.',
+    sections: [
+      {
+        heading: 'Law protects rights and sets duties',
+        body: 'Rights are what you are entitled to, such as safe goods, fair treatment, or a written receipt. Duties are what you must do, such as paying for what you buy, respecting others, and not spreading false information.',
+      },
+      {
+        heading: 'Not every problem needs a court',
+        body: 'Many disputes are solved first by talking to the seller or service provider, then by a helpline, regulator, or ombudsman. Formal forums and courts are usually the later step when simpler options fail.',
+      },
+      {
+        heading: 'Keep simple, truthful records',
+        body: 'Write down dates, amounts, names, and what was promised. A clear record makes a complaint easier to understand, whether you use a website form, an email, or a paper letter.',
+      },
+    ],
+    keyTakeaways: [
+      'Law covers everyday buying, banking, work, and online activity.',
+      'Know both your rights and your responsibilities.',
+      'Clear dates, amounts, and receipts strengthen any genuine complaint.',
+    ],
+  },
+  {
+    id: 'article-consumer-rights',
+    category: 'Consumer Rights',
+    title: 'Your Basic Rights When You Buy Goods or Services',
+    readingMinutes: 4,
+    summary:
+      'A simple guide to what you can expect when a product is defective, a service is poor, or a price is misleading.',
+    inSimpleWords:
+      'When you buy for personal or family use, you generally have the right to know the true price and quality, to get a receipt, and to seek a fair remedy if things go wrong.',
+    sections: [
+      {
+        heading: 'Right to information and honest pricing',
+        body: 'Ask for the price, MRP, warranty terms, and a bill before or at the time of payment. Hidden charges, fake discounts, or a price above the printed MRP can be questioned.',
+      },
+      {
+        heading: 'Right to safety and fair remedy',
+        body: 'Defective, damaged, expired, or misrepresented goods and deficient services usually call for repair, replacement, or refund to your original payment method rather than forced store credit.',
+      },
+      {
+        heading: 'Right to be heard',
+        body: 'Start with a short written complaint to the business. If it is unresolved, consumer helplines and consumer commissions offer paths to escalate without needing a lawyer for basic cases.',
+      },
+    ],
+    keyTakeaways: [
+      'Always ask for a bill or receipt showing price, date, and seller.',
+      'Defective goods generally mean repair, replacement, or refund.',
+      'Send a written notice before escalating to a helpline or commission.',
+    ],
+  },
+  {
+    id: 'article-documents-and-proof',
+    category: 'Complaint Basics',
+    title: 'Why Receipts, Screenshots, and Written Notices Matter',
+    readingMinutes: 3,
+    summary:
+      'Evidence turns a frustrating experience into a clear complaint that an official body can actually review.',
+    inSimpleWords:
+      'A good complaint answers four questions: what happened, when, how much was involved, and what you want done. Documents make those answers easy to verify.',
+    sections: [
+      {
+        heading: 'Save proof at the time of purchase',
+        body: 'Keep the bill, order confirmation, warranty card, product listing screenshot, and payment record. For UPI or card payments, the transaction ID, SMS alert, and bank statement work even if a paper bill is lost.',
+      },
+      {
+        heading: 'Record what went wrong',
+        body: 'Take dated photos of damage, save chat or email support replies, and note the name of the person or department you spoke with. Avoid editing screenshots so they stay credible.',
+      },
+      {
+        heading: 'Put your request in writing',
+        body: 'A short written notice with the facts and a reasonable deadline, usually 7-14 days, shows you gave the business a chance to fix the issue and creates a timeline for later escalation.',
+      },
+    ],
+    keyTakeaways: [
+      'Bills, UPI IDs, SMS alerts, and order emails all count as proof.',
+      'Keep dated photos and unedited screenshots of the problem.',
+      'A polite written notice creates a clear record and deadline.',
+    ],
+  },
+  {
+    id: 'article-where-to-complain',
+    category: 'Complaint Basics',
+    title: 'Where to Go: Helplines, Ombudsmen, Forums, and Courts',
+    readingMinutes: 4,
+    summary:
+      'Understand the usual order of escalation so you choose a safe, official channel instead of guessing.',
+    inSimpleWords:
+      'Most complaints follow a ladder: first the business, then a sector regulator or ombudsman, then a consumer forum or court for bigger unresolved disputes.',
+    sections: [
+      {
+        heading: 'Step 1: Contact the seller or provider',
+        body: 'Use the official support email, app, or helpline and keep a copy of your message. For banking fraud or cyber fraud, skip waiting and contact your bank and the national fraud/cybercrime helpline immediately.',
+      },
+      {
+        heading: 'Step 2: Use a regulator or ombudsman',
+        body: 'Sector ombudsmen handle complaints about banks, insurance, and telecom, often free and without a lawyer. They usually ask that you complain to the company first and wait for its response or deadline.',
+      },
+      {
+        heading: 'Step 3: Formal consumer forum or court',
+        body: 'Consumer commissions handle unresolved goods and service disputes under consumer protection law, subject to limitation periods and jurisdiction. Criminal matters such as cheating or cyber fraud go to the police or a criminal court.',
+      },
+    ],
+    keyTakeaways: [
+      'Start with the business, but report fraud to your bank immediately.',
+      'Ombudsmen resolve sector complaints without a court fee.',
+      'Check time limits and use verified official portals before filing.',
+    ],
+  },
+  {
+    id: 'article-agreements-and-warranties',
+    category: 'Everyday Law',
+    title: 'Reading Agreements, Warranties, and Terms Before You Agree',
+    readingMinutes: 3,
+    summary:
+      'A few minutes of checking fine print can prevent surprise fees, auto-renewals, and lost refund rights.',
+    inSimpleWords:
+      'Terms and warranty cards are promises about price, delivery, repairs, and cancellation. Read the key lines before paying or tapping "I agree".',
+    sections: [
+      {
+        heading: 'Check the important clauses',
+        body: 'Look at the total price, delivery date, cancellation and refund rules, warranty period and exclusions, liability limits, and any automatic renewal or lock-in period.',
+      },
+      {
+        heading: 'Ask for written confirmation',
+        body: 'If a salesperson promises something extra, request it in the bill, email, or written chat. Verbal promises are much harder to prove later than written ones.',
+      },
+      {
+        heading: 'Protect your account details',
+        body: 'Never share your PIN, CVV, or OTP with anyone, including a person claiming to be bank or delivery support. Genuine support does not need those codes to help you.',
+      },
+    ],
+    keyTakeaways: [
+      'Check price, refund rules, warranty, and auto-renewal terms.',
+      'Get special promises confirmed in writing.',
+      'Keep your PIN, CVV, and OTP private at all times.',
+    ],
+  },
+  {
+    id: 'article-digital-safety',
+    category: 'Everyday Law',
+    title: 'Staying Safe Online: Fraud, OTPs, and Your Data',
+    readingMinutes: 3,
+    summary:
+      'Simple habits that reduce the risk of online payment fraud, fake support calls, and misuse of personal data.',
+    inSimpleWords:
+      'Online fraud often works by creating urgency, asking for a secret code, or sending a link that looks real. Slowing down and verifying through official channels protects you.',
+    sections: [
+      {
+        heading: 'Spot common warning signs',
+        body: 'Be careful with unsolicited calls, messages offering refunds or prizes, requests to install remote-control apps, and links sent by unknown contacts. Fake websites may copy a real brand name or logo.',
+      },
+      {
+        heading: 'Act fast if money is debited',
+        body: 'Contact your bank right away to block the transaction or card, note the transaction ID and time, and report cyber fraud through the official national cybercrime portal or helpline. Then file a police report if required.',
+      },
+      {
+        heading: 'Limit what you share',
+        body: 'Share only the personal details a service truly needs, use strong unique passwords, review app permissions, and keep screenshots of important notices and consent records.',
+      },
+    ],
+    keyTakeaways: [
+      'Never share OTP, PIN, or CVV, and do not install remote-control apps on request.',
+      'Report suspicious debits to your bank and the official cybercrime channel immediately.',
+      'Save transaction IDs, screenshots, and messages as evidence.',
+    ],
   },
 ];
 

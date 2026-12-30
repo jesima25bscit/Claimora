@@ -23,6 +23,7 @@ import { DefinitionsView } from '../features/definitions/DefinitionsView';
 import { LawsView, DecisionsView } from '../features/laws/LawsAndDecisionsView';
 import { SavedHistoryView } from '../features/saved/SavedHistoryView';
 import { NotificationsView } from '../features/notifications/NotificationsView';
+import { ArticlesView } from '../features/articles/ArticlesView';
 import { FaqView } from '../features/faq/FaqView';
 import { SupportView } from '../features/support/SupportView';
 import { SearchResultsView } from '../features/search/SearchResultsView';
@@ -32,6 +33,7 @@ export default function App() {
   const [activeView, setActiveView] = useState('dashboard');
   const [guidanceTarget, setGuidanceTarget] = useState('guide');
   const [categoryFocus, setCategoryFocus] = useState({ id: null, nonce: 0 });
+  const [articleFocus, setArticleFocus] = useState({ id: null, nonce: 0 });
   const [rightsTarget, setRightsTarget] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -80,6 +82,15 @@ export default function App() {
       setCategoryFocus({
         id:
           typeof targetItemId === 'string' && targetItemId.startsWith('cat-')
+            ? targetItemId
+            : null,
+        nonce: Date.now(),
+      });
+    }
+    if (viewId === 'articles') {
+      setArticleFocus({
+        id:
+          typeof targetItemId === 'string' && targetItemId.startsWith('article-')
             ? targetItemId
             : null,
         nonce: Date.now(),
@@ -386,6 +397,14 @@ export default function App() {
               store={store}
               onNotify={showToast}
               onNavigate={handleNavigate}
+            />
+          )}
+          {activeView === 'articles' && (
+            <ArticlesView
+              key={`articles-${articleFocus.nonce}`}
+              store={store}
+              onNotify={showToast}
+              initialArticleId={articleFocus.id}
             />
           )}
           {activeView === 'faq' && (

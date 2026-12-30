@@ -39,6 +39,7 @@ const FALLBACK_SIMPLE_NAV = [
 const MORE_SECTIONS = [
   { id: 'rights', targetId: 'citizen-responsibilities', label: 'Citizen Responsibilities' },
   { id: 'laws', label: 'Legal Awareness' },
+  { id: 'articles', label: 'Legal Articles' },
   { id: 'documents', label: 'Legal Documents' },
   { id: 'definitions', label: 'Legal Terms' },
   { id: 'decisions', label: 'Informed Decisions' },

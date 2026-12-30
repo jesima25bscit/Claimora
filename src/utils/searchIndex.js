@@ -15,6 +15,7 @@ import {
   OFFICIAL_HELPLINES,
   LEGAL_DOCUMENT_TEMPLATES,
   FAQ_ITEMS,
+  EDUCATIONAL_ARTICLES,
 } from '../data/legalData.js';
 
 export function buildSearchCorpus() {
@@ -274,7 +275,30 @@ export function buildSearchCorpus() {
       view: 'faq',
       title: f.question,
       summary: f.answer,
-      searchText: `${f.question} ${f.answer}`.toLowerCase(),
+      searchText: `${f.topic || ''} ${f.question} ${f.answer}`.toLowerCase(),
+    })
+  );
+
+  EDUCATIONAL_ARTICLES.forEach((a) =>
+    entries.push({
+      id: a.id,
+      type: 'Legal Article',
+      view: 'articles',
+      title: a.title,
+      summary: a.summary,
+      searchText: [
+        a.category,
+        a.title,
+        a.summary,
+        a.inSimpleWords,
+        ...(Array.isArray(a.sections)
+          ? a.sections.flatMap((s) => [s.heading, s.body])
+          : []),
+        ...(Array.isArray(a.keyTakeaways) ? a.keyTakeaways : []),
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase(),
     })
   );
 

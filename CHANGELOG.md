@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5a6811f] - 2026-12-30 07:48:33 IST
+
+- **Progression**: `216c1fb` --> `d44f188` --> `5a6811f`
+- **Old Commit Hash**: `216c1fb` (changelog commit: `d44f188`)
+- **New Commit Hash**: `5a6811f`
+- **Timestamp (IST)**: `2026-12-30 07:48:33 IST`
+- **Commit Message**: `style(responsive): adapt layout for phones, tablets, and desktop`
+
+### Progression Summary
+Moves the fixed sidebar into an off-canvas drawer at 1024px and below with a transform slide, backdrop, hamburger trigger, close button, and visible five-item bottom nav so Android phones and tablets get full app navigation without squeezing content beside a 272px rail.
+Adds 768px single-column grid overrides, 16px inputs and search fields to prevent mobile browser zoom, horizontally scrollable tab rows, wrapped action bars, compact cards, and safe-area-aware page and toast padding for notched devices.
+Adds 420px compact controls, short landscape height adjustments, overflow-x clipping, break-word wrapping for long text and draft previews, and consolidated simple-nav grid breakpoints (5 desktop, 4 at 1280px, 3 at 1024px, 2 at 600px).
+Adds four colocated CSS responsive regression tests in src/styles/theme.css.test.mjs and syncs AGENTS.md; verified with 68/68 passing unit tests and a non-destructive temp-directory Vite build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.80 days (about 211.2 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this responsive layout work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [216c1fb] - 2026-12-30 07:39:49 IST
 
 - **Progression**: `47c5a88` --> `ef9f726` --> `216c1fb`

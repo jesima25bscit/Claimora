@@ -19,6 +19,8 @@ import {
   getSavedDraftDetails,
   formatSavedDraftText,
 } from './savedDraftsLogic';
+import { FieldError } from '../../components/common/FieldError';
+import { MAX_NOTE_LENGTH, validateSavedNote } from '../../utils/formValidation';
 
 export function SavedHistoryView({ store, onNavigate, onNotify }) {
   const [tab, setTab] = useState('drafts');
@@ -371,17 +373,40 @@ export function SavedHistoryView({ store, onNavigate, onNotify }) {
                   </p>
 
                   <div>
-                    <label className="field-label" htmlFor={`note-${item.id}`}>
-                      Personal Reference Note (auto-saved offline)
+                    <label
+                      className="field-label"
+                      htmlFor={`note-${item.id}`}
+                      style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}
+                    >
+                      <span>Personal Reference Note (auto-saved offline)</span>
+                      <span style={{ fontWeight: 500, color: 'var(--text-muted)' }}>
+                        {String(item.note || '').length}/{MAX_NOTE_LENGTH}
+                      </span>
                     </label>
                     <textarea
                       id={`note-${item.id}`}
                       rows={2}
                       className="field-textarea"
-                      placeholder="Add case number, order ID, or reminder..." maxLength={500}
+                      placeholder="Add case number, order ID, or reminder..."
+                      maxLength={MAX_NOTE_LENGTH}
                       value={item.note || ''}
+                      aria-invalid={Boolean(validateSavedNote(item.note))}
+                      aria-describedby={
+                        validateSavedNote(item.note)
+                          ? `note-${item.id}-error`
+                          : `note-${item.id}-hint`
+                      }
                       onChange={(e) => store.updateSavedNote(item.id, e.target.value)}
                     />
+                    <FieldError
+                      id={`note-${item.id}-error`}
+                      message={validateSavedNote(item.note)}
+                    />
+                    {!validateSavedNote(item.note) && (
+                      <p id={`note-${item.id}-hint`} className="field-hint">
+                        Notes stay on this device and are never sent anywhere.
+                      </p>
+                    )}
                   </div>
 
                   <div className="action-bar">

@@ -24,6 +24,7 @@ import {
   COMPLAINT_LETTER_TEMPLATE,
 } from '../../data/legalData';
 import { ActionControls } from '../../components/common/ActionControls';
+import { FieldError } from '../../components/common/FieldError';
 import {
   resolveGuidanceTab,
   resolveGuidanceTarget,
@@ -33,8 +34,8 @@ import {
 } from './guidanceLogic';
 import {
   COMPLAINT_FORM_LIMITS,
-  validateComplaintForm,
-  getFirstComplaintFormError,
+  validateComplaintDraft,
+  getFirstComplaintDraftError,
   getComplaintFormCompletion,
   buildComplaintPreviewText,
 } from './complaintFormLogic';
@@ -86,7 +87,7 @@ export function GuidanceView({
 
   const draft = store.complaintDraft;
   const setDraft = store.updateComplaintDraft;
-  const formValidation = validateComplaintForm(draft);
+  const formValidation = validateComplaintDraft(draft);
   const formCompletion = getComplaintFormCompletion(draft);
   const getFieldError = (fieldKey) =>
     formSubmitAttempted ? formValidation.errors[fieldKey] || null : null;
@@ -281,10 +282,12 @@ export function GuidanceView({
   const handleSaveDraft = (e) => {
     e.preventDefault();
     setFormSubmitAttempted(true);
-    const firstError = getFirstComplaintFormError(draft);
+    const firstError = getFirstComplaintDraftError(draft);
     if (firstError) {
-      onNotify?.(firstError.message);
+      onNotify?.(`${firstError.message} Please fix the highlighted field before saving.`);
       scrollToElement(firstError.domId);
+      const fieldEl = document.getElementById(firstError.domId);
+      if (fieldEl?.focus) setTimeout(() => fieldEl.focus(), 140);
       return;
     }
     const saved = store.saveComplaintDraft(draft);
@@ -992,22 +995,14 @@ export function GuidanceView({
                     maxLength={COMPLAINT_FORM_LIMITS.name}
                     aria-required="true"
                     aria-invalid={Boolean(getFieldError('name'))}
+                    aria-describedby={getFieldError('name') ? 'prep-name-error' : undefined}
                     placeholder="e.g., Aarav Sharma"
                     value={draft.complainantName || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, complainantName: e.target.value })
                     }
-                    style={
-                      getFieldError('name')
-                        ? { borderColor: 'var(--danger)' }
-                        : undefined
-                    }
                   />
-                  {getFieldError('name') && (
-                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
-                      {getFieldError('name')}
-                    </p>
-                  )}
+                  <FieldError id="prep-name-error" message={getFieldError('name')} />
                 </div>
 
                 <div>
@@ -1020,14 +1015,10 @@ export function GuidanceView({
                     className="field-select"
                     aria-required="true"
                     aria-invalid={Boolean(getFieldError('category'))}
+                    aria-describedby={getFieldError('category') ? 'prep-cat-error' : undefined}
                     value={draft.category || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, category: e.target.value })
-                    }
-                    style={
-                      getFieldError('category')
-                        ? { borderColor: 'var(--danger)' }
-                        : undefined
                     }
                   >
                     <option value="">Select a category</option>
@@ -1037,11 +1028,7 @@ export function GuidanceView({
                       </option>
                     ))}
                   </select>
-                  {getFieldError('category') && (
-                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
-                      {getFieldError('category')}
-                    </p>
-                  )}
+                  <FieldError id="prep-cat-error" message={getFieldError('category')} />
                 </div>
 
                 <div style={{ gridColumn: '1 / -1' }}>
@@ -1056,22 +1043,14 @@ export function GuidanceView({
                     maxLength={COMPLAINT_FORM_LIMITS.subject}
                     aria-required="true"
                     aria-invalid={Boolean(getFieldError('subject'))}
+                    aria-describedby={getFieldError('subject') ? 'prep-subject-error' : undefined}
                     placeholder="e.g., Refund not received for defective laptop"
                     value={draft.subject || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, subject: e.target.value })
                     }
-                    style={
-                      getFieldError('subject')
-                        ? { borderColor: 'var(--danger)' }
-                        : undefined
-                    }
                   />
-                  {getFieldError('subject') && (
-                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
-                      {getFieldError('subject')}
-                    </p>
-                  )}
+                  <FieldError id="prep-subject-error" message={getFieldError('subject')} />
                 </div>
 
                 <div style={{ gridColumn: '1 / -1' }}>
@@ -1093,22 +1072,14 @@ export function GuidanceView({
                     maxLength={COMPLAINT_FORM_LIMITS.description}
                     aria-required="true"
                     aria-invalid={Boolean(getFieldError('description'))}
+                    aria-describedby={getFieldError('description') ? 'prep-summary-error' : undefined}
                     placeholder="Describe clearly what happened, dates, and prior support tickets..."
                     value={draft.issueSummary || ''}
                     onChange={(e) =>
                       setDraft({ ...draft, issueSummary: e.target.value })
                     }
-                    style={
-                      getFieldError('description')
-                        ? { borderColor: 'var(--danger)' }
-                        : undefined
-                    }
                   />
-                  {getFieldError('description') && (
-                    <p role="alert" style={{ color: 'var(--danger)', fontSize: '0.79rem', margin: '4px 0 0' }}>
-                      {getFieldError('description')}
-                    </p>
-                  )}
+                  <FieldError id="prep-summary-error" message={getFieldError('description')} />
                 </div>
 
                 <div
@@ -1137,10 +1108,13 @@ export function GuidanceView({
                     maxLength={120}
                     placeholder="e.g., ElectroMart Pvt. Ltd."
                     value={draft.sellerName || ''}
+                    aria-invalid={Boolean(getFieldError('sellerName'))}
+                    aria-describedby={getFieldError('sellerName') ? 'prep-seller-error' : undefined}
                     onChange={(e) =>
                       setDraft({ ...draft, sellerName: e.target.value })
                     }
                   />
+                  <FieldError id="prep-seller-error" message={getFieldError('sellerName')} />
                 </div>
                 <div>
                   <label className="field-label" htmlFor="prep-order">
@@ -1154,10 +1128,13 @@ export function GuidanceView({
                     maxLength={80}
                     placeholder="e.g., INV-2026-9941"
                     value={draft.orderRef || ''}
+                    aria-invalid={Boolean(getFieldError('orderRef'))}
+                    aria-describedby={getFieldError('orderRef') ? 'prep-order-error' : undefined}
                     onChange={(e) =>
                       setDraft({ ...draft, orderRef: e.target.value })
                     }
                   />
+                  <FieldError id="prep-order-error" message={getFieldError('orderRef')} />
                 </div>
                 <div>
                   <label className="field-label" htmlFor="prep-date">
@@ -1169,10 +1146,13 @@ export function GuidanceView({
                     type="date"
                     className="field-input"
                     value={draft.purchaseDate || ''}
+                    aria-invalid={Boolean(getFieldError('purchaseDate'))}
+                    aria-describedby={getFieldError('purchaseDate') ? 'prep-date-error' : undefined}
                     onChange={(e) =>
                       setDraft({ ...draft, purchaseDate: e.target.value })
                     }
                   />
+                  <FieldError id="prep-date-error" message={getFieldError('purchaseDate')} />
                 </div>
                 <div>
                   <label className="field-label" htmlFor="prep-amount">
@@ -1186,10 +1166,13 @@ export function GuidanceView({
                     maxLength={40}
                     placeholder="e.g., ₹4,999"
                     value={draft.amount || ''}
+                    aria-invalid={Boolean(getFieldError('amount'))}
+                    aria-describedby={getFieldError('amount') ? 'prep-amount-error' : undefined}
                     onChange={(e) =>
                       setDraft({ ...draft, amount: e.target.value })
                     }
                   />
+                  <FieldError id="prep-amount-error" message={getFieldError('amount')} />
                 </div>
                 <div style={{ gridColumn: '1 / -1' }}>
                   <label className="field-label" htmlFor="prep-remedy">
@@ -1202,10 +1185,13 @@ export function GuidanceView({
                     className="field-input"
                     maxLength={300}
                     value={draft.remedySought || ''}
+                    aria-invalid={Boolean(getFieldError('remedySought'))}
+                    aria-describedby={getFieldError('remedySought') ? 'prep-remedy-error' : undefined}
                     onChange={(e) =>
                       setDraft({ ...draft, remedySought: e.target.value })
                     }
                   />
+                  <FieldError id="prep-remedy-error" message={getFieldError('remedySought')} />
                 </div>
                 <div style={{ gridColumn: '1 / -1', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   <button type="submit" className="btn btn-amber">

@@ -1,3 +1,9 @@
+import {
+  validateOptionalAmount,
+  validateOptionalDate,
+  validateOptionalText,
+} from '../../utils/formValidation';
+
 export const COMPLAINT_FORM_LIMITS = Object.freeze({
   name: 80,
   category: 60,
@@ -98,6 +104,93 @@ export function getComplaintFormCompletion(draft) {
     total,
     percent: total ? Math.round((completed / total) * 100) : 0,
   };
+}
+
+export const COMPLAINT_OPTIONAL_FIELDS = Object.freeze([
+  Object.freeze({
+    field: 'sellerName',
+    draftKey: 'sellerName',
+    label: 'Opposite Party',
+    domId: 'prep-seller',
+    maxLength: 120,
+  }),
+  Object.freeze({
+    field: 'orderRef',
+    draftKey: 'orderRef',
+    label: 'Reference ID',
+    domId: 'prep-order',
+    maxLength: 80,
+  }),
+  Object.freeze({
+    field: 'purchaseDate',
+    draftKey: 'purchaseDate',
+    label: 'Incident Date',
+    domId: 'prep-date',
+    maxLength: 10,
+  }),
+  Object.freeze({
+    field: 'amount',
+    draftKey: 'amount',
+    label: 'Amount',
+    domId: 'prep-amount',
+    maxLength: 40,
+  }),
+  Object.freeze({
+    field: 'remedySought',
+    draftKey: 'remedySought',
+    label: 'Remedy Requested',
+    domId: 'prep-remedy',
+    maxLength: 300,
+  }),
+]);
+
+export function validateComplaintOptionalFields(draft, todayIso) {
+  const errors = {};
+  for (const f of COMPLAINT_OPTIONAL_FIELDS) {
+    const value = fieldText(draft, f.draftKey);
+    if (!value) continue;
+    let message = null;
+    if (f.field === 'purchaseDate') {
+      message = validateOptionalDate(value, todayIso);
+    } else if (f.field === 'amount') {
+      message = validateOptionalAmount(value);
+    } else {
+      message = validateOptionalText(value, f.label, f.maxLength);
+    }
+    if (message) errors[f.field] = message;
+  }
+  return { valid: Object.keys(errors).length === 0, errors };
+}
+
+export function validateComplaintDraft(draft, todayIso) {
+  const required = validateComplaintForm(draft);
+  const optional = validateComplaintOptionalFields(draft, todayIso);
+  return {
+    valid: required.valid && optional.valid,
+    errors: { ...required.errors, ...optional.errors },
+  };
+}
+
+export function getFirstComplaintDraftError(draft, todayIso) {
+  const { errors } = validateComplaintDraft(draft, todayIso);
+  const orderedFields = [
+    ...COMPLAINT_REQUIRED_FIELDS.map((f) => ({
+      field: f.field,
+      draftKey: f.draftKey,
+      domId: f.domId,
+    })),
+    ...COMPLAINT_OPTIONAL_FIELDS.map((f) => ({
+      field: f.field,
+      draftKey: f.draftKey,
+      domId: f.domId,
+    })),
+  ];
+  for (const f of orderedFields) {
+    if (errors[f.field]) {
+      return { ...f, message: errors[f.field] };
+    }
+  }
+  return null;
 }
 
 function withFallback(value, fallback) {

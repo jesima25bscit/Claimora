@@ -9,6 +9,8 @@ import {
 } from 'lucide-react';
 import { APP_INFO } from '../../data/legalData';
 import { ClaimoraLogo } from '../../components/common/ClaimoraLogo';
+import { FieldError } from '../../components/common/FieldError';
+import { validateAuthFields } from '../../utils/formValidation';
 
 export function AuthView({ store, onNotify, onDone }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
@@ -16,11 +18,37 @@ export function AuthView({ store, onNotify, onDone }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
+
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setError('');
+    setFieldErrors({});
+  };
+
+  const updateField = (field, setter, value) => {
+    setter(value);
+    setError('');
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    const validation = validateAuthFields({ name, email, password }, mode);
+    setFieldErrors(validation.errors);
+    if (!validation.valid) {
+      const firstField = mode === 'register' && validation.errors.name
+        ? 'auth-name'
+        : validation.errors.email
+        ? 'auth-email'
+        : 'auth-password';
+      document.getElementById(firstField)?.focus();
+      return;
+    }
     setBusy(true);
     try {
       const res =
@@ -29,7 +57,11 @@ export function AuthView({ store, onNotify, onDone }) {
           : await store.loginUser({ email, password });
 
       if (!res.ok) {
-        setError(res.error);
+        setError(
+          res.error === 'Invalid email or password.'
+            ? 'Invalid email or password. Double-check your details, or create an account if you are new here.'
+            : res.error
+        );
       } else {
         onNotify?.(
           mode === 'register'
@@ -150,20 +182,14 @@ export function AuthView({ store, onNotify, onDone }) {
           <button
             type="button"
             className={`tab-pill ${mode === 'login' ? 'active' : ''}`}
-            onClick={() => {
-              setMode('login');
-              setError('');
-            }}
+            onClick={() => switchMode('login')}
           >
             <LogIn size={15} /> Login
           </button>
           <button
             type="button"
             className={`tab-pill ${mode === 'register' ? 'active' : ''}`}
-            onClick={() => {
-              setMode('register');
-              setError('');
-            }}
+            onClick={() => switchMode('register')}
           >
             <UserPlus size={15} /> Register
           </button>
@@ -187,31 +213,34 @@ export function AuthView({ store, onNotify, onDone }) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {mode === 'register' && (
             <div>
               <label className="field-label" htmlFor="auth-name">
-                Full Name
+                Full Name *
               </label>
               <input
                 id="auth-name"
                 name="name"
                 type="text"
                 className="field-input"
-                placeholder="Enter your full name"
+                placeholder="e.g., Aarav Sharma"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => updateField('name', setName, e.target.value)}
                 required
                 minLength={2}
                 maxLength={80}
                 autoComplete="name"
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? 'auth-name-error' : undefined}
               />
+              <FieldError id="auth-name-error" message={fieldErrors.name} />
             </div>
           )}
 
           <div>
             <label className="field-label" htmlFor="auth-email">
-              Email Address
+              Email Address *
             </label>
             <input
               id="auth-email"
@@ -220,31 +249,49 @@ export function AuthView({ store, onNotify, onDone }) {
               className="field-input"
               placeholder="name@example.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              onChange={(e) => updateField('email', setEmail, e.target.value)}
               required
               maxLength={254}
               autoComplete="email"
               inputMode="email"
+              aria-invalid={Boolean(fieldErrors.email)}
+              aria-describedby={fieldErrors.email ? 'auth-email-error' : 'auth-email-hint'}
             />
+            <FieldError id="auth-email-error" message={fieldErrors.email} />
+            {!fieldErrors.email && (
+              <p id="auth-email-hint" className="field-hint">
+                Use the email you registered with; it identifies your local account on this device.
+              </p>
+            )}
           </div>
 
           <div>
             <label className="field-label" htmlFor="auth-password">
-              Password {mode === 'register' && '(min 8 chars, include a letter & number)'}
+              Password *
             </label>
             <input
               id="auth-password"
               name="password"
               type="password"
               className="field-input"
-              placeholder="Enter your password"
+              placeholder={mode === 'register' ? 'Create a password' : 'Enter your password'}
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              onChange={(e) => updateField('password', setPassword, e.target.value)}
               required
               minLength={mode === 'register' ? 8 : 1}
               maxLength={128}
               autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+              aria-invalid={Boolean(fieldErrors.password)}
+              aria-describedby={fieldErrors.password ? 'auth-password-error' : 'auth-password-hint'}
             />
+            <FieldError id="auth-password-error" message={fieldErrors.password} />
+            {!fieldErrors.password && (
+              <p id="auth-password-hint" className="field-hint">
+                {mode === 'register'
+                  ? 'At least 8 characters, including one letter and one number.'
+                  : 'Enter the password for your local Claimora account.'}
+              </p>
+            )}
           </div>
 
           <button

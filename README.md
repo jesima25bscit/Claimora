@@ -53,7 +53,3 @@
 23. Add form validation.
 24. Test and fix application errors.
 25. Prepare the application for Android APK deployment.
-
-26. Test and fix application errors.
-27. Prepare the application for Android APK deployment.
-28.

@@ -28,6 +28,3 @@
 - First-Time Consumers
 - People Seeking Legal Awareness
 
-23. Add form validation.
-24. Test and fix application errors.
-25. Prepare the application for Android APK deployment.

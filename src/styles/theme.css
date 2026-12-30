@@ -979,6 +979,34 @@ label.check-row input[type='checkbox'] {
   box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
+.field-input[aria-invalid='true'],
+.field-textarea[aria-invalid='true'],
+.field-select[aria-invalid='true'] {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger-soft) 35%, var(--bg-subtle));
+}
+
+.field-input[aria-invalid='true']:focus,
+.field-textarea[aria-invalid='true']:focus,
+.field-select[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 4px var(--danger-soft);
+}
+
+.field-error {
+  margin: 5px 0 0;
+  color: var(--danger);
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.field-hint {
+  margin: 5px 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 .draft-preview {
   background: color-mix(in srgb, var(--bg-subtle) 65%, var(--bg-elevated));
   border: 1px solid var(--border);

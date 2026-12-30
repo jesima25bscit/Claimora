@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a9c9428] - 2026-12-30 07:17:45 IST
+
+- **Progression**: `ed07ba3` --> `dafb620` --> `a9c9428`
+- **Old Commit Hash**: `ed07ba3` (changelog commit: `dafb620`)
+- **New Commit Hash**: `a9c9428`
+- **Timestamp (IST)**: `2026-12-30 07:17:45 IST`
+- **Commit Message**: `feat(history): add saved draft search, date sorting, and record preview`
+
+### Progression Summary
+Upgrades the Saved Drafts tab in SavedHistoryView with keyword search across all nine stored complaint fields, a result-count pill, clear-search empty state, and Newest first/Oldest first date sorting by savedAt with invalid timestamps placed last.
+Adds an expandable View Full Record preview showing every saved field with safe placeholders and the full save timestamp, plus a Copy .txt export action, while keeping Saved Legal Info, Learning History, and the 13-item navigation unchanged.
+Introduces pure savedDraftsLogic helpers (filtering, date sorting, detail fields, safe text export) with 5 new unit tests, leaving the savedDrafts store shape, IndexedDB schema, and existing Open in Form/Delete flows untouched.
+Syncs AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md; verified with 49/49 passing unit tests and a non-destructive temp-directory Vite build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.78 days (about 210.7 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this saved-draft history work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [ed07ba3] - 2026-12-29 23:48:20 IST
 
 - **Progression**: `857bc7a` --> `185977e` --> `ed07ba3`

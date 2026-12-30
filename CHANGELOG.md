@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [216c1fb] - 2026-12-30 07:39:49 IST
+
+- **Progression**: `47c5a88` --> `ef9f726` --> `216c1fb`
+- **Old Commit Hash**: `47c5a88` (changelog commit: `ef9f726`)
+- **New Commit Hash**: `216c1fb`
+- **Timestamp (IST)**: `2026-12-30 07:39:49 IST`
+- **Commit Message**: `feat(notifications): alert on saved records and app updates`
+
+### Progression Summary
+Adds 4 stable-ID App Update notifications in legalData.js covering the document checklist, saved-draft history upgrade, legal-awareness FAQs, and educational articles, with one-time seeding via seenAppUpdates so existing users receive them once without re-adding cleared alerts.
+Upgrades saved-record alerts so Saved Info and Saved Draft notifications include view/targetId navigation metadata built by pure notificationLogic helpers alongside notification filters, counts, and safe action mapping.
+Upgrades NotificationsView with All/Unread/Saved Records/App Updates/Other filter chips, actionable View Saved Drafts/View Saved Item/See What Is New buttons, Mark All Read, Clear All, and per-item Dismiss via a new store action, with no IndexedDB schema change.
+Syncs AGENTS.md, docs/ARCHITECTURE.md, and docs/IMPLEMENTATION_PLAN.md; verified with 64/64 passing unit tests and a non-destructive temp-directory Vite build leaving tracked dist/ untouched.
+
+### Keylogger Report
+Newest local log is 2026-12-21__12-11-33.log (2,138 bytes, last written 2026-12-21 12:37:15 IST), roughly 8.79 days (about 211.0 hours) before this commit and predating it.
+It holds 91 backspace markers and 8 window headers (3 VS Code, 2 OpenCode, 0 browser, and 3 other application headers).
+Aggregate keyword checks after local backspace reconstruction found zero hits for non-sensitive project keywords and zero credential or token keyword hits.
+The log therefore does not record this notifications work or commit activity; raw keystrokes and private window titles are omitted.
+
+---
+
 ## [47c5a88] - 2026-12-30 07:33:26 IST
 
 - **Progression**: `a9c9428` --> `4df29af` --> `47c5a88`
